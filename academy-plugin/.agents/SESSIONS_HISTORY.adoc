@@ -78,3 +78,5 @@ de rollout annulé (`43660567736`). Le commit `b35da20` (cadrage ACADEMY-17)
 est antérieur à la clôture et hors rollout. Zéro code de production modifié,
 zéro test local. Rapport `.agents/sessions/032-gbl-014-5-channel-rollout.adoc`.
 
+
+[2026-11-30] Session 033 — canal dual + academy 0.0.3. Catalogue ws central (ws.* contracts) ; publication academy-plugin 0.0.3 (Central + Portal) ; defaut central ; conventions 0.0.20.
