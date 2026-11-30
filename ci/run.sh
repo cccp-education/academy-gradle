@@ -18,7 +18,7 @@ verify_pom() {
 
 job="${1:-}"
 # GBL-014 — publication channel (jitpack default until the Sonatype reset).
-channel="${CHANNEL:-jitpack}"
+channel="${CHANNEL:-central}"
 case "$job" in
   fast|test)
     ./gradlew build -Pchannel="$channel" --no-daemon --console=plain
