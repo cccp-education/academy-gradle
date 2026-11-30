@@ -61,11 +61,11 @@ dependencies {
     // Supersedes D-ACADEMY-5-9 (zero compile dependency): ACADEMY-7 is the moment
     // designated to consume the contract. Transitive cost measured S-010:
     // opencode-session-contracts:0.0.2 + i18n-contracts:0.0.2, both on Central.
-    implementation(libs.runtime.contracts)
+    implementation(ws.runtime.contracts)
     // ACADEMY-8-1 — the bridge consumes the N0 opencode session contracts
     // (SessionPrompt/SessionResponse). runtime-contracts declares them as
     // `implementation`, so the bridge must depend on them explicitly.
-    implementation(libs.opencode.session.contracts)
+    implementation(ws.opencode.session.contracts)
 
     // ACADEMY-8-1 — local HTTP bridge (Ktor 3.2.0, D-ACADEMY-8-2/3).
     // Receiving JSON over HTTP requires real serialization (kotlinx), unlike the
