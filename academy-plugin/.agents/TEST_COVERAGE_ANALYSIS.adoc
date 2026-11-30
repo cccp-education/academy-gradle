@@ -113,3 +113,7 @@ Session 025 : **ACADEMY-16 US-3/US-4** — 13 nouveaux `@Test` : `WorkflowGuideG
 | 2026-11-05 | **ACADEMY-16 US-1/US-2** : 16 unit (`LearnerWorkstationManifestTest` 8, `OpenCodeToolGeneratorTest` 5, `WorkstationProjectGeneratorTest` 3) + `LearnerGuideGeneratorTest` ajusté (commande `gradle`) — tests **non exécutés localement** (Local = Build, Tests = CI) ; dogfooding **build** réel `/tmp` (zip 11 entrées, manifeste `sha256`) | **CI `42068519966` VERTE** (Build & Test 2m15s, Verify POM, Publish skipped) ; local = compiles + `validatePlugins` + `ktlintCheck` + `publishToMavenLocal` VERTS |
 | 2026-11-05 | **ACADEMY-16 US-3/US-4** : 13 unit (`WorkflowGuideGeneratorTest` 3, `WorkstationReadmeGeneratorTest` 3, `WorkstationProfileResolverTest` 5, `InstallerScriptGeneratorCloudProfileTest` 2) + `AcademyPluginTest` +1 assertion — tests **non exécutés localement** ; dogfooding build `/tmp` (manifeste `CLOUD_BYOK`, `opencode.json` `ollama-cloud`, installeur sans Ollama) | **CI `42071295416` VERTE** ; **0.0.3 publié sur le Gradle Plugin Portal** (compte `cccp-education`, page en attente de revue) ; local = compiles + `validatePlugins` + `ktlintCheck` + `publishToMavenLocal` VERTS |
 |===
+
+== Session 033 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.

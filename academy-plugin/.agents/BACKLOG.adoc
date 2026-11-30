@@ -1,875 +1,876 @@
-= BACKLOG — academy-gradle
+= BACKLOG â academy-gradle
 :toc:
 :toclevels: 2
 
-_Dernière mise à jour_ : 2026-11-15 — **EPIC ACADEMY-17 CADRÉ** (épreuve de savoir-faire par **livrable**, le **quiz reste autorisé mais optionnel** ; activité Moodle `assign` + contrat N0 `DeliverableSpec`/`DeliverableReport` + validation exécutable dans `document`) — décision pilote : un geste professionnel se prouve par la production de l'apprenant, sans obligation de quiz. 9 décisions `D-ACADEMY-17-1..9`, 7 US ~20 pts ; **v1 manuelle non bloquée**. ; 2026-11-05 (session 025) — **ACADEMY-16 US-3/US-4 TERMINÉS** : parcours de certification FPA (SPG/SPD écrits par le candidat → slides → capsule → dossier PDF) injecté dans `AGENTS.md` + README ; profil **`CLOUD_BYOK` par défaut** (sans Ollama local) / `LOCAL_OLLAMA` opt-in, compose conditionnel Linux/Windows. Dogfooding `/tmp` → `academy-workstation-0.0.3+fpa-pilot-0.0.1.zip` (manifeste `CLOUD_BYOK`, `opencode.json` `ollama-cloud`, installeur sans Ollama). Rappel S-022 : **frontière FPA/Qualiopi = training**. ACADEMY-9 (support Qualiopi) est **transféré à training (TRN-13)** ; academy ne porte aucune trace de conformité et se limite à mesurer l'accessibilité de la boîte. Rappel historique S-016 : **ACADEMY-11-4 TERMINÉ + EPIC ACADEMY-11 CLOS (S-016)** — service compose one-shot `moodle-material` : il **applique** le plan stagé après le schéma Moodle, en pilotant les outils natifs de l'image (`moosh`). **Volume nommé `moodle-html:/var/www/html`** partagé par `moodle` et `moodle-material` (indispensable : `moosh` bootstrappe contre l'install). **Garde de rejeu** `sha256(plan.json)` → marqueur `.academy-applied-plan` dans le volume inscriptible (`moosh activity-add` **ne dédoublonne pas**). **Input tolérant** `GenerateInstallerTask.moodleMaterialFiles` (`@InputFiles @Optional`) : un re-run simple ré-rend un plan changé (fin de la staleness silencieuse). Lecture matériel partagée (`MoodleMaterialReader`). **Dogfooding réel `compose up`** : cours `formation-fpa` + sections + activités, contenu AsciiDoc en base, rejeu no-op — **3 bugs réels attrapés**. Gates 710 unit + 21 functional + 71 Cucumber 0 FAIL. **Ordre du jour pilote : ACADEMY-12-3** (dogfooding Windows réel, hôte requis), puis ACADEMY-10 (cadrage/décision pilote) ; ACADEMY-9 transféré à training.
+_DerniÃ¨re mise Ã  jour_ : 2026-11-15 â **EPIC ACADEMY-17 CADRÃ** (Ã©preuve de savoir-faire par **livrable**, le **quiz reste autorisÃ© mais optionnel** ; activitÃ© Moodle `assign` + contrat N0 `DeliverableSpec`/`DeliverableReport` + validation exÃ©cutable dans `document`) â dÃ©cision pilote : un geste professionnel se prouve par la production de l'apprenant, sans obligation de quiz. 9 dÃ©cisions `D-ACADEMY-17-1..9`, 7 US ~20 pts ; **v1 manuelle non bloquÃ©e**. ; 2026-11-05 (session 025) â **ACADEMY-16 US-3/US-4 TERMINÃS** : parcours de certification FPA (SPG/SPD Ã©crits par le candidat â slides â capsule â dossier PDF) injectÃ© dans `AGENTS.md` + README ; profil **`CLOUD_BYOK` par dÃ©faut** (sans Ollama local) / `LOCAL_OLLAMA` opt-in, compose conditionnel Linux/Windows. Dogfooding `/tmp` â `academy-workstation-0.0.3+fpa-pilot-0.0.1.zip` (manifeste `CLOUD_BYOK`, `opencode.json` `ollama-cloud`, installeur sans Ollama). Rappel S-022 : **frontiÃ¨re FPA/Qualiopi = training**. ACADEMY-9 (support Qualiopi) est **transfÃ©rÃ© Ã  training (TRN-13)** ; academy ne porte aucune trace de conformitÃ© et se limite Ã  mesurer l'accessibilitÃ© de la boÃ®te. Rappel historique S-016 : **ACADEMY-11-4 TERMINÃ + EPIC ACADEMY-11 CLOS (S-016)** â service compose one-shot `moodle-material` : il **applique** le plan stagÃ© aprÃ¨s le schÃ©ma Moodle, en pilotant les outils natifs de l'image (`moosh`). **Volume nommÃ© `moodle-html:/var/www/html`** partagÃ© par `moodle` et `moodle-material` (indispensable : `moosh` bootstrappe contre l'install). **Garde de rejeu** `sha256(plan.json)` â marqueur `.academy-applied-plan` dans le volume inscriptible (`moosh activity-add` **ne dÃ©doublonne pas**). **Input tolÃ©rant** `GenerateInstallerTask.moodleMaterialFiles` (`@InputFiles @Optional`) : un re-run simple rÃ©-rend un plan changÃ© (fin de la staleness silencieuse). Lecture matÃ©riel partagÃ©e (`MoodleMaterialReader`). **Dogfooding rÃ©el `compose up`** : cours `formation-fpa` + sections + activitÃ©s, contenu AsciiDoc en base, rejeu no-op â **3 bugs rÃ©els attrapÃ©s**. Gates 710 unit + 21 functional + 71 Cucumber 0 FAIL. **Ordre du jour pilote : ACADEMY-12-3** (dogfooding Windows rÃ©el, hÃ´te requis), puis ACADEMY-10 (cadrage/dÃ©cision pilote) ; ACADEMY-9 transfÃ©rÃ© Ã  training.
 
 '''
-== Vision actée (S-002, arbitrage pilote)
+== Vision actÃ©e (S-002, arbitrage pilote)
 
-Le borough Bagdad (academy-gradle) livre une **ressource autonome** qui contient tout ce dont l'apprenant a besoin pour expérimenter la formation du pipeline cccp.education :
+Le borough Bagdad (academy-gradle) livre une **ressource autonome** qui contient tout ce dont l'apprenant a besoin pour expÃ©rimenter la formation du pipeline cccp.education :
 
 ```
-┌─────────────────────────────  HOST  ─────────────────────────────┐
-│  Docker        (socle conteneurs)                                │
-│  Java Temurin 25 + Gradle 9.7.1  →  lance les plugins            │
-│      education.cccp (bakery, document, slider, capsule, ...)     │
-└──────────────────────────────┬───────────────────────────────────┘
-                               │ docker compose
-┌───────────────────────────── ▼  DOCKER  ─────────────────────────┐
-│  Moodle 4.x  (LMS formation, cours seedé)                        │
-│  PostgreSQL  (base Moodle, volumes persistants)  ← pilote 09-22  │
-│  Ollama      (runtime LLM, modèles, port 11434)                  │
-│  Portainer   (GUI Docker, port 9000 — remplace Docker Desktop)   │
-│  workspace   (session zsh + opencode via conteneur)              │
-└──────────────────────────────────────────────────────────────────┘
+ââââââââââââââââââââââââââââââ  HOST  ââââââââââââââââââââââââââââââ
+â  Docker        (socle conteneurs)                                â
+â  Java Temurin 25 + Gradle 9.7.1  â  lance les plugins            â
+â      education.cccp (bakery, document, slider, capsule, ...)     â
+ââââââââââââââââââââââââââââââââ¬ââââââââââââââââââââââââââââââââââââ
+                               â docker compose
+ââââââââââââââââââââââââââââââ â¼  DOCKER  ââââââââââââââââââââââââââ
+â  Moodle 4.x  (LMS formation, cours seedÃ©)                        â
+â  PostgreSQL  (base Moodle, volumes persistants)  â pilote 09-22  â
+â  Ollama      (runtime LLM, modÃ¨les, port 11434)                  â
+â  Portainer   (GUI Docker, port 9000 â remplace Docker Desktop)   â
+â  workspace   (session zsh + opencode via conteneur)              â
+ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 ```
 
-- L'installeur par plateforme (sh / bat) provisionne l'hôte, télécharge les dépendances, génère le `docker-compose.yml`, seede la base Moodle et les volumes, et génère `opencode.json` exposant les tâches Gradle de l'écosystème.
-- `opencode` fonctionne hôte OU conteneur : il déclenche les tâches Gradle `education.cccp` sur le projet de l'apprenant (les plugins sont consommés depuis Maven Central + Gradle, zéro VPS).
-- Rôle produit : **distribution** de la machine d'expérimentation (ne réplique pas KINSHASA — provisionnement dev ; KINSHASA reste N0).
+- L'installeur par plateforme (sh / bat) provisionne l'hÃ´te, tÃ©lÃ©charge les dÃ©pendances, gÃ©nÃ¨re le `docker-compose.yml`, seede la base Moodle et les volumes, et gÃ©nÃ¨re `opencode.json` exposant les tÃ¢ches Gradle de l'Ã©cosystÃ¨me.
+- `opencode` fonctionne hÃ´te OU conteneur : il dÃ©clenche les tÃ¢ches Gradle `education.cccp` sur le projet de l'apprenant (les plugins sont consommÃ©s depuis Maven Central + Gradle, zÃ©ro VPS).
+- RÃ´le produit : **distribution** de la machine d'expÃ©rimentation (ne rÃ©plique pas KINSHASA â provisionnement dev ; KINSHASA reste N0).
 
 '''
-== Épics
+== Ãpics
 
 |===
-| Épic | Description | Statut
-| ACADEMY-0 | Bootstrap academy-gradle (création des fichiers de gouvernance, structure du plugin, placeholder de code) | ✅ TERMINÉ (S-000)
-| ACADEMY-0-BIS | Mise en conformité architecture article 0124 + fusion gouvernance + licence Apache 2.0 + repo Git | ✅ TERMINÉ (S-001)
-| ACADEMY-1 | Socle du plugin générateur d'installateurs (extension, tâches de génération, agrégateur) | ✅ TERMINÉ (S-003)
-| ACADEMY-6 | Installeur hybride multiplateforme (Docker + compose Moodle/PostgreSQL/Ollama/Portainer/workspace opencode zsh : network, volumes nommés, healthcheck PostgreSQL, `.env`, DB seedée data-only, images réelles, hôte = Docker uniquement) | ✅ TERMINÉ (S-008) — 6-0 S-003, 6-4 S-005 (corrigé S-007), 6-5 S-006, 6-6 S-007, 6-7 S-008 ; 6-1/2/3 ✅ CADUQUES S-008
-| ACADEMY-5 | Intégration du contrat InteractionProtocol (exposition de opencode.json + session zsh opencode lançant les tâches Gradle de l'écosystème) | ✅ TERMINÉ (S-009) — 5-0 cadrage, 5-1 domaine+wiring+dogfooding ; 5-2 absorbée
-| ACADEMY-7 | Intégration du BYOK LLM (configuration du fournisseur LLM : OLLAMA_LOCAL, OLLAMA_CLOUD, GEMINI, HUGGINGFACE, CUSTOM) | ✅ TERMINÉ (S-010) — 7-0 cadrage, 7-1 domaine `academy.byok` + générateur multi-provider, 7-2 wiring + chaîne `.env`→compose→`{env:NAME}`, 7-3 BDD + dogfooding réel
-| ACADEMY-4 | Consommation du matériel versionné — lecture du contrat N0 `MaterialUpdateContract` + vérification du pivot EPIC K (le transport git appartient au bureau) | ✅ TERMINÉ (S-012) — 4-0 cadrage (frontière des verbes corrigée), 4-1 domaine `academy.material`, 4-2 tâche `inspectTrainingMaterial` + scaffold `MATERIAL.md`, 4-3 BDD + dogfooding ; US « seed Moodle » différée (D-ACADEMY-4-12)
-| ACADEMY-2 | Intégration du contrat FormationRuntimePort (boucle d'assistance startSession/executeTurn/endSession) | ✅ CLOS (S-013) — academy **ne porte pas** la boucle runtime (D-ACADEMY-11-1) : l'orchestration agentique est l'étage **privé** (workspace-gradle/edster). `ToolExposure` (N0) est en revanche **branché** (`OpenCodeCatalog.exposure()`)
-| ACADEMY-3 | Intégration du contrat SessionMemoryContract (suivi apprenant : progression, comprehension, weakPoints, annotations) | ✅ CLOS (S-013) — implémenté hors academy par `PgVectorSessionMemory` (codex N2, S-094/CDX-RC-04) ; le TODO « zéro implémenteur » était **périmé**
-| ACADEMY-8 | Webhooks Moodle + bridge opencode (avec Ktor, conformément à la décision D4 du VISION_PIPELINE_FORMATION.adoc) | ✅ TERMINÉ (S-011) — 8-0 cadrage, 8-1 domaine `academy.bridge` + serveur Ktor, 8-2 tâche opt-in + scaffold, 8-3 BDD + dogfooding
-| ACADEMY-9 | Support Qualiopi (bilan de session, traces, conformité aux critères) | ✅ TRANSFÉRÉ à training (TRN-13) — S-022 : Qualiopi = domaine formation, pas academy
-| ACADEMY-10 | Migration du bridge Ktor → Spring Boot WebFlux + coroutines Kotlin + R2DBC + PostgreSQL (Docker) + Jackson 3 | 🟡 À FAIRE (cadrage détaillé S-020 — décision pilote attendue)
-| ACADEMY-11 | Injection du matériel pédagogique dans Moodle (data structurée AsciiDoc → plan + applicateur natif) | ✅ TERMINÉ 4/4 US (S-016) — 11-0/11-1/11-2/11-3 ✅ S-013 ; 11-4 ✅ S-016 (service compose one-shot `moodle-material` + dogfooding `compose up`)
-| ACADEMY-12 | Provisionnement de l'engine conteneurs par OS (Linux natif / Windows Docker Desktop WSL2 / macOS Colima) + Portainer partout | 🟡 EN COURS 3/4 US (S-015) — 12-0/12-1/12-2 ✅ ; 12-3 🟡 À FAIRE
-| ACADEMY-13 | CI de test obligatoire (unit + functionalTest + suites Cucumber) — l'artefact 0.0.2 est publié Central **sans aucun workflow** : 234 `@Test` et 84 `.feature` ne sont jamais exécutés automatiquement | ✅ TERMINÉ (S-017 / S-224) — `.github/workflows/test.yml` + garde `publish` (tag `v*`, `needs: test`)
-| ACADEMY-14 | Bundle hors-ligne de la boîte (images épinglées par digest + `docker save`/`load`, installation sans réseau, vérification de charge) — le compose référence `erseco/alpine-moodle:v5.2.3` par tag, donc la boîte exige le réseau | ✅ TERMINÉ (S-017 / S-224) — bundle + build workspace + `docker save` + pinning digest + installateur + dogfooding CI VERT (run `41362217647`) |
-| ACADEMY-15 | Accessibilité de la boîte : audit Moodle/opencode WCAG 2.1 AA, thème et navigation clavier, matériel accessible vérifié, porte d'acceptation et rapport d'écarts | 🟡 EN COURS (S-017→S-021) — matériel + Moodle statique + **porte d'acceptation agrégée** ✅ ; reste `GBL-011-4` (audiodescription capsule), matériel FPA réel, opencode (limite déclarée)
-| ACADEMY-16 | **Poste de travail apprenant** (Learner Workstation) — zip pré-construit où l'apprenant produit SPG/SPD/storyboard/capsule/dossier PDF, avec Moodle + opencode + BYOK + outillage | 🟡 EN COURS (S-023→S-025) — dossier `CADRAGE_EPIC_ACADEMY_16_LEARNER_WORKSTATION.adoc` ; 12 décisions `D-LWA-1..12`, 9 US ~24 pts ; **US-0 ✅ (S-023), US-1/US-2 ✅ (S-024), US-3/US-4 ✅ (S-025)** ; US-5→8 🟡 À FAIRE ; boroughs publics = **outils opencode**, **profil cloud par défaut** ; **Windows P0**
-| ACADEMY-17 | **Épreuve de savoir-faire (V2)** — évaluer un **geste professionnel** par le **livrable de l'apprenant** (sans obligation de QCM) : activité Moodle `assign`, contrat N0 `DeliverableSpec`/`DeliverableReport`, validation exécutable dans `document`, agrégation du rapport côté academy | 🟡 CADRÉ (2026-11-15) — 9 décisions `D-ACADEMY-17-1..9`, 7 US ~20 pts ; **quiz autorisé mais optionnel** (aucun module n'est tenu d'en avoir) ; **v1 manuelle** (page + grille + envoi) non bloquée
+| Ãpic | Description | Statut
+| ACADEMY-0 | Bootstrap academy-gradle (crÃ©ation des fichiers de gouvernance, structure du plugin, placeholder de code) | â TERMINÃ (S-000)
+| ACADEMY-0-BIS | Mise en conformitÃ© architecture article 0124 + fusion gouvernance + licence Apache 2.0 + repo Git | â TERMINÃ (S-001)
+| ACADEMY-1 | Socle du plugin gÃ©nÃ©rateur d'installateurs (extension, tÃ¢ches de gÃ©nÃ©ration, agrÃ©gateur) | â TERMINÃ (S-003)
+| ACADEMY-6 | Installeur hybride multiplateforme (Docker + compose Moodle/PostgreSQL/Ollama/Portainer/workspace opencode zsh : network, volumes nommÃ©s, healthcheck PostgreSQL, `.env`, DB seedÃ©e data-only, images rÃ©elles, hÃ´te = Docker uniquement) | â TERMINÃ (S-008) â 6-0 S-003, 6-4 S-005 (corrigÃ© S-007), 6-5 S-006, 6-6 S-007, 6-7 S-008 ; 6-1/2/3 â CADUQUES S-008
+| ACADEMY-5 | IntÃ©gration du contrat InteractionProtocol (exposition de opencode.json + session zsh opencode lanÃ§ant les tÃ¢ches Gradle de l'Ã©cosystÃ¨me) | â TERMINÃ (S-009) â 5-0 cadrage, 5-1 domaine+wiring+dogfooding ; 5-2 absorbÃ©e
+| ACADEMY-7 | IntÃ©gration du BYOK LLM (configuration du fournisseur LLM : OLLAMA_LOCAL, OLLAMA_CLOUD, GEMINI, HUGGINGFACE, CUSTOM) | â TERMINÃ (S-010) â 7-0 cadrage, 7-1 domaine `academy.byok` + gÃ©nÃ©rateur multi-provider, 7-2 wiring + chaÃ®ne `.env`âcomposeâ`{env:NAME}`, 7-3 BDD + dogfooding rÃ©el
+| ACADEMY-4 | Consommation du matÃ©riel versionnÃ© â lecture du contrat N0 `MaterialUpdateContract` + vÃ©rification du pivot EPIC K (le transport git appartient au bureau) | â TERMINÃ (S-012) â 4-0 cadrage (frontiÃ¨re des verbes corrigÃ©e), 4-1 domaine `academy.material`, 4-2 tÃ¢che `inspectTrainingMaterial` + scaffold `MATERIAL.md`, 4-3 BDD + dogfooding ; US Â« seed Moodle Â» diffÃ©rÃ©e (D-ACADEMY-4-12)
+| ACADEMY-2 | IntÃ©gration du contrat FormationRuntimePort (boucle d'assistance startSession/executeTurn/endSession) | â CLOS (S-013) â academy **ne porte pas** la boucle runtime (D-ACADEMY-11-1) : l'orchestration agentique est l'Ã©tage **privÃ©** (workspace-gradle/edster). `ToolExposure` (N0) est en revanche **branchÃ©** (`OpenCodeCatalog.exposure()`)
+| ACADEMY-3 | IntÃ©gration du contrat SessionMemoryContract (suivi apprenant : progression, comprehension, weakPoints, annotations) | â CLOS (S-013) â implÃ©mentÃ© hors academy par `PgVectorSessionMemory` (codex N2, S-094/CDX-RC-04) ; le TODO Â« zÃ©ro implÃ©menteur Â» Ã©tait **pÃ©rimÃ©**
+| ACADEMY-8 | Webhooks Moodle + bridge opencode (avec Ktor, conformÃ©ment Ã  la dÃ©cision D4 du VISION_PIPELINE_FORMATION.adoc) | â TERMINÃ (S-011) â 8-0 cadrage, 8-1 domaine `academy.bridge` + serveur Ktor, 8-2 tÃ¢che opt-in + scaffold, 8-3 BDD + dogfooding
+| ACADEMY-9 | Support Qualiopi (bilan de session, traces, conformitÃ© aux critÃ¨res) | â TRANSFÃRÃ Ã  training (TRN-13) â S-022 : Qualiopi = domaine formation, pas academy
+| ACADEMY-10 | Migration du bridge Ktor â Spring Boot WebFlux + coroutines Kotlin + R2DBC + PostgreSQL (Docker) + Jackson 3 | ð¡ Ã FAIRE (cadrage dÃ©taillÃ© S-020 â dÃ©cision pilote attendue)
+| ACADEMY-11 | Injection du matÃ©riel pÃ©dagogique dans Moodle (data structurÃ©e AsciiDoc â plan + applicateur natif) | â TERMINÃ 4/4 US (S-016) â 11-0/11-1/11-2/11-3 â S-013 ; 11-4 â S-016 (service compose one-shot `moodle-material` + dogfooding `compose up`)
+| ACADEMY-12 | Provisionnement de l'engine conteneurs par OS (Linux natif / Windows Docker Desktop WSL2 / macOS Colima) + Portainer partout | ð¡ EN COURS 3/4 US (S-015) â 12-0/12-1/12-2 â ; 12-3 ð¡ Ã FAIRE
+| ACADEMY-13 | CI de test obligatoire (unit + functionalTest + suites Cucumber) â l'artefact 0.0.2 est publiÃ© Central **sans aucun workflow** : 234 `@Test` et 84 `.feature` ne sont jamais exÃ©cutÃ©s automatiquement | â TERMINÃ (S-017 / S-224) â `.github/workflows/test.yml` + garde `publish` (tag `v*`, `needs: test`)
+| ACADEMY-14 | Bundle hors-ligne de la boÃ®te (images Ã©pinglÃ©es par digest + `docker save`/`load`, installation sans rÃ©seau, vÃ©rification de charge) â le compose rÃ©fÃ©rence `erseco/alpine-moodle:v5.2.3` par tag, donc la boÃ®te exige le rÃ©seau | â TERMINÃ (S-017 / S-224) â bundle + build workspace + `docker save` + pinning digest + installateur + dogfooding CI VERT (run `41362217647`) |
+| ACADEMY-15 | AccessibilitÃ© de la boÃ®te : audit Moodle/opencode WCAG 2.1 AA, thÃ¨me et navigation clavier, matÃ©riel accessible vÃ©rifiÃ©, porte d'acceptation et rapport d'Ã©carts | ð¡ EN COURS (S-017âS-021) â matÃ©riel + Moodle statique + **porte d'acceptation agrÃ©gÃ©e** â ; reste `GBL-011-4` (audiodescription capsule), matÃ©riel FPA rÃ©el, opencode (limite dÃ©clarÃ©e)
+| ACADEMY-16 | **Poste de travail apprenant** (Learner Workstation) â zip prÃ©-construit oÃ¹ l'apprenant produit SPG/SPD/storyboard/capsule/dossier PDF, avec Moodle + opencode + BYOK + outillage | ð¡ EN COURS (S-023âS-025) â dossier `CADRAGE_EPIC_ACADEMY_16_LEARNER_WORKSTATION.adoc` ; 12 dÃ©cisions `D-LWA-1..12`, 9 US ~24 pts ; **US-0 â (S-023), US-1/US-2 â (S-024), US-3/US-4 â (S-025)** ; US-5â8 ð¡ Ã FAIRE ; boroughs publics = **outils opencode**, **profil cloud par dÃ©faut** ; **Windows P0**
+| ACADEMY-17 | **Ãpreuve de savoir-faire (V2)** â Ã©valuer un **geste professionnel** par le **livrable de l'apprenant** (sans obligation de QCM) : activitÃ© Moodle `assign`, contrat N0 `DeliverableSpec`/`DeliverableReport`, validation exÃ©cutable dans `document`, agrÃ©gation du rapport cÃ´tÃ© academy | ð¡ CADRÃ (2026-11-15) â 9 dÃ©cisions `D-ACADEMY-17-1..9`, 7 US ~20 pts ; **quiz autorisÃ© mais optionnel** (aucun module n'est tenu d'en avoir) ; **v1 manuelle** (page + grille + envoi) non bloquÃ©e
 |===
 
 '''
-== Sections détaillées des Épics
+== Sections dÃ©taillÃ©es des Ãpics
 
-=== ACADEMY-0-BIS : Mise en conformité architecture article 0124 + gouvernance + repo
+=== ACADEMY-0-BIS : Mise en conformitÃ© architecture article 0124 + gouvernance + repo
 
-*Statut* : ✅ TERMINÉ (S-001)
-
-[cols="2,3", options="header"]
-|===
-| US | Description
-| ACADEMY-0-BIS-0 | Fusion gouvernance racine → academy-plugin/.agents (git mv, 100% rename)
-| ACADEMY-0-BIS-1 | Alignement article 0124 : .gitignore, wrappers 9.7.1, catalogues séparés, builds racine/plugin, signing, POM Apache 2.0
-| ACADEMY-0-BIS-2 | Licence Apache 2.0 + vérification repo GitHub cccp-education/academy-gradle
-|===
-
-=== ACADEMY-1 : Socle du plugin générateur d'installateurs
-
-*Statut* : ✅ TERMINÉ (S-003)
+*Statut* : â TERMINÃ (S-001)
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-1-0 | Extension typée `academyInstaller` (applicationName, applicationVersion, javaVersion, gradleVersion, targets, compose options, credentials via env) — pattern Property-based ✅
-| ACADEMY-1-1 | Tâches `generateLinuxInstaller` / `generateWindowsInstaller` / `generateMacInstaller` / `buildAllInstallers` (agrégat) — registration + dépendances ✅
-| ACADEMY-1-2 | Tests unitaires : chargement du plugin, défauts d'extension, aggregation correcte ✅
+| ACADEMY-0-BIS-0 | Fusion gouvernance racine â academy-plugin/.agents (git mv, 100% rename)
+| ACADEMY-0-BIS-1 | Alignement article 0124 : .gitignore, wrappers 9.7.1, catalogues sÃ©parÃ©s, builds racine/plugin, signing, POM Apache 2.0
+| ACADEMY-0-BIS-2 | Licence Apache 2.0 + vÃ©rification repo GitHub cccp-education/academy-gradle
 |===
 
-=== ACADEMY-6 : Installeur hybride multiplateforme (machine d'expérimentation)
+=== ACADEMY-1 : Socle du plugin gÃ©nÃ©rateur d'installateurs
 
-*Statut* : ✅ TERMINÉ (S-008) — ACADEMY-6-0 (cadrage) ✅ S-003 — doc `CADRAGE_EPIC_ACADEMY_INSTALLER.adoc` (constats, décisions D-ACADEMY-6-1..17, options écartées, articulation 1→6→5→7) ; **ACADEMY-6-4 (scaffold compose complet) ✅ S-005, corrigé S-007** (images réelles) ; **ACADEMY-6-5 (seed DB data-only) ✅ S-006** ; **ACADEMY-6-6 (dogfooding bout-en-bout) ✅ S-007** ; **ACADEMY-6-7 (BDD étendu + hôte Docker-only) ✅ S-008** ; **ACADEMY-6-1/2/3 ✅ CADUQUES S-008** (absorbés par 6-7).
-
-*Orientation actée (S-002)* : la ressource contient TOUT pour expérimenter la formation :
-- Hôte : Docker uniquement (D-ACADEMY-6-10 — le toolchain Java/Gradle vit dans l'image workspace).
-- Docker : Moodle + PostgreSQL (volumes nommés + base seedée) + Ollama (runtime LLM) + Portainer (GUI Docker, remplace Docker Desktop) + conteneur workspace zsh+opencode.
-- opencode (hôte ou conteneur) déclenche les tâches Gradle de l'écosystème sur le projet apprenant.
+*Statut* : â TERMINÃ (S-003)
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-6-0 | Cadrage architecture (gouvernance pure) : frontière installateur/KINSHASA, contenu des scripts, seed DB, articulation ACADEMY-1/5/6/7, doc CADRAGE_EPIC_ACADEMY_INSTALLER.adoc ✅ S-003
-| ACADEMY-6-1 | Générateur d'installateur Linux (`.sh`) : bootstrap Docker, téléchargement Java Temurin 25, Gradle 9.7.1, PATH/JAVA_HOME/alternatives, garde idempotence — **✅ CADUQUE S-008** (D-ACADEMY-6-10 : hôte = Docker only ; provisioning hôte retiré, absorbé par 6-7)
-| ACADEMY-6-2 | Générateur d'installateur Windows (`.bat`) : vérif admin, PowerShell downloads, variables d'environnement, profil 64-bit — **✅ CADUQUE S-008** (D-ACADEMY-6-10)
-| ACADEMY-6-3 | Générateur d'installateur macOS (`.sh`) : Homebrew/cask Docker Desktop, détection arch, Java/Gradle via brew, sans sudo — **✅ CADUQUE S-008** (D-ACADEMY-6-10)
-| ACADEMY-6-4 | Génération `docker-compose.yml` : services Moodle + **PostgreSQL** (base Moodle, `POSTGRES_PASSWORD`/`POSTGRES_DB`, volumes persistants, D-ACADEMY-6-13) + workspace opencode zsh + **Ollama** (image `ollama/ollama`, volume modèles, port `11434`, D-ACADEMY-6-11) + **Portainer** (image `portainer/portainer`, port `9000`, volume données, mount `/var/run/docker.sock` — surface GUI remplaçant Docker Desktop, D-ACADEMY-6-12), **network dédié `academy-net`, volumes nommés `postgres-data`/`ollama-models`/`portainer-data`, healthcheck PostgreSQL `pg_isready` + `depends_on: service_healthy`, Moodle câblé `pgsql`, fichier `.env` généré (noms seulement, valeurs runtime)** — parité **structurelle** Linux/macOS + Windows (`composeBody()`/`envBody()` source unique partagée par le heredoc bash et le writer batch). ✅ **TERMINÉ S-005** (dogfooding `docker compose config` VALIDE)
-| ACADEMY-6-5 | Seed de la base Moodle + configuration volumes au premier `compose up` — service one-shot `moodle-seed` (image `postgres:16`, `restart: "no"`, `entrypoint sh /seed/seed.sh`), entrypoint idempotent (poll `mdl_course` puis `psql -f /seed/seed-course.sql`), SQL data-only (`INSERT ... WHERE NOT EXISTS` sur `idnumber='academy-seed'`), staging `$APP_DIR/seed/`, parité structurelle Linux/Windows (`seedScriptBody()`/`seedCourseSqlBody()` + `escapeCmd()`). ✅ **TERMINÉ S-006** (idempotence prouvée PostgreSQL 16 réel)
-| ACADEMY-6-6 | Dogfooding : build réel de l'installeur Linux sur un conteneur éphémère, validation des étapes 1→7 — ✅ **TERMINÉ S-007** (run réel complet : PostgreSQL/Ollama/Moodle healthy, seed `INSERT 0 1`→`INSERT 0 0`, Moodle 5.2.3 HTTP 200 ; 5 écarts de scaffold inexécutable découverts + corrigés D-ACADEMY-6-14..17)
-| ACADEMY-6-7 | Cucumber BDD : scénarios installeur étendus (contenu OS, compose, idempotence, erreurs, opencode.json) — ✅ **TERMINÉ S-008** : +6 scénarios BDD, +7 unit, +1 TestKit ; alignement du contenu OS sur D-ACADEMY-6-10 (hôte = Docker only) ; RED prouvé aux 3 niveaux, GREEN 28 unit + 6 functional + 21 scénarios
+| ACADEMY-1-0 | Extension typÃ©e `academyInstaller` (applicationName, applicationVersion, javaVersion, gradleVersion, targets, compose options, credentials via env) â pattern Property-based â
+| ACADEMY-1-1 | TÃ¢ches `generateLinuxInstaller` / `generateWindowsInstaller` / `generateMacInstaller` / `buildAllInstallers` (agrÃ©gat) â registration + dÃ©pendances â
+| ACADEMY-1-2 | Tests unitaires : chargement du plugin, dÃ©fauts d'extension, aggregation correcte â
 |===
 
-=== ACADEMY-5 : Intégration du contrat InteractionProtocol (opencode)
+=== ACADEMY-6 : Installeur hybride multiplateforme (machine d'expÃ©rimentation)
 
-*Statut* : ✅ TERMINÉ (S-009) — ACADEMY-5-0 (cadrage `CADRAGE_EPIC_ACADEMY_5_OPENCODE.adoc`, D-ACADEMY-5-1..11) ✅ S-009 ; **ACADEMY-5-1 (domaine + wiring + dogfooding) ✅ S-009** ; **ACADEMY-5-2 ✅ ABSORBÉE S-009** (le `project/` généré = projet consommateur).
+*Statut* : â TERMINÃ (S-008) â ACADEMY-6-0 (cadrage) â S-003 â doc `CADRAGE_EPIC_ACADEMY_INSTALLER.adoc` (constats, dÃ©cisions D-ACADEMY-6-1..17, options Ã©cartÃ©es, articulation 1â6â5â7) ; **ACADEMY-6-4 (scaffold compose complet) â S-005, corrigÃ© S-007** (images rÃ©elles) ; **ACADEMY-6-5 (seed DB data-only) â S-006** ; **ACADEMY-6-6 (dogfooding bout-en-bout) â S-007** ; **ACADEMY-6-7 (BDD Ã©tendu + hÃ´te Docker-only) â S-008** ; **ACADEMY-6-1/2/3 â CADUQUES S-008** (absorbÃ©s par 6-7).
 
-*Livré* : domaine pur `education.cccp.academy.opencode` (`OpenCodeConfig`, `OpenCodePlugin`, `OpenCodeCatalog` — 11 plugins publics catalogués, tâches vérifiées source S-009 —, `OpenCodeConfigGenerator` JSON zéro-lib, `LearnerGuideGenerator` `AGENTS.md`, `WorkspaceDockerfileGenerator` base `gradle:9.7.1-jdk25`) ; service `workspace` dans `composeBody()` (`build: ./project`, profile `agent` opt-in, TODO S-007 résolu) ; `$APP_DIR/project/{Dockerfile,opencode.json,AGENTS.md}` générés (parité structurelle Linux/Windows) ; extension +3 properties (`openCodeEnabled`/`openCodeModel`/`openCodeProviderUrl`).
-
-*Dogfooding (preuve réelle)* : installeur Linux exécuté dans un HOME isolé → `sh -n` + `docker compose config` + `jq` VALIDES, `docker build` du Dockerfile généré SUCCÈS, `opencode 1.18.31` en tant que `learner`. Bug attrapé (D-ACADEMY-5-11) : install opencode en root → `/root/.opencode` invisible au learner, corrigé (`USER learner` avant install).
+*Orientation actÃ©e (S-002)* : la ressource contient TOUT pour expÃ©rimenter la formation :
+- HÃ´te : Docker uniquement (D-ACADEMY-6-10 â le toolchain Java/Gradle vit dans l'image workspace).
+- Docker : Moodle + PostgreSQL (volumes nommÃ©s + base seedÃ©e) + Ollama (runtime LLM) + Portainer (GUI Docker, remplace Docker Desktop) + conteneur workspace zsh+opencode.
+- opencode (hÃ´te ou conteneur) dÃ©clenche les tÃ¢ches Gradle de l'Ã©cosystÃ¨me sur le projet apprenant.
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-5-0 | Cadrage InteractionProtocol — articulation opencode.json ↔ tâches Gradle education.cccp, service workspace (image générée) ✅ S-009
-| ACADEMY-5-1 | Exposition des tâches Gradle publiques + `opencode.json` + `AGENTS.md` + image workspace générée (profile `agent`) ✅ S-009
-| ACADEMY-5-2 | Provision du projet consommateur `education.cccp` — **✅ ABSORBÉE S-009** (le `project/` généré : Dockerfile + opencode.json + AGENTS.md + README)
+| ACADEMY-6-0 | Cadrage architecture (gouvernance pure) : frontiÃ¨re installateur/KINSHASA, contenu des scripts, seed DB, articulation ACADEMY-1/5/6/7, doc CADRAGE_EPIC_ACADEMY_INSTALLER.adoc â S-003
+| ACADEMY-6-1 | GÃ©nÃ©rateur d'installateur Linux (`.sh`) : bootstrap Docker, tÃ©lÃ©chargement Java Temurin 25, Gradle 9.7.1, PATH/JAVA_HOME/alternatives, garde idempotence â **â CADUQUE S-008** (D-ACADEMY-6-10 : hÃ´te = Docker only ; provisioning hÃ´te retirÃ©, absorbÃ© par 6-7)
+| ACADEMY-6-2 | GÃ©nÃ©rateur d'installateur Windows (`.bat`) : vÃ©rif admin, PowerShell downloads, variables d'environnement, profil 64-bit â **â CADUQUE S-008** (D-ACADEMY-6-10)
+| ACADEMY-6-3 | GÃ©nÃ©rateur d'installateur macOS (`.sh`) : Homebrew/cask Docker Desktop, dÃ©tection arch, Java/Gradle via brew, sans sudo â **â CADUQUE S-008** (D-ACADEMY-6-10)
+| ACADEMY-6-4 | GÃ©nÃ©ration `docker-compose.yml` : services Moodle + **PostgreSQL** (base Moodle, `POSTGRES_PASSWORD`/`POSTGRES_DB`, volumes persistants, D-ACADEMY-6-13) + workspace opencode zsh + **Ollama** (image `ollama/ollama`, volume modÃ¨les, port `11434`, D-ACADEMY-6-11) + **Portainer** (image `portainer/portainer`, port `9000`, volume donnÃ©es, mount `/var/run/docker.sock` â surface GUI remplaÃ§ant Docker Desktop, D-ACADEMY-6-12), **network dÃ©diÃ© `academy-net`, volumes nommÃ©s `postgres-data`/`ollama-models`/`portainer-data`, healthcheck PostgreSQL `pg_isready` + `depends_on: service_healthy`, Moodle cÃ¢blÃ© `pgsql`, fichier `.env` gÃ©nÃ©rÃ© (noms seulement, valeurs runtime)** â paritÃ© **structurelle** Linux/macOS + Windows (`composeBody()`/`envBody()` source unique partagÃ©e par le heredoc bash et le writer batch). â **TERMINÃ S-005** (dogfooding `docker compose config` VALIDE)
+| ACADEMY-6-5 | Seed de la base Moodle + configuration volumes au premier `compose up` â service one-shot `moodle-seed` (image `postgres:16`, `restart: "no"`, `entrypoint sh /seed/seed.sh`), entrypoint idempotent (poll `mdl_course` puis `psql -f /seed/seed-course.sql`), SQL data-only (`INSERT ... WHERE NOT EXISTS` sur `idnumber='academy-seed'`), staging `$APP_DIR/seed/`, paritÃ© structurelle Linux/Windows (`seedScriptBody()`/`seedCourseSqlBody()` + `escapeCmd()`). â **TERMINÃ S-006** (idempotence prouvÃ©e PostgreSQL 16 rÃ©el)
+| ACADEMY-6-6 | Dogfooding : build rÃ©el de l'installeur Linux sur un conteneur Ã©phÃ©mÃ¨re, validation des Ã©tapes 1â7 â â **TERMINÃ S-007** (run rÃ©el complet : PostgreSQL/Ollama/Moodle healthy, seed `INSERT 0 1`â`INSERT 0 0`, Moodle 5.2.3 HTTP 200 ; 5 Ã©carts de scaffold inexÃ©cutable dÃ©couverts + corrigÃ©s D-ACADEMY-6-14..17)
+| ACADEMY-6-7 | Cucumber BDD : scÃ©narios installeur Ã©tendus (contenu OS, compose, idempotence, erreurs, opencode.json) â â **TERMINÃ S-008** : +6 scÃ©narios BDD, +7 unit, +1 TestKit ; alignement du contenu OS sur D-ACADEMY-6-10 (hÃ´te = Docker only) ; RED prouvÃ© aux 3 niveaux, GREEN 28 unit + 6 functional + 21 scÃ©narios
 |===
 
-*Note méthode* : l'implémentation des contrats N0 `FormationRuntimePort`/`InteractionProtocol` (D-ACADEMY-5-8) reste séquencée en ACADEMY-2/3 — elle exige un runtime LLM (BYOK, ✅ ACADEMY-7) et un pont Gradle↔opencode (ACADEMY-8 Ktor). ACADEMY-5 livre l'*exposition*, pas la boucle de session.
+=== ACADEMY-5 : IntÃ©gration du contrat InteractionProtocol (opencode)
 
-=== ACADEMY-7 : Intégration du BYOK LLM (multi-provider)
+*Statut* : â TERMINÃ (S-009) â ACADEMY-5-0 (cadrage `CADRAGE_EPIC_ACADEMY_5_OPENCODE.adoc`, D-ACADEMY-5-1..11) â S-009 ; **ACADEMY-5-1 (domaine + wiring + dogfooding) â S-009** ; **ACADEMY-5-2 â ABSORBÃE S-009** (le `project/` gÃ©nÃ©rÃ© = projet consommateur).
 
-*Statut* : ✅ TERMINÉ (S-010) — ACADEMY-7-0 (cadrage `CADRAGE_EPIC_ACADEMY_7_BYOK.adoc`, D-ACADEMY-7-1..10, mapping provider vérifié S-010) ✅ ; **ACADEMY-7-1 (domaine `academy.byok` + générateur multi-provider) ✅ S-010** ; **ACADEMY-7-2 (wiring + chaîne BYOK) ✅ S-010** ; **ACADEMY-7-3 (BDD + dogfooding) ✅ S-010**.
+*LivrÃ©* : domaine pur `education.cccp.academy.opencode` (`OpenCodeConfig`, `OpenCodePlugin`, `OpenCodeCatalog` â 11 plugins publics cataloguÃ©s, tÃ¢ches vÃ©rifiÃ©es source S-009 â, `OpenCodeConfigGenerator` JSON zÃ©ro-lib, `LearnerGuideGenerator` `AGENTS.md`, `WorkspaceDockerfileGenerator` base `gradle:9.7.1-jdk25`) ; service `workspace` dans `composeBody()` (`build: ./project`, profile `agent` opt-in, TODO S-007 rÃ©solu) ; `$APP_DIR/project/{Dockerfile,opencode.json,AGENTS.md}` gÃ©nÃ©rÃ©s (paritÃ© structurelle Linux/Windows) ; extension +3 properties (`openCodeEnabled`/`openCodeModel`/`openCodeProviderUrl`).
 
-*Livré* : domaine pur `education.cccp.academy.byok` (`ByokProviderSpec` + `ByokProviderCatalog`, mapping total `LlmProviderKind` → provider opencode réel : `ollama`, `ollama-cloud` `https://ollama.com/v1`/`OLLAMA_API_KEY`, `google` npm `@ai-sdk/google`/`GEMINI_API_KEY`, `huggingface` `https://router.huggingface.co/v1`/`HF_TOKEN`, `custom`) ; `OpenCodeConfig` +`provider`/`apiKeyEnvVar` (défaut byte-identique ACADEMY-5) ; `OpenCodeConfigGenerator` multi-provider (`apiKey` toujours `{env:NAME}`, interpolation officielle opencode — jamais la valeur) ; `LearnerGuideGenerator` section BYOK concrète ; extension +2 properties (`openCodeProvider` défaut `OLLAMA_LOCAL`, `openCodeApiKeyEnvVar`) ; `.env` documente le nom (valeur vide) et `composeBody()` transmet la variable au service `workspace`. Dépendance N0 `runtime-contracts:0.0.1` (**supersede D-ACADEMY-5-9**).
-
-*Dogfooding (preuve réelle)* : consommateur transitoire /tmp, installeur exécuté en HOME isolé — provider GEMINI : `sh -n` + `docker compose config` + `jq` VALIDES, `.env` `GEMINI_API_KEY=` (vide), compose transmet `GEMINI_API_KEY: ${GEMINI_API_KEY}` ; **preuve de non-fuite** : avec `dummy-not-a-real-key`, la valeur est dans le `compose config` et **absente du `opencode.json`** ; défaut OLLAMA_LOCAL : `opencode.json` **byte-identique** ACADEMY-5.
+*Dogfooding (preuve rÃ©elle)* : installeur Linux exÃ©cutÃ© dans un HOME isolÃ© â `sh -n` + `docker compose config` + `jq` VALIDES, `docker build` du Dockerfile gÃ©nÃ©rÃ© SUCCÃS, `opencode 1.18.31` en tant que `learner`. Bug attrapÃ© (D-ACADEMY-5-11) : install opencode en root â `/root/.opencode` invisible au learner, corrigÃ© (`USER learner` avant install).
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-7-0 | Cadrage BYOK — provider N0 → provider opencode, clé par nom d'env var, options écartées ✅ S-010
-| ACADEMY-7-1 | Domaine `academy.byok` (`ByokProviderSpec`/`ByokProviderCatalog`) + `OpenCodeConfig` +2 champs + `OpenCodeConfigGenerator` multi-provider + `LearnerGuideGenerator` BYOK + dépendance N0 ✅ S-010
-| ACADEMY-7-2 | Extension +2 properties + `InstallerPlatform`/`GenerateInstallerTask` + `.env` nom-seul + compose transmet la variable + parité Linux/Windows ✅ S-010
-| ACADEMY-7-3 | BDD `academy_byok.feature` `@byok` 8 scénarios + runner dédié + dogfooding réel (clé absente du JSON) ✅ S-010
+| ACADEMY-5-0 | Cadrage InteractionProtocol â articulation opencode.json â tÃ¢ches Gradle education.cccp, service workspace (image gÃ©nÃ©rÃ©e) â S-009
+| ACADEMY-5-1 | Exposition des tÃ¢ches Gradle publiques + `opencode.json` + `AGENTS.md` + image workspace gÃ©nÃ©rÃ©e (profile `agent`) â S-009
+| ACADEMY-5-2 | Provision du projet consommateur `education.cccp` â **â ABSORBÃE S-009** (le `project/` gÃ©nÃ©rÃ© : Dockerfile + opencode.json + AGENTS.md + README)
 |===
 
-*Note* : `poolPorts` (N0) n'est pas rendu dans `opencode.json` — c'est une concern de rotation runtime (codebase N1 `LlmProviderResolver`) ; l'agent parle au endpoint cloud officiel (D-ACADEMY-7-9).
+*Note mÃ©thode* : l'implÃ©mentation des contrats N0 `FormationRuntimePort`/`InteractionProtocol` (D-ACADEMY-5-8) reste sÃ©quencÃ©e en ACADEMY-2/3 â elle exige un runtime LLM (BYOK, â ACADEMY-7) et un pont Gradleâopencode (ACADEMY-8 Ktor). ACADEMY-5 livre l'*exposition*, pas la boucle de session.
+
+=== ACADEMY-7 : IntÃ©gration du BYOK LLM (multi-provider)
+
+*Statut* : â TERMINÃ (S-010) â ACADEMY-7-0 (cadrage `CADRAGE_EPIC_ACADEMY_7_BYOK.adoc`, D-ACADEMY-7-1..10, mapping provider vÃ©rifiÃ© S-010) â ; **ACADEMY-7-1 (domaine `academy.byok` + gÃ©nÃ©rateur multi-provider) â S-010** ; **ACADEMY-7-2 (wiring + chaÃ®ne BYOK) â S-010** ; **ACADEMY-7-3 (BDD + dogfooding) â S-010**.
+
+*LivrÃ©* : domaine pur `education.cccp.academy.byok` (`ByokProviderSpec` + `ByokProviderCatalog`, mapping total `LlmProviderKind` â provider opencode rÃ©el : `ollama`, `ollama-cloud` `https://ollama.com/v1`/`OLLAMA_API_KEY`, `google` npm `@ai-sdk/google`/`GEMINI_API_KEY`, `huggingface` `https://router.huggingface.co/v1`/`HF_TOKEN`, `custom`) ; `OpenCodeConfig` +`provider`/`apiKeyEnvVar` (dÃ©faut byte-identique ACADEMY-5) ; `OpenCodeConfigGenerator` multi-provider (`apiKey` toujours `{env:NAME}`, interpolation officielle opencode â jamais la valeur) ; `LearnerGuideGenerator` section BYOK concrÃ¨te ; extension +2 properties (`openCodeProvider` dÃ©faut `OLLAMA_LOCAL`, `openCodeApiKeyEnvVar`) ; `.env` documente le nom (valeur vide) et `composeBody()` transmet la variable au service `workspace`. DÃ©pendance N0 `runtime-contracts:0.0.1` (**supersede D-ACADEMY-5-9**).
+
+*Dogfooding (preuve rÃ©elle)* : consommateur transitoire /tmp, installeur exÃ©cutÃ© en HOME isolÃ© â provider GEMINI : `sh -n` + `docker compose config` + `jq` VALIDES, `.env` `GEMINI_API_KEY=` (vide), compose transmet `GEMINI_API_KEY: ${GEMINI_API_KEY}` ; **preuve de non-fuite** : avec `dummy-not-a-real-key`, la valeur est dans le `compose config` et **absente du `opencode.json`** ; dÃ©faut OLLAMA_LOCAL : `opencode.json` **byte-identique** ACADEMY-5.
+
+[cols="2,3", options="header"]
+|===
+| US | Description
+| ACADEMY-7-0 | Cadrage BYOK â provider N0 â provider opencode, clÃ© par nom d'env var, options Ã©cartÃ©es â S-010
+| ACADEMY-7-1 | Domaine `academy.byok` (`ByokProviderSpec`/`ByokProviderCatalog`) + `OpenCodeConfig` +2 champs + `OpenCodeConfigGenerator` multi-provider + `LearnerGuideGenerator` BYOK + dÃ©pendance N0 â S-010
+| ACADEMY-7-2 | Extension +2 properties + `InstallerPlatform`/`GenerateInstallerTask` + `.env` nom-seul + compose transmet la variable + paritÃ© Linux/Windows â S-010
+| ACADEMY-7-3 | BDD `academy_byok.feature` `@byok` 8 scÃ©narios + runner dÃ©diÃ© + dogfooding rÃ©el (clÃ© absente du JSON) â S-010
+|===
+
+*Note* : `poolPorts` (N0) n'est pas rendu dans `opencode.json` â c'est une concern de rotation runtime (codebase N1 `LlmProviderResolver`) ; l'agent parle au endpoint cloud officiel (D-ACADEMY-7-9).
 
 === ACADEMY-8 : Webhooks Moodle + bridge Ktor
 
-*Statut* : ✅ TERMINÉ (S-011) — ACADEMY-8-0 (cadrage `CADRAGE_EPIC_ACADEMY_8_KTOR.adoc`, D-ACADEMY-8-1..10) ✅ ; **ACADEMY-8-1 (domaine `academy.bridge` + serveur Ktor) ✅ S-011** ; **ACADEMY-8-2 (tâche opt-in + scaffold) ✅ S-011** ; **ACADEMY-8-3 (BDD + dogfooding) ✅ S-011**.
+*Statut* : â TERMINÃ (S-011) â ACADEMY-8-0 (cadrage `CADRAGE_EPIC_ACADEMY_8_KTOR.adoc`, D-ACADEMY-8-1..10) â ; **ACADEMY-8-1 (domaine `academy.bridge` + serveur Ktor) â S-011** ; **ACADEMY-8-2 (tÃ¢che opt-in + scaffold) â S-011** ; **ACADEMY-8-3 (BDD + dogfooding) â S-011**.
 
-*Livré* : domaine pur `education.cccp.academy.bridge` (`MoodleEvent` — schéma **academy** à payload opaque, jamais un format Moodle tiers ; `BridgeEventTranslator` → `SessionPrompt` N0 à session id **stable** via `UUID.nameUUIDFromBytes`, rejouable ; `BridgeRoutes` table unique `/health`+`/events/moodle`+`/session` ; `BridgeServerConfig` ; `BridgeWire` **anti-corruption** — les contrats N0 ne sont pas `@Serializable` ; `ByokBridgeSupport`) + serveur `WebhookBridgeServer` (`installBridge` module unique test+prod, `startBridge` Netty daemon, acks, 400/404) + tâche `serveWebhookBridge` **opt-in** (`@DisableCachingByDefault`, `onlyIf { bridgeEnabled }`, seam `serverLauncher`) + extension +3 properties (`bridgeEnabled` défaut `false`, `bridgeHost` `127.0.0.1`, `bridgePort` `8765`) + `AGENTS.md` section bridge **conditionnelle** (`BridgeGuide`). Le bridge **route et acquitte — il ne pense pas** (zéro LLM).
+*LivrÃ©* : domaine pur `education.cccp.academy.bridge` (`MoodleEvent` â schÃ©ma **academy** Ã  payload opaque, jamais un format Moodle tiers ; `BridgeEventTranslator` â `SessionPrompt` N0 Ã  session id **stable** via `UUID.nameUUIDFromBytes`, rejouable ; `BridgeRoutes` table unique `/health`+`/events/moodle`+`/session` ; `BridgeServerConfig` ; `BridgeWire` **anti-corruption** â les contrats N0 ne sont pas `@Serializable` ; `ByokBridgeSupport`) + serveur `WebhookBridgeServer` (`installBridge` module unique test+prod, `startBridge` Netty daemon, acks, 400/404) + tÃ¢che `serveWebhookBridge` **opt-in** (`@DisableCachingByDefault`, `onlyIf { bridgeEnabled }`, seam `serverLauncher`) + extension +3 properties (`bridgeEnabled` dÃ©faut `false`, `bridgeHost` `127.0.0.1`, `bridgePort` `8765`) + `AGENTS.md` section bridge **conditionnelle** (`BridgeGuide`). Le bridge **route et acquitte â il ne pense pas** (zÃ©ro LLM).
 
-*Dogfooding (preuve réelle)* : consommateur transitoire /tmp, serveur lancé par la tâche Gradle port 8791, `curl` réel — `GET /health` 200 `{"status":"up","provider":"ollama","model":"gpt-oss:120b-cloud"}`, `POST /events/moodle` ack `COMPLETED` session stable, `POST /session` ack, JSON invalide **400**, route inconnue **404**, arrêt propre.
+*Dogfooding (preuve rÃ©elle)* : consommateur transitoire /tmp, serveur lancÃ© par la tÃ¢che Gradle port 8791, `curl` rÃ©el â `GET /health` 200 `{"status":"up","provider":"ollama","model":"gpt-oss:120b-cloud"}`, `POST /events/moodle` ack `COMPLETED` session stable, `POST /session` ack, JSON invalide **400**, route inconnue **404**, arrÃªt propre.
 
-*Note de gouvernance* : la justification de la vision § 8 D4 (« le bridge opencode existe déjà ») était **inexacte** — le bridge codebase est stdin/stdout, pas HTTP. Ktor est acté par décision pilote mais documenté comme **transport additionnel** (D-ACADEMY-8-1), et le daemon N1 n'est pas réutilisé (academy ne consomme pas les tâches N1).
+*Note de gouvernance* : la justification de la vision Â§ 8 D4 (Â« le bridge opencode existe dÃ©jÃ  Â») Ã©tait **inexacte** â le bridge codebase est stdin/stdout, pas HTTP. Ktor est actÃ© par dÃ©cision pilote mais documentÃ© comme **transport additionnel** (D-ACADEMY-8-1), et le daemon N1 n'est pas rÃ©utilisÃ© (academy ne consomme pas les tÃ¢ches N1).
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-8-0 | Cadrage bridge Ktor — transport additionnel, schéma academy, options écartées ✅ S-011
-| ACADEMY-8-1 | Domaine `academy.bridge` (`MoodleEvent`/`BridgeEventTranslator`/`BridgeRoutes`/`BridgeServerConfig`/`BridgeWire`/`ByokBridgeSupport`) + serveur `WebhookBridgeServer` Ktor ✅ S-011
-| ACADEMY-8-2 | Extension +3 properties + tâche `serveWebhookBridge` opt-in + `AGENTS.md` conditionnel ✅ S-011
-| ACADEMY-8-3 | BDD `academy_bridge.feature` `@bridge` 6 scénarios + runner dédié + dogfooding réel serveur/curl ✅ S-011
+| ACADEMY-8-0 | Cadrage bridge Ktor â transport additionnel, schÃ©ma academy, options Ã©cartÃ©es â S-011
+| ACADEMY-8-1 | Domaine `academy.bridge` (`MoodleEvent`/`BridgeEventTranslator`/`BridgeRoutes`/`BridgeServerConfig`/`BridgeWire`/`ByokBridgeSupport`) + serveur `WebhookBridgeServer` Ktor â S-011
+| ACADEMY-8-2 | Extension +3 properties + tÃ¢che `serveWebhookBridge` opt-in + `AGENTS.md` conditionnel â S-011
+| ACADEMY-8-3 | BDD `academy_bridge.feature` `@bridge` 6 scÃ©narios + runner dÃ©diÃ© + dogfooding rÃ©el serveur/curl â S-011
 |===
 
-=== ACADEMY-4 : Consommation du matériel versionné (MaterialUpdateContract)
+=== ACADEMY-4 : Consommation du matÃ©riel versionnÃ© (MaterialUpdateContract)
 
-*Statut* : ✅ TERMINÉ (S-012) — ACADEMY-4-0 (cadrage `CADRAGE_EPIC_ACADEMY_4_MATERIAL.adoc`, D-ACADEMY-4-1..12) ✅ ; **ACADEMY-4-1 (domaine `academy.material`) ✅ S-012** ; **ACADEMY-4-2 (wiring + tâche + scaffold) ✅ S-012** ; **ACADEMY-4-3 (BDD + dogfooding) ✅ S-012**.
+*Statut* : â TERMINÃ (S-012) â ACADEMY-4-0 (cadrage `CADRAGE_EPIC_ACADEMY_4_MATERIAL.adoc`, D-ACADEMY-4-1..12) â ; **ACADEMY-4-1 (domaine `academy.material`) â S-012** ; **ACADEMY-4-2 (wiring + tÃ¢che + scaffold) â S-012** ; **ACADEMY-4-3 (BDD + dogfooding) â S-012**.
 
-*Correction du cadrage* : la définition d'origine (« implémenter l'interface `MaterialUpdateContract` ; recevoir le matériel ; alimenter le seed Moodle ») était **inexacte sur trois points**, corrigée par l'audit S-012 :
+*Correction du cadrage* : la dÃ©finition d'origine (Â« implÃ©menter l'interface `MaterialUpdateContract` ; recevoir le matÃ©riel ; alimenter le seed Moodle Â») Ã©tait **inexacte sur trois points**, corrigÃ©e par l'audit S-012 :
 
 . `MaterialUpdateContract` est une **data class** ; l'interface est `MaterialUpdateResolver`.
-. Le **transport git appartient au bureau** (vision § 3.2 : « bureau l'implémente, academy le lit ») — academy n'exécute jamais git (`BUREAU-3`, 🔴 À FAIRE).
-. Alimenter le seed Moodle exige le contrat SPG/SPD canonique (MVP0 training non fait) → **US différée** (D-ACADEMY-4-12).
+. Le **transport git appartient au bureau** (vision Â§ 3.2 : Â« bureau l'implÃ©mente, academy le lit Â») â academy n'exÃ©cute jamais git (`BUREAU-3`, ð´ Ã FAIRE).
+. Alimenter le seed Moodle exige le contrat SPG/SPD canonique (MVP0 training non fait) â **US diffÃ©rÃ©e** (D-ACADEMY-4-12).
 
-*Livré* : domaine pur `education.cccp.academy.material` (`MaterialArtifactType` — 6 livrables, `fromPivotType` ne devine jamais ; `MaterialRequirement` — lecture du N0 ; `MaterialManifest` — lecture du **pivot EPIC K** `metadata.json`, tolérante (`ignoreUnknownKeys`, JSON malformé → `null`) ; `MaterialReadiness` sealed `Ready`/`Incomplete`/`Empty` ; `MaterialInspector` — verdict pur, **jamais d'exception sur matériel absent** ; `MaterialGuideGenerator`) + tâche `InspectTrainingMaterialTask` (thin-wrapper : lit les `*.json` du `materialDir`, n'échoue **que** si une exigence est déclarée non satisfaite) + extension +4 properties (`materialRemoteUrl` vide par défaut, `materialCurrentVersion`, `materialDir` → `material`, `materialExpectedTypes`) + `InstallerPlatform.material` + scaffold `MATERIAL.md` **conditionnel** sous `$APP_DIR/project/` (source unique bash/batch, parité structurelle Linux/Windows).
+*LivrÃ©* : domaine pur `education.cccp.academy.material` (`MaterialArtifactType` â 6 livrables, `fromPivotType` ne devine jamais ; `MaterialRequirement` â lecture du N0 ; `MaterialManifest` â lecture du **pivot EPIC K** `metadata.json`, tolÃ©rante (`ignoreUnknownKeys`, JSON malformÃ© â `null`) ; `MaterialReadiness` sealed `Ready`/`Incomplete`/`Empty` ; `MaterialInspector` â verdict pur, **jamais d'exception sur matÃ©riel absent** ; `MaterialGuideGenerator`) + tÃ¢che `InspectTrainingMaterialTask` (thin-wrapper : lit les `*.json` du `materialDir`, n'Ã©choue **que** si une exigence est dÃ©clarÃ©e non satisfaite) + extension +4 properties (`materialRemoteUrl` vide par dÃ©faut, `materialCurrentVersion`, `materialDir` â `material`, `materialExpectedTypes`) + `InstallerPlatform.material` + scaffold `MATERIAL.md` **conditionnel** sous `$APP_DIR/project/` (source unique bash/batch, paritÃ© structurelle Linux/Windows).
 
-*Dogfooding (preuve réelle)* : consommateur transitoire `/tmp` + pivots EPIC K réels → **READY** (SPG+SLIDES), **FAIL** actionnable (`outdated (expected version v2.0)`), **FAIL** (`missing QUIZ`), **SUCCESS** `nothing to verify` (backward compat) ; `MATERIAL.md` généré + `sh -n` VALIDE + `grep pullMaterial` = 0. **Découverte du dogfooding** : `materialExpectedTypes` renseigné **sans** remote était traité comme « pas d'exigence » → silencieusement ignoré ; correctif TDD `hasRequirement()`.
+*Dogfooding (preuve rÃ©elle)* : consommateur transitoire `/tmp` + pivots EPIC K rÃ©els â **READY** (SPG+SLIDES), **FAIL** actionnable (`outdated (expected version v2.0)`), **FAIL** (`missing QUIZ`), **SUCCESS** `nothing to verify` (backward compat) ; `MATERIAL.md` gÃ©nÃ©rÃ© + `sh -n` VALIDE + `grep pullMaterial` = 0. **DÃ©couverte du dogfooding** : `materialExpectedTypes` renseignÃ© **sans** remote Ã©tait traitÃ© comme Â« pas d'exigence Â» â silencieusement ignorÃ© ; correctif TDD `hasRequirement()`.
 
-*Frontière vérifiable mécaniquement* : `grep ProcessBuilder` / git dans le code academy prod = **0**.
+*FrontiÃ¨re vÃ©rifiable mÃ©caniquement* : `grep ProcessBuilder` / git dans le code academy prod = **0**.
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-4-0 | Cadrage `CADRAGE_EPIC_ACADEMY_4_MATERIAL.adoc` — frontière des verbes corrigée, 9 constats, D-ACADEMY-4-1..12 ✅ S-012
-| ACADEMY-4-1 | Domaine pur `academy.material` (lecture N0 + pivot EPIC K + verdict sealed + guide) ✅ S-012
-| ACADEMY-4-2 | Extension +4 properties + tâche `inspectTrainingMaterial` + `MATERIAL.md` conditionnel ✅ S-012
-| ACADEMY-4-3 | BDD `academy_material.feature` `@material` 8 scénarios + runner dédié + dogfooding réel ✅ S-012
-| ACADEMY-4-2* | Alimenter le cours Moodle seedé depuis le matériel reçu — **DIFFÉRÉE (D-ACADEMY-4-12)** : exige le contrat SPG/SPD canonique (MVP0 training). À renuméroter lors d'un cadrage de l'ingestion (training)
+| ACADEMY-4-0 | Cadrage `CADRAGE_EPIC_ACADEMY_4_MATERIAL.adoc` â frontiÃ¨re des verbes corrigÃ©e, 9 constats, D-ACADEMY-4-1..12 â S-012
+| ACADEMY-4-1 | Domaine pur `academy.material` (lecture N0 + pivot EPIC K + verdict sealed + guide) â S-012
+| ACADEMY-4-2 | Extension +4 properties + tÃ¢che `inspectTrainingMaterial` + `MATERIAL.md` conditionnel â S-012
+| ACADEMY-4-3 | BDD `academy_material.feature` `@material` 8 scÃ©narios + runner dÃ©diÃ© + dogfooding rÃ©el â S-012
+| ACADEMY-4-2* | Alimenter le cours Moodle seedÃ© depuis le matÃ©riel reÃ§u â **DIFFÃRÃE (D-ACADEMY-4-12)** : exige le contrat SPG/SPD canonique (MVP0 training). Ã renumÃ©roter lors d'un cadrage de l'ingestion (training)
 |===
 
-=== ACADEMY-2 : Intégration du contrat FormationRuntimePort
+=== ACADEMY-2 : IntÃ©gration du contrat FormationRuntimePort
 
-*Statut* : ✅ CLOS côté academy (S-013) — **frontière runtime actée**
+*Statut* : â CLOS cÃ´tÃ© academy (S-013) â **frontiÃ¨re runtime actÃ©e**
 (D-ACADEMY-11-1, arbitrage pilote 2026-09-21).
 
 La boucle runtime (`FormationRuntimePort`, `InteractionProtocol`) n'est **pas**
-implémentée par academy. Trois sources concordantes le tranchent :
-`VISION_FORMATION_INTERACTIVE.adoc` § D3 + itération 9 (« Split — academy =
-infra OSS, **edster/workspace-gradle = runtime agentique privé**, LocalAdapter +
-CloudAdapter »), la KDoc `bureau/BureauPlugin.kt:24`, et la règle licence
-3 étages (`AGENTS.adoc` : « orchestration agentique = privé, la marge »).
-`VISION_PIPELINE_FORMATION` § 6 (« academy = implémenteur ») est **contredit**
+implÃ©mentÃ©e par academy. Trois sources concordantes le tranchent :
+`VISION_FORMATION_INTERACTIVE.adoc` Â§ D3 + itÃ©ration 9 (Â« Split â academy =
+infra OSS, **edster/workspace-gradle = runtime agentique privÃ©**, LocalAdapter +
+CloudAdapter Â»), la KDoc `bureau/BureauPlugin.kt:24`, et la rÃ¨gle licence
+3 Ã©tages (`AGENTS.adoc` : Â« orchestration agentique = privÃ©, la marge Â»).
+`VISION_PIPELINE_FORMATION` Â§ 6 (Â« academy = implÃ©menteur Â») est **contredit**
 par ces trois sources.
 
-Ce qui **est** livré côté academy : le contrat `ToolExposure` (N0) est branché —
-`OpenCodeCatalog.exposure()` le lit et `LearnerGuideGenerator` en dérive le
-guardrail `foundry/public` (fin du triple énoncé commentaire/prose/test).
+Ce qui **est** livrÃ© cÃ´tÃ© academy : le contrat `ToolExposure` (N0) est branchÃ© â
+`OpenCodeCatalog.exposure()` le lit et `LearnerGuideGenerator` en dÃ©rive le
+guardrail `foundry/public` (fin du triple Ã©noncÃ© commentaire/prose/test).
 
-=== ACADEMY-3 : Intégration du contrat SessionMemoryContract
+=== ACADEMY-3 : IntÃ©gration du contrat SessionMemoryContract
 
-*Statut* : ✅ CLOS côté academy (S-013) — **l'implémenteur existe déjà**.
+*Statut* : â CLOS cÃ´tÃ© academy (S-013) â **l'implÃ©menteur existe dÃ©jÃ **.
 
-Le TODO « `SessionMemoryContract` : zéro implémenteur » (VISION § 6, repris
-S-012) est **périmé** : `codex-plugin/src/main/kotlin/codex/profile/PgVectorSessionMemory.kt:37`
-implémente le contrat N0 depuis S-094 (EPIC CDX-RC-04) — persistance pgvector,
-embedding ONNX `AllMiniLmL6V2`, tâche `persistLearnerProfile`. Le VISION § 6
-était vrai à l'écriture ; il ne l'est plus.
+Le TODO Â« `SessionMemoryContract` : zÃ©ro implÃ©menteur Â» (VISION Â§ 6, repris
+S-012) est **pÃ©rimÃ©** : `codex-plugin/src/main/kotlin/codex/profile/PgVectorSessionMemory.kt:37`
+implÃ©mente le contrat N0 depuis S-094 (EPIC CDX-RC-04) â persistance pgvector,
+embedding ONNX `AllMiniLmL6V2`, tÃ¢che `persistLearnerProfile`. Le VISION Â§ 6
+Ã©tait vrai Ã  l'Ã©criture ; il ne l'est plus.
 
-=== ACADEMY-11 : Injection du matériel pédagogique dans Moodle
+=== ACADEMY-11 : Injection du matÃ©riel pÃ©dagogique dans Moodle
 
-*Statut* : ✅ **TERMINÉ 4/4 US (S-016)** — **arbitrage pilote 2026-09-21** : academy
+*Statut* : â **TERMINÃ 4/4 US (S-016)** â **arbitrage pilote 2026-09-21** : academy
 **consomme** la formation produite par training et **installe le runtime Docker**
-pour l'acheteur ; il **injecte de la data structurée** AsciiDoc dans Moodle — il
-**n'implémente pas** la boucle runtime.
+pour l'acheteur ; il **injecte de la data structurÃ©e** AsciiDoc dans Moodle â il
+**n'implÃ©mente pas** la boucle runtime.
 
-*Découverte décisive (audit image S-013)* : l'image
-`erseco/alpine-moodle:v5.2.3` **embarque des outils natifs** —
+*DÃ©couverte dÃ©cisive (audit image S-013)* : l'image
+`erseco/alpine-moodle:v5.2.3` **embarque des outils natifs** â
 `moodle-blueprint` (`/usr/local/bin/moodle-blueprint`, format Moodle Playground,
-appliqué **automatiquement au démarrage** via `MOODLE_BLUEPRINT` ; étapes
-implémentées `createCategory`/`createCourse`/`createUser(s)`/`enrolUser`/
-`setConfig`/`installTheme`…, mais `createSection`/`addModule` = **PLANNED**) et
+appliquÃ© **automatiquement au dÃ©marrage** via `MOODLE_BLUEPRINT` ; Ã©tapes
+implÃ©mentÃ©es `createCategory`/`createCourse`/`createUser(s)`/`enrolUser`/
+`setConfig`/`installTheme`â¦, mais `createSection`/`addModule` = **PLANNED**) et
 **`moosh`** (`/usr/local/bin/moosh`, Moodle Shell : `course-create -r`
 **idempotent**, `activity-add`, `section-config-set`, `course-restore`).
-L'applicateur **pilote ces outils** : **zéro PHP maison, zéro SQL, zéro DDL,
-zéro stack**.
+L'applicateur **pilote ces outils** : **zÃ©ro PHP maison, zÃ©ro SQL, zÃ©ro DDL,
+zÃ©ro stack**.
 
-*Décisions* : `CADRAGE_EPIC_ACADEMY_11_MOODLE.adoc` (D-ACADEMY-11-1..10).
-Structurantes : frontière runtime actée ; mécanisme = outils natifs de l'image ;
+*DÃ©cisions* : `CADRAGE_EPIC_ACADEMY_11_MOODLE.adoc` (D-ACADEMY-11-1..10).
+Structurantes : frontiÃ¨re runtime actÃ©e ; mÃ©canisme = outils natifs de l'image ;
 domaine pur `academy.moodle` ; academy **ne parse pas** le `.adoc` (payload
-opaque lu Moodle-side) ; service one-shot (pattern `moodle-seed`) ; **dégradé
-par défaut** ; mapping type→activité (SPG→label, SPD→page, QUIZ→quiz,
-DOCUMENT→resource, SLIDES/CAPSULE→url) ; type inconnu **ignoré, jamais deviné** ;
-extension +4 properties opt-in ; plan = contrat stable, applicateur générique.
+opaque lu Moodle-side) ; service one-shot (pattern `moodle-seed`) ; **dÃ©gradÃ©
+par dÃ©faut** ; mapping typeâactivitÃ© (SPGâlabel, SPDâpage, QUIZâquiz,
+DOCUMENTâresource, SLIDES/CAPSULEâurl) ; type inconnu **ignorÃ©, jamais devinÃ©** ;
+extension +4 properties opt-in ; plan = contrat stable, applicateur gÃ©nÃ©rique.
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-11-0 | ✅ Cadrage `CADRAGE_EPIC_ACADEMY_11_MOODLE.adoc` (S-013)
-| ACADEMY-11-1 | ✅ Domaine pur `academy.moodle` (6 fichiers, 20 unit) — S-013
-| ACADEMY-11-2 | ✅ Tâche `generateMoodleImport` + extension +4 properties (7 unit) — S-013
-| ACADEMY-11-3 | ✅ BDD `academy_moodle.feature` 10 scénarios + dogfooding réel Moodle — S-013
-| ACADEMY-11-4 | ✅ Service compose one-shot `moodle-material` (applique `ingest.sh` après le schéma Moodle) + volume partagé `moodle-html` + garde de rejeu `sha256` + 2 scénarios BDD + dogfooding `compose up` réel — S-016 (3 bugs réels attrapés)
+| ACADEMY-11-0 | â Cadrage `CADRAGE_EPIC_ACADEMY_11_MOODLE.adoc` (S-013)
+| ACADEMY-11-1 | â Domaine pur `academy.moodle` (6 fichiers, 20 unit) â S-013
+| ACADEMY-11-2 | â TÃ¢che `generateMoodleImport` + extension +4 properties (7 unit) â S-013
+| ACADEMY-11-3 | â BDD `academy_moodle.feature` 10 scÃ©narios + dogfooding rÃ©el Moodle â S-013
+| ACADEMY-11-4 | â Service compose one-shot `moodle-material` (applique `ingest.sh` aprÃ¨s le schÃ©ma Moodle) + volume partagÃ© `moodle-html` + garde de rejeu `sha256` + 2 scÃ©narios BDD + dogfooding `compose up` rÃ©el â S-016 (3 bugs rÃ©els attrapÃ©s)
 |===
 
-*Note* : l'US « alimenter le seed Moodle » (ancienne ACADEMY-4-2*, différée
-D-ACADEMY-4-12) **est absorbée ici** : c'est précisément l'objet d'ACADEMY-11.
+*Note* : l'US Â« alimenter le seed Moodle Â» (ancienne ACADEMY-4-2*, diffÃ©rÃ©e
+D-ACADEMY-4-12) **est absorbÃ©e ici** : c'est prÃ©cisÃ©ment l'objet d'ACADEMY-11.
 
 === ACADEMY-12 : Provisionnement de l'engine conteneurs par OS
 
-*Statut* : 🟡 EN COURS 3/4 US (S-015) — 12-0 ✅ S-014 + 12-1 ✅ S-014 + 12-2 ✅ S-015 ; **12-3 à faire**.
+*Statut* : ð¡ EN COURS 3/4 US (S-015) â 12-0 â S-014 + 12-1 â S-014 + 12-2 â S-015 ; **12-3 Ã  faire**.
 
 *Source* : Session 014 (**arbitrage pilote 2026-09-25**). L'installeur suppose
-Docker déjà présent ; ACADEMY-12 le **provisionne** par OS, Portainer partout.
+Docker dÃ©jÃ  prÃ©sent ; ACADEMY-12 le **provisionne** par OS, Portainer partout.
 Cadrage : `CADRAGE_EPIC_ACADEMY_12_WINDOWS.adoc`.
 
-*Découverte décisive* : Docker Engine natif Windows ne fait pas tourner les
-images Linux (`docs.docker.com/engine/install/`), « sans WSL » est impossible
-(Docker Desktop **gère** WSL2, activation admin unique + reboot possible), et
-« Engine sans Desktop » sur macOS est impossible (VM obligatoire → Colima).
-Le **runner GitHub Windows a été écarté** (conteneurs Windows only).
+*DÃ©couverte dÃ©cisive* : Docker Engine natif Windows ne fait pas tourner les
+images Linux (`docs.docker.com/engine/install/`), Â« sans WSL Â» est impossible
+(Docker Desktop **gÃ¨re** WSL2, activation admin unique + reboot possible), et
+Â« Engine sans Desktop Â» sur macOS est impossible (VM obligatoire â Colima).
+Le **runner GitHub Windows a Ã©tÃ© Ã©cartÃ©** (conteneurs Windows only).
 
-*Décisions* : `CADRAGE_EPIC_ACADEMY_12_WINDOWS.adoc` (D-ACADEMY-12-1..8).
+*DÃ©cisions* : `CADRAGE_EPIC_ACADEMY_12_WINDOWS.adoc` (D-ACADEMY-12-1..8).
 Structurantes : matrice d'engine par OS ; Portainer partout (**supersede
-D-ACADEMY-6-12** — erreur de catégorie engine ≠ GUI) ; décision **pure** vs
-sonde adapter ; verdict sealed jamais jeté ; contrainte reboot assumée
+D-ACADEMY-6-12** â erreur de catÃ©gorie engine â  GUI) ; dÃ©cision **pure** vs
+sonde adapter ; verdict sealed jamais jetÃ© ; contrainte reboot assumÃ©e
 (installateur idempotent/resumable) ; un `install.sh` portable + queue commune ;
-frontière de test explicite ; **P0 `settings.gradle.kts` tolérant** ; `HostOs` dédié.
+frontiÃ¨re de test explicite ; **P0 `settings.gradle.kts` tolÃ©rant** ; `HostOs` dÃ©diÃ©.
 
 [cols="2,3", options="header"]
 |===
 | US | Description
-| ACADEMY-12-0 | ✅ Cadrage `CADRAGE_EPIC_ACADEMY_12_WINDOWS.adoc` + préalable P0 `settings.gradle.kts` tolérant à l'absence de creds (S-014)
-| ACADEMY-12-1 | ✅ Domaine pur `academy.env` (`HostOs`/`EnvironmentFacts`/`DockerStrategy` sealed/`DockerStrategyDecider`) + BDD 7 scénarios `@env` (S-014)
-| ACADEMY-12-2 | ✅ Writers `install.sh` unique (en-tête Linux apt / macOS Colima, **queue commune verbatim**) + `install.bat` (sonde admin+WSL2, WSL2/Desktop resumable) + port `EnvironmentProbe` + adapter `HostEnvironmentProbe` + `HostOs.fromOsName` + task `checkContainerEngine` (verdict rapporté) + functional TestKit + dogfooding Linux (S-015)
-| ACADEMY-12-3 | 🟡 Dogfooding environnement Windows réel (`install.bat`, `docker compose config`, parité, images tirées) — jamais livré sans preuve
+| ACADEMY-12-0 | â Cadrage `CADRAGE_EPIC_ACADEMY_12_WINDOWS.adoc` + prÃ©alable P0 `settings.gradle.kts` tolÃ©rant Ã  l'absence de creds (S-014)
+| ACADEMY-12-1 | â Domaine pur `academy.env` (`HostOs`/`EnvironmentFacts`/`DockerStrategy` sealed/`DockerStrategyDecider`) + BDD 7 scÃ©narios `@env` (S-014)
+| ACADEMY-12-2 | â Writers `install.sh` unique (en-tÃªte Linux apt / macOS Colima, **queue commune verbatim**) + `install.bat` (sonde admin+WSL2, WSL2/Desktop resumable) + port `EnvironmentProbe` + adapter `HostEnvironmentProbe` + `HostOs.fromOsName` + task `checkContainerEngine` (verdict rapportÃ©) + functional TestKit + dogfooding Linux (S-015)
+| ACADEMY-12-3 | ð¡ Dogfooding environnement Windows rÃ©el (`install.bat`, `docker compose config`, paritÃ©, images tirÃ©es) â jamais livrÃ© sans preuve
 |===
 
-=== ACADEMY-10 : Migration du bridge Ktor → Spring Boot WebFlux (cadrage détaillé S-020)
+=== ACADEMY-10 : Migration du bridge Ktor â Spring Boot WebFlux (cadrage dÃ©taillÃ© S-020)
 
-*Statut* : 🟡 CADRÉ DÉTAILLÉ (S-020) — **décision pilote attendue**.
-Dossier : `.agents/CADRAGE_EPIC_ACADEMY_10_SPRING_BOOT.adoc` (faits vérifiés
-2026-11-02, spike Boot 4.1.2 exécuté, 12 décisions proposées, 7 options écartées,
-6 US ~24 pts, plan fichier par fichier, risques). Le bridge livré en ACADEMY-8
+*Statut* : ð¡ CADRÃ DÃTAILLÃ (S-020) â **dÃ©cision pilote attendue**.
+Dossier : `.agents/CADRAGE_EPIC_ACADEMY_10_SPRING_BOOT.adoc` (faits vÃ©rifiÃ©s
+2026-11-02, spike Boot 4.1.2 exÃ©cutÃ©, 12 dÃ©cisions proposÃ©es, 7 options Ã©cartÃ©es,
+6 US ~24 pts, plan fichier par fichier, risques). Le bridge livrÃ© en ACADEMY-8
 (Ktor 3.2.0 Netty) migre vers la pile **Spring Boot WebFlux +
 kotlinx-coroutines + R2DBC + PostgreSQL (Docker) + Jackson 3**.
 
-*Faits vérifiés S-020* : dernière GA **Boot 4.1.2** (4.2.0-RC1 = RC) ; POM
-4.1.2 gère **Jackson 3.1.7**, `kotlin 2.3.21`, `coroutines 1.10.2`,
+*Faits vÃ©rifiÃ©s S-020* : derniÃ¨re GA **Boot 4.1.2** (4.2.0-RC1 = RC) ; POM
+4.1.2 gÃ¨re **Jackson 3.1.7**, `kotlin 2.3.21`, `coroutines 1.10.2`,
 `r2dbc-postgresql 1.1.3` ; Jackson 3 GA 3.2.4 (`tools.jackson.*`) ; le
-**catalogue de l'academy est autonome** (il n'importe pas `workspace-bom`) →
-**pas de bump MEMPHIS requis pour compiler** (le BOM partagé reste Boot 3.4.2 /
-Jackson 2.21.2 ; alignement = décision séparée) ; **spike exécuté** Boot 4.1.2
-+ Kotlin 2.4.10 + WebFlux + coroutines + Jackson 3 → Netty 18080, `GET /health`
+**catalogue de l'academy est autonome** (il n'importe pas `workspace-bom`) â
+**pas de bump MEMPHIS requis pour compiler** (le BOM partagÃ© reste Boot 3.4.2 /
+Jackson 2.21.2 ; alignement = dÃ©cision sÃ©parÃ©e) ; **spike exÃ©cutÃ©** Boot 4.1.2
++ Kotlin 2.4.10 + WebFlux + coroutines + Jackson 3 â Netty 18080, `GET /health`
 = `200 {"status":"up","provider":"ollama"}` ; contrainte `kotlin-stdlib 2.3.21`
-imposée par Boot vs compilateur 2.4.10 → alignement explicite requis.
+imposÃ©e par Boot vs compilateur 2.4.10 â alignement explicite requis.
 
-*Source vérifiée S-012 (jamais supposée, conservée pour l'historique)* :
+*Source vÃ©rifiÃ©e S-012 (jamais supposÃ©e, conservÃ©e pour l'historique)* :
 
-- Spring Boot **4.1.1** était la dernière GA au moment du cadrage S-012 ; la
-  dernière GA vérifiée S-020 est **4.1.2** (`4.1.1` embarque Jackson 3.1.5,
-  `4.1.2` Jackson 3.1.7) — **Jackson 3 est la condition de la pile** : Spring
-  Boot 3.4.2 (déjà dans le BOM workspace) livre Jackson **2.21.2**,
-  incompatible avec l'exigence « jackson3 ».
-- Jackson 3 = changement de coordonnées : `tools.jackson.core:jackson-databind`
-  (et non `com.fasterxml.jackson`) — vérifié Central (S-020 : 3.2.4 latest).
+- Spring Boot **4.1.1** Ã©tait la derniÃ¨re GA au moment du cadrage S-012 ; la
+  derniÃ¨re GA vÃ©rifiÃ©e S-020 est **4.1.2** (`4.1.1` embarque Jackson 3.1.5,
+  `4.1.2` Jackson 3.1.7) â **Jackson 3 est la condition de la pile** : Spring
+  Boot 3.4.2 (dÃ©jÃ  dans le BOM workspace) livre Jackson **2.21.2**,
+  incompatible avec l'exigence Â« jackson3 Â».
+- Jackson 3 = changement de coordonnÃ©es : `tools.jackson.core:jackson-databind`
+  (et non `com.fasterxml.jackson`) â vÃ©rifiÃ© Central (S-020 : 3.2.4 latest).
 - R2DBC : `spring-boot-starter-data-r2dbc` + `org.postgresql:r2dbc-postgresql`
   (S-012 : `4.1.1` pin `1.1.2.RELEASE` ; S-020 : `4.1.2` pin `1.1.3.RELEASE`,
-  dernière) + `io.r2dbc:r2dbc-pool`.
-- Le bridge actuel (mesuré S-020) est **229 lignes de domaine pur**
+  derniÃ¨re) + `io.r2dbc:r2dbc-pool`.
+- Le bridge actuel (mesurÃ© S-020) est **229 lignes de domaine pur**
   (`academy.bridge` : 6 fichiers) + `WebhookBridgeServer` (124 lignes Ktor) +
-  `ServeWebhookBridgeTask` (71 lignes) = **424 lignes**. Le domaine est **déjà
-  transport-agnostique** (D-ACADEMY-8-4) : il survit tel quel à la migration.
+  `ServeWebhookBridgeTask` (71 lignes) = **424 lignes**. Le domaine est **dÃ©jÃ 
+  transport-agnostique** (D-ACADEMY-8-4) : il survit tel quel Ã  la migration.
 
-*Décisions proposées par le cadrage S-020 (à acter par le pilote)* :
+*DÃ©cisions proposÃ©es par le cadrage S-020 (Ã  acter par le pilote)* :
 
 - Le **domaine pur** (`MoodleEvent`, `BridgeEventTranslator`, `BridgeRoutes`,
-  `BridgeServerConfig`, `ByokBridgeSupport`) est **conservé verbatim** —
-  seule la couche serveur migre (anti-corruption préservée).
+  `BridgeServerConfig`, `ByokBridgeSupport`) est **conservÃ© verbatim** â
+  seule la couche serveur migre (anti-corruption prÃ©servÃ©e).
 - `BridgeWire` (anti-corruption `@Serializable`) migre de kotlinx-serialization
-  vers **Jackson 3** : le bridge devient cohérent avec le reste de l'écosystème
+  vers **Jackson 3** : le bridge devient cohÃ©rent avec le reste de l'Ã©cosystÃ¨me
   JVM (codebase/codex utilisent Jackson).
-- Persistance optionnelle en PostgreSQL (Docker) : les événements routés
-  peuvent être **journalisés** à des fins de **diagnostic technique local**
-  (jamais une revendication de conformité : Qualiopi appartient à training,
-  TRN-13). Le choix « journaliser ou non » et le schéma (table `bridge_events`)
-  restent à trancher — c'est le volet R2DBC de l'EPIC.
+- Persistance optionnelle en PostgreSQL (Docker) : les Ã©vÃ©nements routÃ©s
+  peuvent Ãªtre **journalisÃ©s** Ã  des fins de **diagnostic technique local**
+  (jamais une revendication de conformitÃ© : Qualiopi appartient Ã  training,
+  TRN-13). Le choix Â« journaliser ou non Â» et le schÃ©ma (table `bridge_events`)
+  restent Ã  trancher â c'est le volet R2DBC de l'EPIC.
 - Le bridge reste **opt-in, local, mono-utilisateur** (D-ACADEMY-8-2/8-7) :
   la migration change la pile, pas la doctrine.
 
-*Options évaluées (cadrage S-020 — voir le dossier pour les 7 options écartées)* :
+*Options Ã©valuÃ©es (cadrage S-020 â voir le dossier pour les 7 options Ã©cartÃ©es)* :
 
-- Remplacer `serveWebhookBridge` (tâche Gradle daemon) par un `main()`
-  Spring Boot classique, ou conserver la tâche Gradle lançant le contexte
-  Spring — la doctrine « artisan de build mono-utilisateur » pèse pour la
+- Remplacer `serveWebhookBridge` (tÃ¢che Gradle daemon) par un `main()`
+  Spring Boot classique, ou conserver la tÃ¢che Gradle lanÃ§ant le contexte
+  Spring â la doctrine Â« artisan de build mono-utilisateur Â» pÃ¨se pour la
   seconde.
-- WebFlux réactif (`Mono`/`Flux`) vs coroutines Kotlin (`suspend`) : WebFlux
-  supporte nativement les deux ; l'écosystème cccp est **coroutine-first**
-  (koog/langchain4j adapters), ce qui pèse pour `suspend`.
+- WebFlux rÃ©actif (`Mono`/`Flux`) vs coroutines Kotlin (`suspend`) : WebFlux
+  supporte nativement les deux ; l'Ã©cosystÃ¨me cccp est **coroutine-first**
+  (koog/langchain4j adapters), ce qui pÃ¨se pour `suspend`.
 
-*Dépendances* : ACADEMY-8 (bridge Ktor) ✅ — l'EPIC est une **migration**, pas
-une création. `spring-boot` 3.4.2 est déclaré dans le BOM workspace (MEMPHIS),
+*DÃ©pendances* : ACADEMY-8 (bridge Ktor) â â l'EPIC est une **migration**, pas
+une crÃ©ation. `spring-boot` 3.4.2 est dÃ©clarÃ© dans le BOM workspace (MEMPHIS),
 mais **l'academy ne l'importe pas** : son catalogue est autonome. **Aucun bump
 BOM n'est requis pour que l'academy compile** ; un alignement cross-borough vers
-Boot 4.1.2/Jackson 3 est une **décision MEMPHIS séparée** (D-ACADEMY-10-11).
+Boot 4.1.2/Jackson 3 est une **dÃ©cision MEMPHIS sÃ©parÃ©e** (D-ACADEMY-10-11).
 
-*Référence de code vérifiée S-012* — `/home/cheroliv/sources/draft/api`
-(draft personnel, **pattern source, pas source de version** — il tourne en
-Spring Boot 3.5.9/Jackson 2.18.3, donc **antérieur à l'exigence jackson3**) :
+*RÃ©fÃ©rence de code vÃ©rifiÃ©e S-012* â `/home/cheroliv/sources/draft/api`
+(draft personnel, **pattern source, pas source de version** â il tourne en
+Spring Boot 3.5.9/Jackson 2.18.3, donc **antÃ©rieur Ã  l'exigence jackson3**) :
 
 - **Application** : `@SpringBootApplication` + `@EnableConfigurationProperties`
   + `runApplication<Server>(*args)`, classe `Server` minimale (`app/Server.kt`,
   18 lignes).
-- **Entrée CLI** : `CommandLineRunner` + profil dédié (`app/CommandLine.kt`,
-  `runBlocking`). C'est le pattern qui répond à la question « tâche Gradle
-  daemon vs `main()` » : le draft a **les deux** (`Server` web + `CommandLine`
-  CLI, profils distincts) — à reprendre pour conserver `serveWebhookBridge`.
+- **EntrÃ©e CLI** : `CommandLineRunner` + profil dÃ©diÃ© (`app/CommandLine.kt`,
+  `runBlocking`). C'est le pattern qui rÃ©pond Ã  la question Â« tÃ¢che Gradle
+  daemon vs `main()` Â» : le draft a **les deux** (`Server` web + `CommandLine`
+  CLI, profils distincts) â Ã  reprendre pour conserver `serveWebhookBridge`.
 - **R2DBC** : `DatabaseConfiguration` (`@EnableR2dbcRepositories`,
   `R2dbcTransactionManager`, `TransactionalOperator`, custom conversions
-  `Instant ↔ LocalDateTime`) + `ConnectionFactoryInitializer` **par profil**
+  `Instant â LocalDateTime`) + `ConnectionFactoryInitializer` **par profil**
   (`local`/`dev`/`test`/`prod`/`cloud-dev`) chargeant le DDL.
-- **DDL co-localisé au domaine** : `UserActivation.Relations` porte
+- **DDL co-localisÃ© au domaine** : `UserActivation.Relations` porte
   `SQL_SCRIPT` / `INSERT` / `UPDATE` (`CREATE TABLE IF NOT EXISTS`, index,
-  FK `ON DELETE CASCADE`) — même philosophie que `StoreStatements` de codebase.
+  FK `ON DELETE CASCADE`) â mÃªme philosophie que `StoreStatements` de codebase.
   Directement transposable en `BridgeEvent.Relations` (table
   `bridge_events`).
-- **DAO** : `DatabaseClient` injecté, `sql(...).bind(...).fetch()
-  .awaitRowsUpdated()` en `suspend`, résultat `Either<Throwable, Long>`
-  (Arrow). Le draft utilise Arrow (`arrow-core`, `arrow-fx-coroutines`) —
-  **choix à arbitrer** : l'écosystème cccp est aujourd'hui sans Arrow
+- **DAO** : `DatabaseClient` injectÃ©, `sql(...).bind(...).fetch()
+  .awaitRowsUpdated()` en `suspend`, rÃ©sultat `Either<Throwable, Long>`
+  (Arrow). Le draft utilise Arrow (`arrow-core`, `arrow-fx-coroutines`) â
+  **choix Ã  arbitrer** : l'Ã©cosystÃ¨me cccp est aujourd'hui sans Arrow
   (exceptions + sealed results), un `Result`/sealed maison serait plus
-  cohérent.
+  cohÃ©rent.
 - **Controller** : `@RestController` + `@RequestMapping` + `suspend fun`
   (Spring WebFlux supporte nativement les coroutines) +
   `MediaType.APPLICATION_PROBLEM_JSON_VALUE` / `ProblemDetail` (RFC 7807,
   `spring.webflux.problemdetails.enabled: true`). Remplace avantageusement le
   `400`/`404` manuels de Ktor.
-- **Config** : `spring.r2dbc.url = r2dbc:postgresql://host:5432/db?currentSchema=…`
+- **Config** : `spring.r2dbc.url = r2dbc:postgresql://host:5432/db?currentSchema=â¦`
   + `server.port` + `spring.profiles.default`.
 - **PostgreSQL Docker** : `compose.yml` minimal (`postgres:16.3`, env
-  `POSTGRES_DB/PASSWORD/USER`, port 5432) — le scaffold academy a déjà
-  `postgres:16` (ACADEMY-6), à **réutiliser**, non dupliquer.
-- **Non repris du draft** (hors périmètre) : Spring Security + JWT, Thymeleaf,
+  `POSTGRES_DB/PASSWORD/USER`, port 5432) â le scaffold academy a dÃ©jÃ 
+  `postgres:16` (ACADEMY-6), Ã  **rÃ©utiliser**, non dupliquer.
+- **Non repris du draft** (hors pÃ©rimÃ¨tre) : Spring Security + JWT, Thymeleaf,
   mail, JJWT, `spring-cloud-contract`, langchain4j-spring, Arrow. Academy
   reste **local, mono-utilisateur, sans auth** (D-ACADEMY-8-2).
 
 *Note* : cet EPIC n'est **pas** dans le chemin critique MVP0. Il se justifie
-par la cohérence de pile (un seul sérialiseur Jackson dans l'écosystème, un
-seul modèle de concurrence coroutines). La **conformité Qualiopi appartient à
-training** (TRN-13) ; une éventuelle persistance locale n'est qu'un outil de
-diagnostic. À ordonnancer sur décision pilote.
+par la cohÃ©rence de pile (un seul sÃ©rialiseur Jackson dans l'Ã©cosystÃ¨me, un
+seul modÃ¨le de concurrence coroutines). La **conformitÃ© Qualiopi appartient Ã 
+training** (TRN-13) ; une Ã©ventuelle persistance locale n'est qu'un outil de
+diagnostic. Ã ordonnancer sur dÃ©cision pilote.
 
 '''
-== Décisions structurantes
+== DÃ©cisions structurantes
 
 |===
-| ID | Décision | Session
-| D-ACADEMY-1 | La ressource academy = machine d'expérimentation complète du pipeline cccp.education : hôte = Docker + Java 25 + Gradle 9.7.1 ; Docker = Moodle + PostgreSQL + Ollama + Portainer + workspace opencode zsh. Sans VPS, mono-utilisateur. | S-002
-| D-ACADEMY-2 | L'installateur par plateforme (sh/bat) provisionne l'hôte, génère compose, seede la DB Moodle et les volumes, expose opencode.json — le premier `gradle build` dogfood l'écosystème. | S-002
-| D-ACADEMY-3 | Le plugin academy est un générateur de ressource de distribution — il ne réplique pas KINSHASA (provisionnement dev), qui reste N0. | S-002
-| D-ACADEMY-4 | `com.example.installer` (proposition externe) rejetée : l'identité reste `education.cccp.academy`, code anglais only, TDD/BDD baby-step strict. fichiers `files/` et `files.zip` supprimés. | S-002
-| D-ACADEMY-6-14 | Image Moodle **réelle** `erseco/alpine-moodle:v5.2.3` (auto-install, PostgreSQL natif) ; suivre le **latest** (5.2.3). `moodle:4.5` était un placeholder inexistant (dogfooding S-007). | S-007
-| D-ACADEMY-6-15 | Contrat d'environnement Moodle **réel** : `DB_TYPE/DB_HOST/DB_NAME/DB_USER/DB_PASS` + `MOODLE_USERNAME/PASSWORD/SITENAME` (jamais `MOODLE_DATABASE_*`, faux). Valeurs `${...}` depuis `.env`. | S-007
-| D-ACADEMY-6-16 | `portainer/portainer-ce` (maintenue) ; service `workspace` **retiré du compose actif** tant que `cccp-education/academy-workspace` n'est pas publiée (TODO ACADEMY-5). | S-007
-| D-ACADEMY-6-17 | **Pas de healthcheck Portainer** : image *distroless* (ni `sh` ni `wget`) → sonde `wget` invalide (`unhealthy` alors que HTTP 200). | S-007
-| D-ACADEMY-6-18 | **Application de D-6-10 — contenu OS aligné** : le scaffold ne provisionne plus Java Temurin ni Gradle sur l'hôte (retirés des 3 scripts) ; `JAVA_VERSION`/`GRADLE_VERSION` = pins documentaires de l'image workspace ; Docker = seule exigence hôte (check + exit non-zéro) ; macOS = Homebrew conditionné. ACADEMY-6-1/2/3 CADUQUES. | S-008
-| D-ACADEMY-6-19 | **`SITE_URL: http://localhost:8080` obligatoire dans le compose** : l'image `erseco/alpine-moodle` fixe `SITE_URL=http://localhost` (port 80) ; sans surcharge, `$CFG->wwwroot` pointe sur le port 80 et **tout redirect interne sort du port publié** (bug réel S-019, `303 Location: http://localhost/login/index.php`). La valeur suit le port publié `8080:8080` (boîte mono-utilisateur, `localhost`). Verrouillé par unit Linux/Windows + BDD `@installer`. | S-019
-| D-ACADEMY-5-1 | **Workspace = `Dockerfile` généré sur `gradle:9.7.1-jdk25`** (Ubuntu 26.04 : bash+git+curl+unzip+apt-get+Java 25+Gradle 9.7.1), installant `zsh` + `opencode` (script officiel), utilisateur `learner`, `WORKDIR /workspace`. L'image officielle `ghcr.io/anomalyco/opencode` est Alpine-minimal (ni shell évolué, ni git, ni Java/Gradle) → écartée. Construite par `docker compose build`, zéro registry. | S-009
-| D-ACADEMY-5-2 | **`opencode.json` généré** (rendu pur) : `$schema`, `model` (`ollama/<modèle>`), `provider` (Ollama embarqué `http://ollama:11434/v1`), `instructions` (`AGENTS.md`). Guardrail `foundry/public` porté par le catalogue + documenté, pas par une clé `permission` (ineffective). Zéro secret (BYOK = ACADEMY-7). | S-009
-| D-ACADEMY-5-3 | **Domaine pur `education.cccp.academy.opencode`** (`OpenCodeConfig`/`OpenCodePlugin`/`OpenCodeCatalog`/`OpenCodeConfigGenerator`/`LearnerGuideGenerator`/`WorkspaceDockerfileGenerator`) — JSON par concaténation déterministe, zéro lib de sérialisation. | S-009
-| D-ACADEMY-5-4 | **`AGENTS.md` apprenant généré** (ancre officielle opencode) : identité, inventaire des tâches exposées (lu du catalogue), workflow (compose up → opencode → tâche). | S-009
+| ID | DÃ©cision | Session
+| D-ACADEMY-1 | La ressource academy = machine d'expÃ©rimentation complÃ¨te du pipeline cccp.education : hÃ´te = Docker + Java 25 + Gradle 9.7.1 ; Docker = Moodle + PostgreSQL + Ollama + Portainer + workspace opencode zsh. Sans VPS, mono-utilisateur. | S-002
+| D-ACADEMY-2 | L'installateur par plateforme (sh/bat) provisionne l'hÃ´te, gÃ©nÃ¨re compose, seede la DB Moodle et les volumes, expose opencode.json â le premier `gradle build` dogfood l'Ã©cosystÃ¨me. | S-002
+| D-ACADEMY-3 | Le plugin academy est un gÃ©nÃ©rateur de ressource de distribution â il ne rÃ©plique pas KINSHASA (provisionnement dev), qui reste N0. | S-002
+| D-ACADEMY-4 | `com.example.installer` (proposition externe) rejetÃ©e : l'identitÃ© reste `education.cccp.academy`, code anglais only, TDD/BDD baby-step strict. fichiers `files/` et `files.zip` supprimÃ©s. | S-002
+| D-ACADEMY-6-14 | Image Moodle **rÃ©elle** `erseco/alpine-moodle:v5.2.3` (auto-install, PostgreSQL natif) ; suivre le **latest** (5.2.3). `moodle:4.5` Ã©tait un placeholder inexistant (dogfooding S-007). | S-007
+| D-ACADEMY-6-15 | Contrat d'environnement Moodle **rÃ©el** : `DB_TYPE/DB_HOST/DB_NAME/DB_USER/DB_PASS` + `MOODLE_USERNAME/PASSWORD/SITENAME` (jamais `MOODLE_DATABASE_*`, faux). Valeurs `${...}` depuis `.env`. | S-007
+| D-ACADEMY-6-16 | `portainer/portainer-ce` (maintenue) ; service `workspace` **retirÃ© du compose actif** tant que `cccp-education/academy-workspace` n'est pas publiÃ©e (TODO ACADEMY-5). | S-007
+| D-ACADEMY-6-17 | **Pas de healthcheck Portainer** : image *distroless* (ni `sh` ni `wget`) â sonde `wget` invalide (`unhealthy` alors que HTTP 200). | S-007
+| D-ACADEMY-6-18 | **Application de D-6-10 â contenu OS alignÃ©** : le scaffold ne provisionne plus Java Temurin ni Gradle sur l'hÃ´te (retirÃ©s des 3 scripts) ; `JAVA_VERSION`/`GRADLE_VERSION` = pins documentaires de l'image workspace ; Docker = seule exigence hÃ´te (check + exit non-zÃ©ro) ; macOS = Homebrew conditionnÃ©. ACADEMY-6-1/2/3 CADUQUES. | S-008
+| D-ACADEMY-6-19 | **`SITE_URL: http://localhost:8080` obligatoire dans le compose** : l'image `erseco/alpine-moodle` fixe `SITE_URL=http://localhost` (port 80) ; sans surcharge, `$CFG->wwwroot` pointe sur le port 80 et **tout redirect interne sort du port publiÃ©** (bug rÃ©el S-019, `303 Location: http://localhost/login/index.php`). La valeur suit le port publiÃ© `8080:8080` (boÃ®te mono-utilisateur, `localhost`). VerrouillÃ© par unit Linux/Windows + BDD `@installer`. | S-019
+| D-ACADEMY-5-1 | **Workspace = `Dockerfile` gÃ©nÃ©rÃ© sur `gradle:9.7.1-jdk25`** (Ubuntu 26.04 : bash+git+curl+unzip+apt-get+Java 25+Gradle 9.7.1), installant `zsh` + `opencode` (script officiel), utilisateur `learner`, `WORKDIR /workspace`. L'image officielle `ghcr.io/anomalyco/opencode` est Alpine-minimal (ni shell Ã©voluÃ©, ni git, ni Java/Gradle) â Ã©cartÃ©e. Construite par `docker compose build`, zÃ©ro registry. | S-009
+| D-ACADEMY-5-2 | **`opencode.json` gÃ©nÃ©rÃ©** (rendu pur) : `$schema`, `model` (`ollama/<modÃ¨le>`), `provider` (Ollama embarquÃ© `http://ollama:11434/v1`), `instructions` (`AGENTS.md`). Guardrail `foundry/public` portÃ© par le catalogue + documentÃ©, pas par une clÃ© `permission` (ineffective). ZÃ©ro secret (BYOK = ACADEMY-7). | S-009
+| D-ACADEMY-5-3 | **Domaine pur `education.cccp.academy.opencode`** (`OpenCodeConfig`/`OpenCodePlugin`/`OpenCodeCatalog`/`OpenCodeConfigGenerator`/`LearnerGuideGenerator`/`WorkspaceDockerfileGenerator`) â JSON par concatÃ©nation dÃ©terministe, zÃ©ro lib de sÃ©rialisation. | S-009
+| D-ACADEMY-5-4 | **`AGENTS.md` apprenant gÃ©nÃ©rÃ©** (ancre officielle opencode) : identitÃ©, inventaire des tÃ¢ches exposÃ©es (lu du catalogue), workflow (compose up â opencode â tÃ¢che). | S-009
 | D-ACADEMY-5-5 | **Extension +3 properties** : `openCodeEnabled` (true), `openCodeModel` (`gpt-oss:120b-cloud`), `openCodeProviderUrl` (`http://ollama:11434/v1`). Backward compat totale. | S-009
-| D-ACADEMY-5-6 | **Service `workspace` rétabli** (`build: ./project`, image `cccp-education/academy-workspace:latest`, `./project:/workspace`, `depends_on: ollama`, `profiles: [agent]` — opt-in `docker compose --profile agent up`). | S-009
-| D-ACADEMY-5-7 | **`opencode.json`+`AGENTS.md`+`Dockerfile` sous `$APP_DIR/project/`** (source unique bash/batch → parité structurelle Linux/Windows, leçon S-005/S-006). | S-009
-| D-ACADEMY-5-8 | **Implémentation des ports N0 hors session** : `FormationRuntimePort`/`InteractionProtocol` exigent BYOK (ACADEMY-7) + bridge Ktor (ACADEMY-8) → séquencés en ACADEMY-2/3. ACADEMY-5 livre l'exposition. | S-009
-| D-ACADEMY-5-9 | **Aucune dépendance compile ajoutée** (D-ACADEMY-6-8 reconduite) : ni Jackson, ni runtime-contracts. Zéro bump BOM. | S-009
-| D-ACADEMY-5-10 | **Exposition = 11 plugins publics catalogués** (`planner,codex,codebase,slider,document,capsule,plantuml,graphify,hyperframes,bakery,readme`), tâches vérifiées source. Zéro `foundry/private` (training, edster, workspace, waiter, quizz). | S-009
-| D-ACADEMY-5-11 | **opencode installé EN TANT QUE `learner`** : un install en root atterrit dans `/root/.opencode` (invisible au learner) → `USER learner` avant l'install + `ENV HOME=/home/learner`. Découvert par dogfooding réel. | S-009
-| D-ACADEMY-7-1 | **`runtime-contracts` (N0) devient une dépendance compile** — supersede D-ACADEMY-5-9 : ACADEMY-7 est le moment désigné pour consommer `ByokLlmConfig`/`LlmProviderKind`. Coût transitif mesuré (`opencode-session-contracts:0.0.2` + `i18n-contracts:0.0.2`, Central 200), zéro bump BOM. | S-010
-| D-ACADEMY-7-2 | **Zéro secret — la clé est un NOM, jamais une valeur** : `opencode.json` rend `options.apiKey = "{env:<VAR>}"` (syntaxe officielle opencode). La valeur n'apparaît ni dans le JSON, ni dans `.env`, ni dans le compose. Prouvé par dogfooding (dummy key absente du JSON). | S-010
+| D-ACADEMY-5-6 | **Service `workspace` rÃ©tabli** (`build: ./project`, image `cccp-education/academy-workspace:latest`, `./project:/workspace`, `depends_on: ollama`, `profiles: [agent]` â opt-in `docker compose --profile agent up`). | S-009
+| D-ACADEMY-5-7 | **`opencode.json`+`AGENTS.md`+`Dockerfile` sous `$APP_DIR/project/`** (source unique bash/batch â paritÃ© structurelle Linux/Windows, leÃ§on S-005/S-006). | S-009
+| D-ACADEMY-5-8 | **ImplÃ©mentation des ports N0 hors session** : `FormationRuntimePort`/`InteractionProtocol` exigent BYOK (ACADEMY-7) + bridge Ktor (ACADEMY-8) â sÃ©quencÃ©s en ACADEMY-2/3. ACADEMY-5 livre l'exposition. | S-009
+| D-ACADEMY-5-9 | **Aucune dÃ©pendance compile ajoutÃ©e** (D-ACADEMY-6-8 reconduite) : ni Jackson, ni runtime-contracts. ZÃ©ro bump BOM. | S-009
+| D-ACADEMY-5-10 | **Exposition = 11 plugins publics cataloguÃ©s** (`planner,codex,codebase,slider,document,capsule,plantuml,graphify,hyperframes,bakery,readme`), tÃ¢ches vÃ©rifiÃ©es source. ZÃ©ro `foundry/private` (training, edster, workspace, waiter, quizz). | S-009
+| D-ACADEMY-5-11 | **opencode installÃ© EN TANT QUE `learner`** : un install en root atterrit dans `/root/.opencode` (invisible au learner) â `USER learner` avant l'install + `ENV HOME=/home/learner`. DÃ©couvert par dogfooding rÃ©el. | S-009
+| D-ACADEMY-7-1 | **`runtime-contracts` (N0) devient une dÃ©pendance compile** â supersede D-ACADEMY-5-9 : ACADEMY-7 est le moment dÃ©signÃ© pour consommer `ByokLlmConfig`/`LlmProviderKind`. CoÃ»t transitif mesurÃ© (`opencode-session-contracts:0.0.2` + `i18n-contracts:0.0.2`, Central 200), zÃ©ro bump BOM. | S-010
+| D-ACADEMY-7-2 | **ZÃ©ro secret â la clÃ© est un NOM, jamais une valeur** : `opencode.json` rend `options.apiKey = "{env:<VAR>}"` (syntaxe officielle opencode). La valeur n'apparaÃ®t ni dans le JSON, ni dans `.env`, ni dans le compose. ProuvÃ© par dogfooding (dummy key absente du JSON). | S-010
 | D-ACADEMY-7-3 | **Le contrat N0 valide, l'academy mappe** : les invariants de `ByokLlmConfig` sont le guardrail de fail-fast, l'academy ne les duplique pas. | S-010
-| D-ACADEMY-7-4 | **Domaine pur `education.cccp.academy.byok`** : `ByokProviderSpec` + `ByokProviderCatalog` (`LlmProviderKind` → spec), endpoints/npm officiels vérifiés S-010. Le domaine `opencode` consomme le catalogue — plus de `const PROVIDER_KEY`. | S-010
-| D-ACADEMY-7-5 | **`OpenCodeConfig` étendu de façon additive** (+`provider` défaut `OLLAMA_LOCAL`, +`apiKeyEnvVar` défaut null) : la sortie par défaut est **byte-identique** ACADEMY-5, verrouillée par un test de caractérisation. | S-010
-| D-ACADEMY-7-6 | **Extension +2 properties** : `openCodeProvider` (défaut `OLLAMA_LOCAL`), `openCodeApiKeyEnvVar` (défaut vide = défaut par provider). `openCodeProviderUrl` sert de `baseUrl`. Backward compat totale. | S-010
-| D-ACADEMY-7-7 | **`CUSTOM` exige un `baseUrl`** (plus strict que N0) : un provider OpenAI-compatible sans endpoint n'est pas adressable → fail-fast. | S-010
-| D-ACADEMY-7-8 | **`.env` documente le nom de la variable** (valeur vide) et **le compose la transmet** au service `workspace`, uniquement quand le provider exige une clé. Parité structurelle Linux/Windows conservée. | S-010
+| D-ACADEMY-7-4 | **Domaine pur `education.cccp.academy.byok`** : `ByokProviderSpec` + `ByokProviderCatalog` (`LlmProviderKind` â spec), endpoints/npm officiels vÃ©rifiÃ©s S-010. Le domaine `opencode` consomme le catalogue â plus de `const PROVIDER_KEY`. | S-010
+| D-ACADEMY-7-5 | **`OpenCodeConfig` Ã©tendu de faÃ§on additive** (+`provider` dÃ©faut `OLLAMA_LOCAL`, +`apiKeyEnvVar` dÃ©faut null) : la sortie par dÃ©faut est **byte-identique** ACADEMY-5, verrouillÃ©e par un test de caractÃ©risation. | S-010
+| D-ACADEMY-7-6 | **Extension +2 properties** : `openCodeProvider` (dÃ©faut `OLLAMA_LOCAL`), `openCodeApiKeyEnvVar` (dÃ©faut vide = dÃ©faut par provider). `openCodeProviderUrl` sert de `baseUrl`. Backward compat totale. | S-010
+| D-ACADEMY-7-7 | **`CUSTOM` exige un `baseUrl`** (plus strict que N0) : un provider OpenAI-compatible sans endpoint n'est pas adressable â fail-fast. | S-010
+| D-ACADEMY-7-8 | **`.env` documente le nom de la variable** (valeur vide) et **le compose la transmet** au service `workspace`, uniquement quand le provider exige une clÃ©. ParitÃ© structurelle Linux/Windows conservÃ©e. | S-010
 | D-ACADEMY-7-9 | **`poolPorts` (N0) n'est pas rendu** : c'est une concern de rotation runtime (codebase N1 `LlmProviderResolver`), l'agent parle au endpoint cloud officiel. | S-010
-| D-ACADEMY-7-10 | **`AGENTS.md` rend la config concrète** : fournisseur, modèle, nom exact de la variable à exporter (« aucun — runtime local embarqué » pour `OLLAMA_LOCAL`). | S-010
-| D-ACADEMY-8-1 | **Le bridge Ktor est un transport ADDITIONNEL, pas un remplacement** : le daemon stdin/stdout de codebase reste la voie existante ; le bridge sert au producteur **externe**. Corrige la justification inexacte de la vision § 8 D4. | S-011
-| D-ACADEMY-8-2 | **Ktor `implementation` assumé et local** : serveur lancé par la tâche `serveWebhookBridge` (daemon, pattern `SessionProtocolDaemonTask`), jamais hébergé — « aucun VPS / mono-utilisateur ». | S-011
-| D-ACADEMY-8-3 | **Sérialisation kotlinx** (`ktor-serialization-kotlinx-json` + plugin kotlin-serialization) : recevoir du JSON HTTP exige une vraie sérialisation (le rendu par concaténation de D-ACADEMY-5-3 ne s'applique pas à l'entrée). | S-011
+| D-ACADEMY-7-10 | **`AGENTS.md` rend la config concrÃ¨te** : fournisseur, modÃ¨le, nom exact de la variable Ã  exporter (Â« aucun â runtime local embarquÃ© Â» pour `OLLAMA_LOCAL`). | S-010
+| D-ACADEMY-8-1 | **Le bridge Ktor est un transport ADDITIONNEL, pas un remplacement** : le daemon stdin/stdout de codebase reste la voie existante ; le bridge sert au producteur **externe**. Corrige la justification inexacte de la vision Â§ 8 D4. | S-011
+| D-ACADEMY-8-2 | **Ktor `implementation` assumÃ© et local** : serveur lancÃ© par la tÃ¢che `serveWebhookBridge` (daemon, pattern `SessionProtocolDaemonTask`), jamais hÃ©bergÃ© â Â« aucun VPS / mono-utilisateur Â». | S-011
+| D-ACADEMY-8-3 | **SÃ©rialisation kotlinx** (`ktor-serialization-kotlinx-json` + plugin kotlin-serialization) : recevoir du JSON HTTP exige une vraie sÃ©rialisation (le rendu par concatÃ©nation de D-ACADEMY-5-3 ne s'applique pas Ã  l'entrÃ©e). | S-011
 | D-ACADEMY-8-4 | **Domaine pur `education.cccp.academy.bridge`** (`MoodleEvent`, `BridgeEventTranslator`, `BridgeRoutes`), testable sans HTTP ni serveur. | S-011
-| D-ACADEMY-8-5 | **Contrat d'entrée propre à academy, pas un plugin tiers** : aucune dépendance à `local_webhooks` ni à un payload Moodle non vérifié (leçon S-007). | S-011
-| D-ACADEMY-8-6 | **Routes minimales** (`GET /health`, `POST /events/moodle`, `POST /session`) ; le bridge **route et acquitte, il ne pense pas** (zéro LLM, boundary respectée). | S-011
-| D-ACADEMY-8-7 | **Extension +3 properties** : `bridgeEnabled` (défaut `false` — opt-in strict), `bridgeHost` (`127.0.0.1`), `bridgePort` (`8765`). Backward compat totale. | S-011
-| D-ACADEMY-8-8 | **Tâche `serveWebhookBridge`** (groupe `academy`), garde `onlyIf { bridgeEnabled }` — un build n'ouvre jamais un port par accident. | S-011
+| D-ACADEMY-8-5 | **Contrat d'entrÃ©e propre Ã  academy, pas un plugin tiers** : aucune dÃ©pendance Ã  `local_webhooks` ni Ã  un payload Moodle non vÃ©rifiÃ© (leÃ§on S-007). | S-011
+| D-ACADEMY-8-6 | **Routes minimales** (`GET /health`, `POST /events/moodle`, `POST /session`) ; le bridge **route et acquitte, il ne pense pas** (zÃ©ro LLM, boundary respectÃ©e). | S-011
+| D-ACADEMY-8-7 | **Extension +3 properties** : `bridgeEnabled` (dÃ©faut `false` â opt-in strict), `bridgeHost` (`127.0.0.1`), `bridgePort` (`8765`). Backward compat totale. | S-011
+| D-ACADEMY-8-8 | **TÃ¢che `serveWebhookBridge`** (groupe `academy`), garde `onlyIf { bridgeEnabled }` â un build n'ouvre jamais un port par accident. | S-011
 | D-ACADEMY-8-9 | **Scaffold conditionnel** : `AGENTS.md` documente le bridge (routes, host/port, `curl`) **uniquement** si `bridgeEnabled`. | S-011
-| D-ACADEMY-8-10 | **Tests sans port réel** (`testApplication`), **port réel uniquement pour le dogfooding** (preuve d'exécution, leçon S-007). | S-011
-| D-ACADEMY-8-11 | **Anti-corruption `BridgeWire`** : les contrats N0 (`contracts.session.*`) ne sont pas `@Serializable` et le restent — le bridge mappe sa propre vue `@Serializable` au bord, sans réannoter le contrat partagé (découvert par un RED de comportement en GREEN). | S-011
-| D-ACADEMY-4-1 | **Frontière des verbes tranchée (corrige le BACKLOG)** : le **bureau** implémente `MaterialUpdateResolver` (transport git, `BUREAU-3`) ; **academy lit** `MaterialUpdateContract` comme déclaration d'exigence. Academy ne réimplémente **jamais** git. | S-012
-| D-ACADEMY-4-2 | **`MaterialUpdateContract` (N0) = l'exigence consommée** : academy en dérive `MaterialRequirement`. Zéro nouvelle dépendance (N0 sur le classpath depuis ACADEMY-7). | S-012
-| D-ACADEMY-4-3 | **Domaine pur `education.cccp.academy.material`** — zéro type Gradle, zéro git, zéro I/O réseau : une fonction pure de l'exigence + des manifestes vers un verdict. | S-012
-| D-ACADEMY-4-4 | **Le pivot lu est `metadata.json` (EPIC K)** — contrat normé réutilisé, jamais un second format inventé. Lecture tolérante (`ignoreUnknownKeys`) : un champ ajouté par un producteur ne casse pas le consommateur. | S-012
-| D-ACADEMY-4-5 | **Sérialisation kotlinx pour l'entrée** (déjà présente depuis ACADEMY-8) : lire un manifeste exige un vrai décodeur. Zéro nouvelle dépendance. | S-012
-| D-ACADEMY-4-6 | **`MaterialArtifactType` = le vocabulaire des livrables actés** (SPG/SPD/SLIDES/DOCUMENT/CAPSULE/QUIZ), mappé 1:1 du champ `type` du pivot, casse normalisée. Une valeur inconnue n'est **jamais devinée** (`null`, ignorée du verdict). | S-012
-| D-ACADEMY-4-7 | **`MaterialReadiness` sealed, verdict pur** (`Ready`/`Incomplete`/`Empty`) : l'inspecteur **ne lève jamais** sur du matériel absent — la ressource est générée avant le pull. | S-012
-| D-ACADEMY-4-8 | **Extension +4 properties** (`materialRemoteUrl` défaut vide, `materialCurrentVersion`, `materialDir` → `material`, `materialExpectedTypes`). Backward compat totale. | S-012
-| D-ACADEMY-4-9 | **Tâche `inspectTrainingMaterial`** : échoue **uniquement** si une exigence est déclarée (`materialRemoteUrl` **ou** `materialExpectedTypes`) non satisfaite. Sans exigence : rapport `Empty`, succès. | S-012
-| D-ACADEMY-4-10 | **Le scaffold déclare l'exigence, il ne transporte pas** : `MATERIAL.md` documente le remote, la version et le **mécanisme figé** (git pull de la version taguée), **jamais** une commande `pullMaterial` inexistante (BUREAU-3 🔴 À FAIRE, leçons S-007/S-011). | S-012
-| D-ACADEMY-4-11 | **Surface de test academy = parsing + verdict** : le transport git appartient au bureau et est testé par lui. | S-012
-| D-ACADEMY-4-12 | **Alimenter le seed Moodle est DIFFÉRÉ** : le seed crée la coquille du cours ; énumérer modules/séances exige le contrat SPG/SPD canonique (MVP0 training non fait). L'implémenter maintenant produirait un scaffold non exécutable (leçon S-007). | S-012
+| D-ACADEMY-8-10 | **Tests sans port rÃ©el** (`testApplication`), **port rÃ©el uniquement pour le dogfooding** (preuve d'exÃ©cution, leÃ§on S-007). | S-011
+| D-ACADEMY-8-11 | **Anti-corruption `BridgeWire`** : les contrats N0 (`contracts.session.*`) ne sont pas `@Serializable` et le restent â le bridge mappe sa propre vue `@Serializable` au bord, sans rÃ©annoter le contrat partagÃ© (dÃ©couvert par un RED de comportement en GREEN). | S-011
+| D-ACADEMY-4-1 | **FrontiÃ¨re des verbes tranchÃ©e (corrige le BACKLOG)** : le **bureau** implÃ©mente `MaterialUpdateResolver` (transport git, `BUREAU-3`) ; **academy lit** `MaterialUpdateContract` comme dÃ©claration d'exigence. Academy ne rÃ©implÃ©mente **jamais** git. | S-012
+| D-ACADEMY-4-2 | **`MaterialUpdateContract` (N0) = l'exigence consommÃ©e** : academy en dÃ©rive `MaterialRequirement`. ZÃ©ro nouvelle dÃ©pendance (N0 sur le classpath depuis ACADEMY-7). | S-012
+| D-ACADEMY-4-3 | **Domaine pur `education.cccp.academy.material`** â zÃ©ro type Gradle, zÃ©ro git, zÃ©ro I/O rÃ©seau : une fonction pure de l'exigence + des manifestes vers un verdict. | S-012
+| D-ACADEMY-4-4 | **Le pivot lu est `metadata.json` (EPIC K)** â contrat normÃ© rÃ©utilisÃ©, jamais un second format inventÃ©. Lecture tolÃ©rante (`ignoreUnknownKeys`) : un champ ajoutÃ© par un producteur ne casse pas le consommateur. | S-012
+| D-ACADEMY-4-5 | **SÃ©rialisation kotlinx pour l'entrÃ©e** (dÃ©jÃ  prÃ©sente depuis ACADEMY-8) : lire un manifeste exige un vrai dÃ©codeur. ZÃ©ro nouvelle dÃ©pendance. | S-012
+| D-ACADEMY-4-6 | **`MaterialArtifactType` = le vocabulaire des livrables actÃ©s** (SPG/SPD/SLIDES/DOCUMENT/CAPSULE/QUIZ), mappÃ© 1:1 du champ `type` du pivot, casse normalisÃ©e. Une valeur inconnue n'est **jamais devinÃ©e** (`null`, ignorÃ©e du verdict). | S-012
+| D-ACADEMY-4-7 | **`MaterialReadiness` sealed, verdict pur** (`Ready`/`Incomplete`/`Empty`) : l'inspecteur **ne lÃ¨ve jamais** sur du matÃ©riel absent â la ressource est gÃ©nÃ©rÃ©e avant le pull. | S-012
+| D-ACADEMY-4-8 | **Extension +4 properties** (`materialRemoteUrl` dÃ©faut vide, `materialCurrentVersion`, `materialDir` â `material`, `materialExpectedTypes`). Backward compat totale. | S-012
+| D-ACADEMY-4-9 | **TÃ¢che `inspectTrainingMaterial`** : Ã©choue **uniquement** si une exigence est dÃ©clarÃ©e (`materialRemoteUrl` **ou** `materialExpectedTypes`) non satisfaite. Sans exigence : rapport `Empty`, succÃ¨s. | S-012
+| D-ACADEMY-4-10 | **Le scaffold dÃ©clare l'exigence, il ne transporte pas** : `MATERIAL.md` documente le remote, la version et le **mÃ©canisme figÃ©** (git pull de la version taguÃ©e), **jamais** une commande `pullMaterial` inexistante (BUREAU-3 ð´ Ã FAIRE, leÃ§ons S-007/S-011). | S-012
+| D-ACADEMY-4-11 | **Surface de test academy = parsing + verdict** : le transport git appartient au bureau et est testÃ© par lui. | S-012
+| D-ACADEMY-4-12 | **Alimenter le seed Moodle est DIFFÃRÃ** : le seed crÃ©e la coquille du cours ; Ã©numÃ©rer modules/sÃ©ances exige le contrat SPG/SPD canonique (MVP0 training non fait). L'implÃ©menter maintenant produirait un scaffold non exÃ©cutable (leÃ§on S-007). | S-012
 |===
 
 '''
-== Décisions ACADEMY-12 — Provisionnement de l'engine par OS (S-014)
+== DÃ©cisions ACADEMY-12 â Provisionnement de l'engine par OS (S-014)
 
 |===
-| ID | Décision | Session
-| D-ACADEMY-12-1 | **Matrice d'engine par OS** : Linux = Docker Engine natif ; Windows = Docker Desktop (`install --user --quiet --accept-license --backend=wsl-2`, WSL2 requis et géré) ; macOS = **Colima** (MIT). **Portainer partout** (uniformité apprenant, même URL `:9000`). **Supersede D-ACADEMY-6-12** (« Portainer remplace Docker Desktop » = erreur de catégorie : engine ≠ GUI). | S-014
-| D-ACADEMY-12-2 | **Décision pure, exécution adapter** : domaine `academy.env` sans I/O ; la sonde (OS/admin/WSL2/daemon) appartient à l'adapter de la tâche. Testable sans machine. | S-014
-| D-ACADEMY-12-3 | **`DockerStrategy` sealed** : `AlreadyReady`/`InstallDockerEngine`/`InstallColima`/`InstallDockerDesktop`/`BootstrapWsl2First`/`Unsupported`. Le verdict ne lève jamais (pattern `MaterialReadiness`). | S-014
-| D-ACADEMY-12-4 | **Contrainte reboot assumée** : l'activation WSL2 exige admin + reboot possible → installateur **idempotent/resumable**. Ne jamais promettre « un run sans reboot ». | S-014
-| D-ACADEMY-12-5 | **Un `install.sh` portable** (en-tête par OS, queue commune `compose up` + `.env` + seed via `composeBody()`) + un `install.bat`. Zéro duplication du compose. | S-014
-| D-ACADEMY-12-6 | **Frontière de test explicite** : décision testable sans machine (unit + BDD), syntaxe (`sh -n`), dogfooding OS réel. macOS vérifié structurellement (pas de Mac à disposition). | S-014
-| D-ACADEMY-12-7 | **P0 `settings.gradle.kts` tolérant** : nmcp appliqué seulement si les 2 credentials présents (un hôte nu configure). Les 25 boroughs partageaient le blocage. | S-014
-| D-ACADEMY-12-8 | **`TargetOs` non réutilisé** : `HostOs` dédié au contexte `env` (deux contextes bornés, deux enums). | S-014
+| ID | DÃ©cision | Session
+| D-ACADEMY-12-1 | **Matrice d'engine par OS** : Linux = Docker Engine natif ; Windows = Docker Desktop (`install --user --quiet --accept-license --backend=wsl-2`, WSL2 requis et gÃ©rÃ©) ; macOS = **Colima** (MIT). **Portainer partout** (uniformitÃ© apprenant, mÃªme URL `:9000`). **Supersede D-ACADEMY-6-12** (Â« Portainer remplace Docker Desktop Â» = erreur de catÃ©gorie : engine â  GUI). | S-014
+| D-ACADEMY-12-2 | **DÃ©cision pure, exÃ©cution adapter** : domaine `academy.env` sans I/O ; la sonde (OS/admin/WSL2/daemon) appartient Ã  l'adapter de la tÃ¢che. Testable sans machine. | S-014
+| D-ACADEMY-12-3 | **`DockerStrategy` sealed** : `AlreadyReady`/`InstallDockerEngine`/`InstallColima`/`InstallDockerDesktop`/`BootstrapWsl2First`/`Unsupported`. Le verdict ne lÃ¨ve jamais (pattern `MaterialReadiness`). | S-014
+| D-ACADEMY-12-4 | **Contrainte reboot assumÃ©e** : l'activation WSL2 exige admin + reboot possible â installateur **idempotent/resumable**. Ne jamais promettre Â« un run sans reboot Â». | S-014
+| D-ACADEMY-12-5 | **Un `install.sh` portable** (en-tÃªte par OS, queue commune `compose up` + `.env` + seed via `composeBody()`) + un `install.bat`. ZÃ©ro duplication du compose. | S-014
+| D-ACADEMY-12-6 | **FrontiÃ¨re de test explicite** : dÃ©cision testable sans machine (unit + BDD), syntaxe (`sh -n`), dogfooding OS rÃ©el. macOS vÃ©rifiÃ© structurellement (pas de Mac Ã  disposition). | S-014
+| D-ACADEMY-12-7 | **P0 `settings.gradle.kts` tolÃ©rant** : nmcp appliquÃ© seulement si les 2 credentials prÃ©sents (un hÃ´te nu configure). Les 25 boroughs partageaient le blocage. | S-014
+| D-ACADEMY-12-8 | **`TargetOs` non rÃ©utilisÃ©** : `HostOs` dÃ©diÃ© au contexte `env` (deux contextes bornÃ©s, deux enums). | S-014
 |===
 
 '''
-== Historique des mises à jour
+== Historique des mises Ã  jour
 
 |===
 | Date | Description
-| 2026-09-19 | Création initiale du BACKLOG avec les Épics placeholder basés sur VISION_PIPELINE_FORMATION.adoc
-| 2026-09-19 | S-001 : ajout EPIC ACADEMY-0-BIS ✅ TERMINÉ (architecture 0124, gouvernance, licence, repo)
-| 2026-09-20 | S-002 : recadrage de l'orientation — vision hybride actée (D-ACADEMY-1..4), suppression files/ + files.zip, ACADEMY-1 pivoté vers socle générateur, ACADEMY-6 révisé en « installeur hybride » (US-0 cadrage ✅), ordre des Épics réordonné
-| 2026-09-20 | S-003 : ACADEMY-1 TERMINÉ 3/3 US (extension Property-based, domaine pur, 4 tâches, 17 checks verts — check VERT + validatePlugins + publishToMavenLocal) ; ACADEMY-6-0 cadrage rédigé (CADRAGE_EPIC_ACADEMY_INSTALLER.adoc) ; push origin cccp-education/academy-gradle
-| 2026-09-22 | S-004 : révisions pilote actées sur le scaffold compose — (1) Ollama embarqué (D-ACADEMY-6-11), (2) Portainer remplace Docker Desktop (D-ACADEMY-6-12, transverse Windows), (3) **PostgreSQL remplace MariaDB** (D-ACADEMY-6-13). ACADEMY-6-4 aligné (parité Linux/mac + Windows). |
-| 2026-09-22 | S-005 : **ACADEMY-6-4 TERMINÉ** — compose complet (network `academy-net`, volumes nommés `postgres-data`/`ollama-models`/`portainer-data`, healthcheck PostgreSQL `pg_isready` + `service_healthy`, Moodle `pgsql`, `.env` noms-seuls) ; REFACTOR `composeBody()`/`envBody()` = source unique partagée bash/batch (**parité structurelle**) ; tests 43 checks 0 FAIL ; dogfooding `docker compose config` VALIDE. |
-| 2026-09-22 | S-006 : **ACADEMY-6-5 TERMINÉ** — seed DB data-only (service one-shot `moodle-seed`, entrypoint idempotent `seed.sh`, `seed-course.sql` `INSERT ... WHERE NOT EXISTS`) ; REFACTOR `seedScriptBody()`/`seedCourseSqlBody()` = source unique partagée + `escapeCmd()` (parité structurelle) ; 16 unit + 4 functional + 11 scénarios cucumber 0 FAIL ; dogfooding `docker compose config` + `sh -n` VALIDES + idempotence SQL prouvée PostgreSQL 16 réel (run1 `INSERT 0 1`, run2 `INSERT 0 0`). |
-| 2026-09-21 | S-007 : **ACADEMY-6-6 TERMINÉ** — dogfooding bout-en-bout. Le run réel a prouvé l'enchaînement (PostgreSQL/Ollama/Moodle healthy, seed `INSERT 0 1`→`INSERT 0 0`, Moodle **5.2.3** `/login` HTTP 200) et révélé **5 écarts** du scaffold inexécutable : `moodle:4.5` inexistante, contrat env `MOODLE_DATABASE_*` faux, version périmée, `portainer/portainer` obsolète, healthcheck Portainer invalide (distroless) + workspace à image non publiée. Corrigés (D-ACADEMY-6-14..17) — image `erseco/alpine-moodle:v5.2.3`, contrat `DB_*`/`MOODLE_*`, `portainer-ce` sans healthcheck, workspace différé (TODO ACADEMY-5). RED 20 failed → GREEN. Gates : 21 unit + 5 functional + 15 scénarios cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT. |
-| 2026-09-21 | S-008 : **ACADEMY-6-7 TERMINÉ + EPIC ACADEMY-6 TERMINÉ** — Cucumber BDD étendu (contenu OS, chemins, idempotence, erreurs, `opencode.json` différé) + alignement du contenu OS sur D-ACADEMY-6-10 (hôte = Docker uniquement, zéro provisioning Java/Gradle hôte) ; ACADEMY-6-1/2/3 **CADUQUES** absorbés (D-ACADEMY-6-18). RED prouvé aux 3 niveaux (unit 6 failed / cucumber 6 failed / functional 1 failed) → GREEN. Gates : 28 unit + 6 functional + 21 scénarios cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, dogfooding `sh -n` + `docker compose config` VALIDES. |
-| 2026-09-21 | S-009 : **EPIC ACADEMY-5 TERMINÉ** — exposition agent opencode. Découvertes : image officielle opencode Alpine-minimal (inapte Gradle), base réelle `gradle:9.7.1-jdk25`. Domaine pur `academy.opencode` (6 fichiers, 11 plugins publics catalogués source-vérifiés) + service `workspace` (profile agent, TODO S-007 résolu) + `$APP_DIR/project/{Dockerfile,opencode.json,AGENTS.md}` générés (parité Linux/Windows) + extension 3 properties ; ACADEMY-5-2 absorbée. Dogfooding réel : `docker build` SUCCÈS, `opencode 1.18.31` learner, `sh -n`+`docker compose config`+`jq` VALIDES ; bug install-root corrigé (D-ACADEMY-5-11). Gates : 50 unit + 7 functional + 21 scénarios installer + 5 scénarios opencode 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT. |
-| 2026-09-21 | S-010 : **EPIC ACADEMY-7 TERMINÉ** — BYOK LLM multi-provider. Faits vérifiés S-010 : contrat N0 `runtime-contracts:0.0.1` sur Central (JAR inspecté), interpolation `{env:NAME}` officielle opencode, ids providers réels models.dev (`ollama`/`ollama-cloud`/`google`/`huggingface`). Domaine pur `academy.byok` (`ByokProviderSpec` + `ByokProviderCatalog` mapping total) + `OpenCodeConfig` +2 champs (défaut byte-identique ACADEMY-5, test de caractérisation) + `OpenCodeConfigGenerator` multi-provider (`apiKey` toujours `{env:NAME}`) + `LearnerGuideGenerator` BYOK concret + extension +2 properties + `.env` nom-seul + compose transmet la variable au service `workspace` ; dépendance N0 (supersede D-ACADEMY-5-9) ; D-ACADEMY-7-1..10. Dogfooding réel GEMINI + défaut : preuve de non-fuite de la clé, `sh -n`/`compose config`/`jq` VALIDES, byte-identité ACADEMY-5. Gates : 218 unit + 9 functional + 21 installer + 5 opencode + 8 byok scénarios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, zéro secret. |
-| 2026-09-21 | S-011 : **EPIC ACADEMY-8 TERMINÉ** — webhooks Moodle + bridge Ktor (décision pilote : Ktor acté). Constats vérifiés : le bridge codebase (`SessionProtocolDaemonTask`) est **stdin/stdout, pas HTTP** (justification D4 inexacte → transport additionnel, D-ACADEMY-8-1), **Moodle n'a pas de webhook natif** → schéma academy (D-ACADEMY-8-5), Ktor 3.2.0 sur Central, `opencode-session-contracts` non transitif, contrats N0 **non `@Serializable`** (RED de comportement → anti-corruption `BridgeWire`, D-ACADEMY-8-11). Domaine pur `academy.bridge` (`MoodleEvent`/`BridgeEventTranslator` session stable/`BridgeRoutes`/`BridgeServerConfig`/`BridgeWire`/`ByokBridgeSupport`) + serveur `WebhookBridgeServer` Ktor Netty + tâche `serveWebhookBridge` **opt-in** (SKIPPED par défaut, TestKit) + extension +3 properties + `AGENTS.md` conditionnel ; D-ACADEMY-8-1..11. Dogfooding réel serveur + curl (`/health` 200, ack, 400/404, arrêt propre). Gates : 311 unit + 10 functional + 21 installer + 5 opencode + 8 byok + 6 bridge scénarios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, zéro secret. |
-| 2026-09-21 | S-012 : **EPIC ACADEMY-4 TERMINÉ** + **publication Maven Central 0.0.1**. Correction du BACKLOG (faits vérifiés) : `MaterialUpdateContract` est une **data class** (pas une interface), le **transport git appartient au bureau** (vision § 3.2), et `pullMaterial` **n'existe pas** (`bureau-gradle` = 3 fichiers, zéro `tasks.register` — mention KDoc seulement). Domaine pur `academy.material` (`MaterialArtifactType` 6 livrables, `MaterialRequirement`, `MaterialManifest` = pivot EPIC K tolérant, `MaterialReadiness` sealed, `MaterialInspector`, `MaterialGuideGenerator`) + tâche `inspectTrainingMaterial` (n'échoue que si exigence déclarée) + extension +4 properties + scaffold `MATERIAL.md` conditionnel (parité Linux/Windows) ; D-ACADEMY-4-1..12. Dogfooding réel pivots EPIC K (READY/outdated/missing/Empty) + `sh -n` + `grep pullMaterial`=0 ; **découverte** : exigence par types seuls silencieusement ignorée → correctif TDD `hasRequirement()`. **Publication Central** : nmcp 1.5.0, bundle `5c54af3f-1bfc-405f-950a-1172fff86b7a` AUTOMATIC, propagation HTTP 200 (academy-plugin + marker). **EPIC ACADEMY-10 cadré** (migration Ktor → Spring Boot WebFlux + coroutines + R2DBC + PostgreSQL + Jackson 3 ; Boot 4.1.1 = Jackson 3.1.5, Boot 3.4.2 = Jackson 2.18.2 → bump BOM probable). Gates : 152 unit + 13 functional + 21 installer + 5 opencode + 8 byok + 6 bridge + 8 material scénarios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, nmcpCheckAggregationFiles VERT, zéro secret. |
-| 2026-09-21 | S-013 : **EPIC ACADEMY-11 3/4 US** + **ToolExposure (N0) branché** + **frontière runtime actée**. Arbitrage pilote : academy **consomme** la formation (training) et **injecte de la data structurée** AsciiDoc dans Moodle — **pas** de boucle runtime ; puis « on s'appuie sur l'**image préconstruite** et ses **outils natifs** ». **Découverte décisive** : l'image `erseco/alpine-moodle:v5.2.3` embarque `moodle-blueprint` (format Moodle Playground, appliqué auto au boot via `MOODLE_BLUEPRINT`) et **`moosh`** (Moodle Shell : `course-create -r` idempotent, `activity-add`, `section-config-set`) → l'applicateur les **pilote** (zéro PHP maison, zéro SQL/DDL, zéro stack). Domaine pur `academy.moodle` (`MoodleActivityType`/`MoodleActivityMapping` vocabulaire Moodle réel, `MoodleMaterial` path-only, `MoodleActivity`/`MoodleSection`, `MoodleImportPlan`, `MoodlePlanBuilder`, `MoodleIngestionScriptGenerator`) + tâche `generateMoodleImport` (opt-in `moodleImportEnabled` défaut `false`, **dégradée** : matériel vide → rien écrit) + extension +4 properties + BDD `academy_moodle.feature` 10 scénarios + runner `cucumberTestMoodle` (S-082) ; D-ACADEMY-11-1..10. **ToolExposure** : `OpenCodeCatalog.exposure()` lit le contrat N0, le guide dérive le guardrail. **Frontière runtime actée** (D-ACADEMY-11-1) : `FormationRuntimePort` appartient à l'étage privé → ACADEMY-2/3 **CLOS côté academy** ; le TODO `SessionMemoryContract` « zéro implémenteur » est **périmé** (`PgVectorSessionMemory` codex S-094). **Dogfooding réel** Moodle 5.2.3 + PostgreSQL 16 (cours/sections/activités injectés via `moosh`) — **3 bugs réels attrapés** (double-quote shortname, champ `awk` du CSV `course-list`, `--intro` vs `--content`) + 3 tests de régression. Gates : 183 unit + 13 functional + 21 installer + 6 opencode + 8 byok + 6 bridge + 8 material + 10 moodle scénarios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, zéro secret. Reste ACADEMY-11-4 (service compose `moodle-material`, non livré faute de preuve `compose up`). |
-| 2026-09-25 | S-014 : **EPIC ACADEMY-12 cadré + ACADEMY-12-1 TERMINÉ** — provisionnement de l'engine conteneurs par OS. Demande pilote (tester l'installation Windows) **recadrée par les faits** : Docker Engine natif Windows ne fait pas tourner les images Linux (`docs.docker.com/engine/install/`), « sans WSL » est impossible (Docker Desktop *gère* WSL2, activation admin + reboot possible), « Engine sans Desktop » sur macOS est impossible (VM → Colima) ; **runner GitHub Windows écarté** (conteneurs Windows only). **Matrice d'engine actée** : Linux natif / Windows Desktop / macOS Colima, **Portainer partout** — **supersede D-ACADEMY-6-12** (erreur de catégorie engine ≠ GUI ; D-ACADEMY-12-1..8). **P0** : `settings.gradle.kts` nmcp conditionnel (un hôte nu configure ; les 25 boroughs partageaient le blocage). Domaine pur `academy.env` (`HostOs`/`EnvironmentFacts`/`DockerStrategy` sealed/`DockerStrategyDecider`) + BDD `academy_env.feature` 7 scénarios `@env` + runner `cucumberTestEnv` (S-082). RED prouvé (30 `Unresolved reference` + 7 `UndefinedStepException`). Gates : 193 unit + 13 functional + 68 scénarios Cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, `help -Duser.home=<vide>` VERT, zéro secret. Reste ACADEMY-12-2 (writers + sonde) et ACADEMY-12-3 (dogfooding Windows réel). |
-| 2026-09-25 | S-015 : **ACADEMY-12-2 TERMINÉ** — writers portables + sonde adapter + dogfooding Linux. Constats (faits vérifiés) : les 2 scripts Unix étaient des quasi-doublons (D-ACADEMY-12-5 non appliquée) et **vérifiaient** Docker au lieu de le provisionner ; la procédure officielle est le **dépôt apt** (`docs.docker.com/engine/install/{ubuntu,debian}/`, pas `get.docker.com`) ; Docker Desktop Windows est scriptable **per-user** (`install --user --quiet --accept-license --backend=wsl-2`, sans admin), `wsl --status` sonde WSL2 ; Colima (`brew install colima docker` + `colima start`) pour macOS. **Gouvernance respectée** (matrice D-12-1, portabilité D-12-5, pure/adapter D-12-2, reboot D-12-4) + **ajustement D-12-3** : `checkContainerEngine` **rapporte** le verdict sans jeter (un hôte nu configure/teste — P0). **GREEN** : `unixScript` unique (en-tête Linux apt / macOS Colima, queue commune verbatim) ; `windowsScript` refondu (sonde en faits `IS_ADMIN`, `:bootstrap_wsl2` resumable / `:install_docker_desktop`) ; port `EnvironmentProbe` + adapter `HostEnvironmentProbe` (seul `ProcessBuilder` prod) + `HostOs.fromOsName` pur + task `checkContainerEngine`. **Tests** : +13 unit +1 functional (`bash -n` réel) +3 scénarios BDD (24 installer) ; contrat macOS migré Docker Desktop→Colima (supersede assumé). **Dogfooding Linux réel** : consommateur /tmp, sonde `docker info`, exécution HOME isolé → compose/`.env`/seed/project écrits, `docker compose config` **exit 0** (5 services), idempotence marquée. Gates : 207 unit + 16 functional + 69 Cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, P0 hôte nu VERT, zéro secret. Reste ACADEMY-12-3 (dogfooding Windows réel). |
-| 2026-09-25 | S-016 : **ACADEMY-11-4 TERMINÉ + EPIC ACADEMY-11 CLOS** — service compose one-shot `moodle-material` (volume partagé `moodle-html`, `service_healthy`, garde de rejeu `sha256`, input tolérant) ; dogfooding `compose up` réel (contenu en base, rejeu no-op) et **3 bugs réels corrigés** ; 710 unit + 21 functional + 71 Cucumber 0 FAIL. |
-| 2026-11-02 | S-017 : **ACADEMY-13/14 TERMINÉS + ACADEMY-15 socle** — CI obligatoire (`test.yml`), bundle hors-ligne dogfoodé en CI (`41362217647` VERT), domaine `academy.a11y` + tâche `auditTrainingAccessibility` opt-in/advisory. |
-| 2026-11-02 | S-018 : **ACADEMY-15 (socle + producteur)** — `ProducerReportInspector` agrège **tous** les rapports producteurs et vérifie la **couverture** (`producer-report-incomplete`) ; pyramide complète (6 unit, 8 BDD `@a11y`, 4 functional TestKit) ; dogfooding cross-borough réel `document 0.0.29` → `academy 0.0.2` (8 findings agrégés) ; **CI `41370730778` VERTE** (après un bug de test diagnostiqué par l'artefact JUnit XML et l'ajout de son upload au workflow). Reste `GBL-011-4` + matériel FPA réel. |
-| 2026-11-02 | S-019 : **ACADEMY-15 (Moodle statique) + bug compose `SITE_URL`** — audit HTTP/HTML de la boîte réelle (inspecteur, auditeur, port/adapter, tâche opt-in), 25 unit + 8 BDD `@moodle-a11y` + 5 functional TestKit ; dogfooding Moodle 5.2.3 qui révèle `SITE_URL` (port 80) → correctif `http://localhost:8080` ; bump `0.0.3` ; **CI `41372413668` VERTE** (25 unit a11y-Moodle, 8/8 BDD, 5/5 functional, 25/25 installer). |
-| 2026-11-02 | S-020 : **ACADEMY-10-0 cadrage détaillé** Spring Boot WebFlux — faits vérifiés (Boot 4.1.2 GA, Jackson 3.1.7/3.2.4, r2dbc-postgresql 1.1.3, catalogue academy autonome → **pas de bump BOM requis**), **spike exécuté** (Boot 4.1.2 + Kotlin 2.4.10 + WebFlux + coroutines + Jackson 3, `GET /health` 200), 12 décisions proposées, 7 options écartées, 6 US ~24 pts, plan fichier par fichier, risques. Décision pilote attendue. |
-| 2026-11-02 | S-021 : **ACADEMY-15-5 porte d'acceptation agrégée** — `AcademyA11yReport` + `AcademyA11yAcceptance` (conjonction des couches, gap déclaré, limites non levables), tâche `auditAcademyAcceptance` opt-in/advisory ; 16 unit + 6 BDD `@acceptance` + 5 functional TestKit ; dogfooding réel S-018/S-019 → `DEGRADED` (2 couches, Moodle `VERIFIED`), limite périmée du matériel corrigée ; **CI `41374808984` VERTE**. |
-| 2026-11-02 | S-022 : **Frontière corrigée — FPA/Qualiopi = training** (décision pilote). **ACADEMY-9 (Qualiopi) transféré à training (TRN-13)** ; les mentions « traçabilité Qualiopi » justifiant la persistance `bridge_events` deviennent une **traçabilité technique locale** ; « matériel FPA réel » → « matériel de formation réel produit par training ». Academy ne porte aucune trace de conformité ni revendication de certification ; elle expose des preuves d'accessibilité consommables. Aucun code modifié. |
-| 2026-11-15 | **EPIC ACADEMY-17 CADRÉ** (gouvernance pure, zéro code) — **épreuve de savoir-faire (V2)** : un geste professionnel se prouve par le **livrable de l'apprenant**, sans obligation de QCM (le quiz reste **autorisé mais optionnel** ; la conformité Qualiopi reste hors academy, training/TRN-13). Constat mesuré : `MoodleActivityType` n'a **pas** de `assign`, `MaterialArtifactType` décrit les artefacts producteurs (donc pas le livrable apprenant), aucune grille de correction n'existe. Principe : la preuve est **exécutable** (livrable AsciiDoc → parse + constructions requises + rendu HTML/PDF) ; `document` produit `deliverable-report.json`, academy **agrège** (patron `ProducerReportInspector`, S-018) et mappe l'épreuve sur `assign` via `moosh`. 9 décisions `D-ACADEMY-17-1..9`, 7 US ~20 pts, risque nommé (`moosh activity-add assign` + `assignsubmission_file` non vérifiés sur l'image), **v1 manuelle non bloquée**. |
-| 2026-11-15 | **Rollback pilote sur le quiz** (même jour) : le quiz **n'est plus réservé aux formations Qualiopi** — il **reste supporté et devient optionnel** (aucun module n'est tenu d'en avoir). `D-ACADEMY-17-1` et `D-ACADEMY-17-9` réécrites ; EPIC, TODO et ligne de mise à jour réalignés. L'épreuve par livrable (`assign`, V2 de l'EPIC) reste **indépendante** du quiz. |
+| 2026-09-19 | CrÃ©ation initiale du BACKLOG avec les Ãpics placeholder basÃ©s sur VISION_PIPELINE_FORMATION.adoc
+| 2026-09-19 | S-001 : ajout EPIC ACADEMY-0-BIS â TERMINÃ (architecture 0124, gouvernance, licence, repo)
+| 2026-09-20 | S-002 : recadrage de l'orientation â vision hybride actÃ©e (D-ACADEMY-1..4), suppression files/ + files.zip, ACADEMY-1 pivotÃ© vers socle gÃ©nÃ©rateur, ACADEMY-6 rÃ©visÃ© en Â« installeur hybride Â» (US-0 cadrage â), ordre des Ãpics rÃ©ordonnÃ©
+| 2026-09-20 | S-003 : ACADEMY-1 TERMINÃ 3/3 US (extension Property-based, domaine pur, 4 tÃ¢ches, 17 checks verts â check VERT + validatePlugins + publishToMavenLocal) ; ACADEMY-6-0 cadrage rÃ©digÃ© (CADRAGE_EPIC_ACADEMY_INSTALLER.adoc) ; push origin cccp-education/academy-gradle
+| 2026-09-22 | S-004 : rÃ©visions pilote actÃ©es sur le scaffold compose â (1) Ollama embarquÃ© (D-ACADEMY-6-11), (2) Portainer remplace Docker Desktop (D-ACADEMY-6-12, transverse Windows), (3) **PostgreSQL remplace MariaDB** (D-ACADEMY-6-13). ACADEMY-6-4 alignÃ© (paritÃ© Linux/mac + Windows). |
+| 2026-09-22 | S-005 : **ACADEMY-6-4 TERMINÃ** â compose complet (network `academy-net`, volumes nommÃ©s `postgres-data`/`ollama-models`/`portainer-data`, healthcheck PostgreSQL `pg_isready` + `service_healthy`, Moodle `pgsql`, `.env` noms-seuls) ; REFACTOR `composeBody()`/`envBody()` = source unique partagÃ©e bash/batch (**paritÃ© structurelle**) ; tests 43 checks 0 FAIL ; dogfooding `docker compose config` VALIDE. |
+| 2026-09-22 | S-006 : **ACADEMY-6-5 TERMINÃ** â seed DB data-only (service one-shot `moodle-seed`, entrypoint idempotent `seed.sh`, `seed-course.sql` `INSERT ... WHERE NOT EXISTS`) ; REFACTOR `seedScriptBody()`/`seedCourseSqlBody()` = source unique partagÃ©e + `escapeCmd()` (paritÃ© structurelle) ; 16 unit + 4 functional + 11 scÃ©narios cucumber 0 FAIL ; dogfooding `docker compose config` + `sh -n` VALIDES + idempotence SQL prouvÃ©e PostgreSQL 16 rÃ©el (run1 `INSERT 0 1`, run2 `INSERT 0 0`). |
+| 2026-09-21 | S-007 : **ACADEMY-6-6 TERMINÃ** â dogfooding bout-en-bout. Le run rÃ©el a prouvÃ© l'enchaÃ®nement (PostgreSQL/Ollama/Moodle healthy, seed `INSERT 0 1`â`INSERT 0 0`, Moodle **5.2.3** `/login` HTTP 200) et rÃ©vÃ©lÃ© **5 Ã©carts** du scaffold inexÃ©cutable : `moodle:4.5` inexistante, contrat env `MOODLE_DATABASE_*` faux, version pÃ©rimÃ©e, `portainer/portainer` obsolÃ¨te, healthcheck Portainer invalide (distroless) + workspace Ã  image non publiÃ©e. CorrigÃ©s (D-ACADEMY-6-14..17) â image `erseco/alpine-moodle:v5.2.3`, contrat `DB_*`/`MOODLE_*`, `portainer-ce` sans healthcheck, workspace diffÃ©rÃ© (TODO ACADEMY-5). RED 20 failed â GREEN. Gates : 21 unit + 5 functional + 15 scÃ©narios cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT. |
+| 2026-09-21 | S-008 : **ACADEMY-6-7 TERMINÃ + EPIC ACADEMY-6 TERMINÃ** â Cucumber BDD Ã©tendu (contenu OS, chemins, idempotence, erreurs, `opencode.json` diffÃ©rÃ©) + alignement du contenu OS sur D-ACADEMY-6-10 (hÃ´te = Docker uniquement, zÃ©ro provisioning Java/Gradle hÃ´te) ; ACADEMY-6-1/2/3 **CADUQUES** absorbÃ©s (D-ACADEMY-6-18). RED prouvÃ© aux 3 niveaux (unit 6 failed / cucumber 6 failed / functional 1 failed) â GREEN. Gates : 28 unit + 6 functional + 21 scÃ©narios cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, dogfooding `sh -n` + `docker compose config` VALIDES. |
+| 2026-09-21 | S-009 : **EPIC ACADEMY-5 TERMINÃ** â exposition agent opencode. DÃ©couvertes : image officielle opencode Alpine-minimal (inapte Gradle), base rÃ©elle `gradle:9.7.1-jdk25`. Domaine pur `academy.opencode` (6 fichiers, 11 plugins publics cataloguÃ©s source-vÃ©rifiÃ©s) + service `workspace` (profile agent, TODO S-007 rÃ©solu) + `$APP_DIR/project/{Dockerfile,opencode.json,AGENTS.md}` gÃ©nÃ©rÃ©s (paritÃ© Linux/Windows) + extension 3 properties ; ACADEMY-5-2 absorbÃ©e. Dogfooding rÃ©el : `docker build` SUCCÃS, `opencode 1.18.31` learner, `sh -n`+`docker compose config`+`jq` VALIDES ; bug install-root corrigÃ© (D-ACADEMY-5-11). Gates : 50 unit + 7 functional + 21 scÃ©narios installer + 5 scÃ©narios opencode 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT. |
+| 2026-09-21 | S-010 : **EPIC ACADEMY-7 TERMINÃ** â BYOK LLM multi-provider. Faits vÃ©rifiÃ©s S-010 : contrat N0 `runtime-contracts:0.0.1` sur Central (JAR inspectÃ©), interpolation `{env:NAME}` officielle opencode, ids providers rÃ©els models.dev (`ollama`/`ollama-cloud`/`google`/`huggingface`). Domaine pur `academy.byok` (`ByokProviderSpec` + `ByokProviderCatalog` mapping total) + `OpenCodeConfig` +2 champs (dÃ©faut byte-identique ACADEMY-5, test de caractÃ©risation) + `OpenCodeConfigGenerator` multi-provider (`apiKey` toujours `{env:NAME}`) + `LearnerGuideGenerator` BYOK concret + extension +2 properties + `.env` nom-seul + compose transmet la variable au service `workspace` ; dÃ©pendance N0 (supersede D-ACADEMY-5-9) ; D-ACADEMY-7-1..10. Dogfooding rÃ©el GEMINI + dÃ©faut : preuve de non-fuite de la clÃ©, `sh -n`/`compose config`/`jq` VALIDES, byte-identitÃ© ACADEMY-5. Gates : 218 unit + 9 functional + 21 installer + 5 opencode + 8 byok scÃ©narios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, zÃ©ro secret. |
+| 2026-09-21 | S-011 : **EPIC ACADEMY-8 TERMINÃ** â webhooks Moodle + bridge Ktor (dÃ©cision pilote : Ktor actÃ©). Constats vÃ©rifiÃ©s : le bridge codebase (`SessionProtocolDaemonTask`) est **stdin/stdout, pas HTTP** (justification D4 inexacte â transport additionnel, D-ACADEMY-8-1), **Moodle n'a pas de webhook natif** â schÃ©ma academy (D-ACADEMY-8-5), Ktor 3.2.0 sur Central, `opencode-session-contracts` non transitif, contrats N0 **non `@Serializable`** (RED de comportement â anti-corruption `BridgeWire`, D-ACADEMY-8-11). Domaine pur `academy.bridge` (`MoodleEvent`/`BridgeEventTranslator` session stable/`BridgeRoutes`/`BridgeServerConfig`/`BridgeWire`/`ByokBridgeSupport`) + serveur `WebhookBridgeServer` Ktor Netty + tÃ¢che `serveWebhookBridge` **opt-in** (SKIPPED par dÃ©faut, TestKit) + extension +3 properties + `AGENTS.md` conditionnel ; D-ACADEMY-8-1..11. Dogfooding rÃ©el serveur + curl (`/health` 200, ack, 400/404, arrÃªt propre). Gates : 311 unit + 10 functional + 21 installer + 5 opencode + 8 byok + 6 bridge scÃ©narios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, zÃ©ro secret. |
+| 2026-09-21 | S-012 : **EPIC ACADEMY-4 TERMINÃ** + **publication Maven Central 0.0.1**. Correction du BACKLOG (faits vÃ©rifiÃ©s) : `MaterialUpdateContract` est une **data class** (pas une interface), le **transport git appartient au bureau** (vision Â§ 3.2), et `pullMaterial` **n'existe pas** (`bureau-gradle` = 3 fichiers, zÃ©ro `tasks.register` â mention KDoc seulement). Domaine pur `academy.material` (`MaterialArtifactType` 6 livrables, `MaterialRequirement`, `MaterialManifest` = pivot EPIC K tolÃ©rant, `MaterialReadiness` sealed, `MaterialInspector`, `MaterialGuideGenerator`) + tÃ¢che `inspectTrainingMaterial` (n'Ã©choue que si exigence dÃ©clarÃ©e) + extension +4 properties + scaffold `MATERIAL.md` conditionnel (paritÃ© Linux/Windows) ; D-ACADEMY-4-1..12. Dogfooding rÃ©el pivots EPIC K (READY/outdated/missing/Empty) + `sh -n` + `grep pullMaterial`=0 ; **dÃ©couverte** : exigence par types seuls silencieusement ignorÃ©e â correctif TDD `hasRequirement()`. **Publication Central** : nmcp 1.5.0, bundle `5c54af3f-1bfc-405f-950a-1172fff86b7a` AUTOMATIC, propagation HTTP 200 (academy-plugin + marker). **EPIC ACADEMY-10 cadrÃ©** (migration Ktor â Spring Boot WebFlux + coroutines + R2DBC + PostgreSQL + Jackson 3 ; Boot 4.1.1 = Jackson 3.1.5, Boot 3.4.2 = Jackson 2.18.2 â bump BOM probable). Gates : 152 unit + 13 functional + 21 installer + 5 opencode + 8 byok + 6 bridge + 8 material scÃ©narios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, nmcpCheckAggregationFiles VERT, zÃ©ro secret. |
+| 2026-09-21 | S-013 : **EPIC ACADEMY-11 3/4 US** + **ToolExposure (N0) branchÃ©** + **frontiÃ¨re runtime actÃ©e**. Arbitrage pilote : academy **consomme** la formation (training) et **injecte de la data structurÃ©e** AsciiDoc dans Moodle â **pas** de boucle runtime ; puis Â« on s'appuie sur l'**image prÃ©construite** et ses **outils natifs** Â». **DÃ©couverte dÃ©cisive** : l'image `erseco/alpine-moodle:v5.2.3` embarque `moodle-blueprint` (format Moodle Playground, appliquÃ© auto au boot via `MOODLE_BLUEPRINT`) et **`moosh`** (Moodle Shell : `course-create -r` idempotent, `activity-add`, `section-config-set`) â l'applicateur les **pilote** (zÃ©ro PHP maison, zÃ©ro SQL/DDL, zÃ©ro stack). Domaine pur `academy.moodle` (`MoodleActivityType`/`MoodleActivityMapping` vocabulaire Moodle rÃ©el, `MoodleMaterial` path-only, `MoodleActivity`/`MoodleSection`, `MoodleImportPlan`, `MoodlePlanBuilder`, `MoodleIngestionScriptGenerator`) + tÃ¢che `generateMoodleImport` (opt-in `moodleImportEnabled` dÃ©faut `false`, **dÃ©gradÃ©e** : matÃ©riel vide â rien Ã©crit) + extension +4 properties + BDD `academy_moodle.feature` 10 scÃ©narios + runner `cucumberTestMoodle` (S-082) ; D-ACADEMY-11-1..10. **ToolExposure** : `OpenCodeCatalog.exposure()` lit le contrat N0, le guide dÃ©rive le guardrail. **FrontiÃ¨re runtime actÃ©e** (D-ACADEMY-11-1) : `FormationRuntimePort` appartient Ã  l'Ã©tage privÃ© â ACADEMY-2/3 **CLOS cÃ´tÃ© academy** ; le TODO `SessionMemoryContract` Â« zÃ©ro implÃ©menteur Â» est **pÃ©rimÃ©** (`PgVectorSessionMemory` codex S-094). **Dogfooding rÃ©el** Moodle 5.2.3 + PostgreSQL 16 (cours/sections/activitÃ©s injectÃ©s via `moosh`) â **3 bugs rÃ©els attrapÃ©s** (double-quote shortname, champ `awk` du CSV `course-list`, `--intro` vs `--content`) + 3 tests de rÃ©gression. Gates : 183 unit + 13 functional + 21 installer + 6 opencode + 8 byok + 6 bridge + 8 material + 10 moodle scÃ©narios 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, zÃ©ro secret. Reste ACADEMY-11-4 (service compose `moodle-material`, non livrÃ© faute de preuve `compose up`). |
+| 2026-09-25 | S-014 : **EPIC ACADEMY-12 cadrÃ© + ACADEMY-12-1 TERMINÃ** â provisionnement de l'engine conteneurs par OS. Demande pilote (tester l'installation Windows) **recadrÃ©e par les faits** : Docker Engine natif Windows ne fait pas tourner les images Linux (`docs.docker.com/engine/install/`), Â« sans WSL Â» est impossible (Docker Desktop *gÃ¨re* WSL2, activation admin + reboot possible), Â« Engine sans Desktop Â» sur macOS est impossible (VM â Colima) ; **runner GitHub Windows Ã©cartÃ©** (conteneurs Windows only). **Matrice d'engine actÃ©e** : Linux natif / Windows Desktop / macOS Colima, **Portainer partout** â **supersede D-ACADEMY-6-12** (erreur de catÃ©gorie engine â  GUI ; D-ACADEMY-12-1..8). **P0** : `settings.gradle.kts` nmcp conditionnel (un hÃ´te nu configure ; les 25 boroughs partageaient le blocage). Domaine pur `academy.env` (`HostOs`/`EnvironmentFacts`/`DockerStrategy` sealed/`DockerStrategyDecider`) + BDD `academy_env.feature` 7 scÃ©narios `@env` + runner `cucumberTestEnv` (S-082). RED prouvÃ© (30 `Unresolved reference` + 7 `UndefinedStepException`). Gates : 193 unit + 13 functional + 68 scÃ©narios Cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, `help -Duser.home=<vide>` VERT, zÃ©ro secret. Reste ACADEMY-12-2 (writers + sonde) et ACADEMY-12-3 (dogfooding Windows rÃ©el). |
+| 2026-09-25 | S-015 : **ACADEMY-12-2 TERMINÃ** â writers portables + sonde adapter + dogfooding Linux. Constats (faits vÃ©rifiÃ©s) : les 2 scripts Unix Ã©taient des quasi-doublons (D-ACADEMY-12-5 non appliquÃ©e) et **vÃ©rifiaient** Docker au lieu de le provisionner ; la procÃ©dure officielle est le **dÃ©pÃ´t apt** (`docs.docker.com/engine/install/{ubuntu,debian}/`, pas `get.docker.com`) ; Docker Desktop Windows est scriptable **per-user** (`install --user --quiet --accept-license --backend=wsl-2`, sans admin), `wsl --status` sonde WSL2 ; Colima (`brew install colima docker` + `colima start`) pour macOS. **Gouvernance respectÃ©e** (matrice D-12-1, portabilitÃ© D-12-5, pure/adapter D-12-2, reboot D-12-4) + **ajustement D-12-3** : `checkContainerEngine` **rapporte** le verdict sans jeter (un hÃ´te nu configure/teste â P0). **GREEN** : `unixScript` unique (en-tÃªte Linux apt / macOS Colima, queue commune verbatim) ; `windowsScript` refondu (sonde en faits `IS_ADMIN`, `:bootstrap_wsl2` resumable / `:install_docker_desktop`) ; port `EnvironmentProbe` + adapter `HostEnvironmentProbe` (seul `ProcessBuilder` prod) + `HostOs.fromOsName` pur + task `checkContainerEngine`. **Tests** : +13 unit +1 functional (`bash -n` rÃ©el) +3 scÃ©narios BDD (24 installer) ; contrat macOS migrÃ© Docker DesktopâColima (supersede assumÃ©). **Dogfooding Linux rÃ©el** : consommateur /tmp, sonde `docker info`, exÃ©cution HOME isolÃ© â compose/`.env`/seed/project Ã©crits, `docker compose config` **exit 0** (5 services), idempotence marquÃ©e. Gates : 207 unit + 16 functional + 69 Cucumber 0 FAIL, validatePlugins VERT, publishToMavenLocal VERT, P0 hÃ´te nu VERT, zÃ©ro secret. Reste ACADEMY-12-3 (dogfooding Windows rÃ©el). |
+| 2026-09-25 | S-016 : **ACADEMY-11-4 TERMINÃ + EPIC ACADEMY-11 CLOS** â service compose one-shot `moodle-material` (volume partagÃ© `moodle-html`, `service_healthy`, garde de rejeu `sha256`, input tolÃ©rant) ; dogfooding `compose up` rÃ©el (contenu en base, rejeu no-op) et **3 bugs rÃ©els corrigÃ©s** ; 710 unit + 21 functional + 71 Cucumber 0 FAIL. |
+| 2026-11-02 | S-017 : **ACADEMY-13/14 TERMINÃS + ACADEMY-15 socle** â CI obligatoire (`test.yml`), bundle hors-ligne dogfoodÃ© en CI (`41362217647` VERT), domaine `academy.a11y` + tÃ¢che `auditTrainingAccessibility` opt-in/advisory. |
+| 2026-11-02 | S-018 : **ACADEMY-15 (socle + producteur)** â `ProducerReportInspector` agrÃ¨ge **tous** les rapports producteurs et vÃ©rifie la **couverture** (`producer-report-incomplete`) ; pyramide complÃ¨te (6 unit, 8 BDD `@a11y`, 4 functional TestKit) ; dogfooding cross-borough rÃ©el `document 0.0.29` â `academy 0.0.2` (8 findings agrÃ©gÃ©s) ; **CI `41370730778` VERTE** (aprÃ¨s un bug de test diagnostiquÃ© par l'artefact JUnit XML et l'ajout de son upload au workflow). Reste `GBL-011-4` + matÃ©riel FPA rÃ©el. |
+| 2026-11-02 | S-019 : **ACADEMY-15 (Moodle statique) + bug compose `SITE_URL`** â audit HTTP/HTML de la boÃ®te rÃ©elle (inspecteur, auditeur, port/adapter, tÃ¢che opt-in), 25 unit + 8 BDD `@moodle-a11y` + 5 functional TestKit ; dogfooding Moodle 5.2.3 qui rÃ©vÃ¨le `SITE_URL` (port 80) â correctif `http://localhost:8080` ; bump `0.0.3` ; **CI `41372413668` VERTE** (25 unit a11y-Moodle, 8/8 BDD, 5/5 functional, 25/25 installer). |
+| 2026-11-02 | S-020 : **ACADEMY-10-0 cadrage dÃ©taillÃ©** Spring Boot WebFlux â faits vÃ©rifiÃ©s (Boot 4.1.2 GA, Jackson 3.1.7/3.2.4, r2dbc-postgresql 1.1.3, catalogue academy autonome â **pas de bump BOM requis**), **spike exÃ©cutÃ©** (Boot 4.1.2 + Kotlin 2.4.10 + WebFlux + coroutines + Jackson 3, `GET /health` 200), 12 dÃ©cisions proposÃ©es, 7 options Ã©cartÃ©es, 6 US ~24 pts, plan fichier par fichier, risques. DÃ©cision pilote attendue. |
+| 2026-11-02 | S-021 : **ACADEMY-15-5 porte d'acceptation agrÃ©gÃ©e** â `AcademyA11yReport` + `AcademyA11yAcceptance` (conjonction des couches, gap dÃ©clarÃ©, limites non levables), tÃ¢che `auditAcademyAcceptance` opt-in/advisory ; 16 unit + 6 BDD `@acceptance` + 5 functional TestKit ; dogfooding rÃ©el S-018/S-019 â `DEGRADED` (2 couches, Moodle `VERIFIED`), limite pÃ©rimÃ©e du matÃ©riel corrigÃ©e ; **CI `41374808984` VERTE**. |
+| 2026-11-02 | S-022 : **FrontiÃ¨re corrigÃ©e â FPA/Qualiopi = training** (dÃ©cision pilote). **ACADEMY-9 (Qualiopi) transfÃ©rÃ© Ã  training (TRN-13)** ; les mentions Â« traÃ§abilitÃ© Qualiopi Â» justifiant la persistance `bridge_events` deviennent une **traÃ§abilitÃ© technique locale** ; Â« matÃ©riel FPA rÃ©el Â» â Â« matÃ©riel de formation rÃ©el produit par training Â». Academy ne porte aucune trace de conformitÃ© ni revendication de certification ; elle expose des preuves d'accessibilitÃ© consommables. Aucun code modifiÃ©. |
+| 2026-11-15 | **EPIC ACADEMY-17 CADRÃ** (gouvernance pure, zÃ©ro code) â **Ã©preuve de savoir-faire (V2)** : un geste professionnel se prouve par le **livrable de l'apprenant**, sans obligation de QCM (le quiz reste **autorisÃ© mais optionnel** ; la conformitÃ© Qualiopi reste hors academy, training/TRN-13). Constat mesurÃ© : `MoodleActivityType` n'a **pas** de `assign`, `MaterialArtifactType` dÃ©crit les artefacts producteurs (donc pas le livrable apprenant), aucune grille de correction n'existe. Principe : la preuve est **exÃ©cutable** (livrable AsciiDoc â parse + constructions requises + rendu HTML/PDF) ; `document` produit `deliverable-report.json`, academy **agrÃ¨ge** (patron `ProducerReportInspector`, S-018) et mappe l'Ã©preuve sur `assign` via `moosh`. 9 dÃ©cisions `D-ACADEMY-17-1..9`, 7 US ~20 pts, risque nommÃ© (`moosh activity-add assign` + `assignsubmission_file` non vÃ©rifiÃ©s sur l'image), **v1 manuelle non bloquÃ©e**. |
+| 2026-11-15 | **Rollback pilote sur le quiz** (mÃªme jour) : le quiz **n'est plus rÃ©servÃ© aux formations Qualiopi** â il **reste supportÃ© et devient optionnel** (aucun module n'est tenu d'en avoir). `D-ACADEMY-17-1` et `D-ACADEMY-17-9` rÃ©Ã©crites ; EPIC, TODO et ligne de mise Ã  jour rÃ©alignÃ©s. L'Ã©preuve par livrable (`assign`, V2 de l'EPIC) reste **indÃ©pendante** du quiz. |
 |===
 
 '''
 == TODOs
 
-[x] Push vers origin cccp-education/academy-gradle (repo vide créé, origin configuré)
-[x] ACADEMY-1-0 : extension typée `academyInstaller` (pattern Property-based)
-[x] ACADEMY-6-0 : rédiger `CADRAGE_EPIC_ACADEMY_INSTALLER.adoc` (frontières, contenu des scripts, seed DB, articulation 1/5/6/7)
-[x] ACADEMY-6-4 : compose complet (network, volumes nommés, healthcheck PostgreSQL, `.env` noms-seuls) + parité structurelle Linux/Windows + dogfooding `docker compose config`
-[x] ACADEMY-6-5 : seed DB data-only au premier `compose up` (service one-shot `moodle-seed`, entrypoint idempotent, `seed-course.sql`) + parité structurelle Linux/Windows + idempotence prouvée PostgreSQL 16 réel
-[x] ACADEMY-6-6 : dogfooding conteneur éphémère (installeur Linux réel, étapes 1→7) — **TERMINÉ S-007** (5 écarts découverts + corrigés, run réel complet prouvé)
-[x] ACADEMY-6-7 : Cucumber BDD étendu (contenu OS, erreurs, idempotence) — **TERMINÉ S-008** (+ alignement D-ACADEMY-6-10)
-[x] ACADEMY-5 : service `workspace` réinséré dans `composeBody()` (image générée `cccp-education/academy-workspace` sur `gradle:9.7.1-jdk25`, profile `agent`) + `opencode.json` + `AGENTS.md` générés — **TERMINÉ S-009** (le TODO laissé S-007 est résolu ; la publication d'image est remplacée par un build local `docker compose build`)
-[x] Recadrer ACADEMY-6-1/2/3 — **CADUQUES S-008** (absorbés par 6-7, D-ACADEMY-6-18)
-[x] ACADEMY-7 : BYOK LLM — `ByokLlmConfig` (runtime-contracts N0) → `opencode.json` multi-provider (OLLAMA_LOCAL/OLLAMA_CLOUD/GEMINI/HUGGINGFACE/CUSTOM), clé **par env var, jamais la valeur** — **TERMINÉ S-010** (domaine `academy.byok`, `{env:NAME}`, `.env`→compose→JSON, dogfooding non-fuite)
-[x] ACADEMY-8 : webhooks Moodle + bridge Ktor — **TERMINÉ S-011** (domaine `academy.bridge`, serveur Ktor opt-in, schéma academy, anti-corruption `BridgeWire`, dogfooding serveur+curl) ; le daemon N1 stdin/stdout n'est pas réutilisé (transport additionnel, D-ACADEMY-8-1)
-[x] ACADEMY-4 : consumption du matériel versionné (exigence N0 lue + verdict + guide) — **TERMINÉ S-012** (frontière des verbes corrigée : le transport git reste au bureau BUREAU-3 ; academy lit le pivot EPIC K)
-[x] Publication Maven Central d'academy — **TERMINÉE S-012** (academy-plugin + marker `education.cccp.academy` 0.0.1, bundle nmcp `5c54af3f-1bfc-405f-950a-1172fff86b7a`, AUTOMATIC)
-[x] ACADEMY-11 : injection du matériel dans Moodle — **S-013 3/4 US + S-016 4/4 US** (domaine `academy.moodle`, tâche `generateMoodleImport` opt-in/dégradée, service compose one-shot `moodle-material` avec volume partagé + garde de rejeu, BDD 12 scénarios, dogfooding réel `compose up` via les outils natifs `moosh`/`moodle-blueprint`) — **EPIC TERMINÉ**
-[x] ACADEMY-2 : brancher `ToolExposure` (N0) sur `OpenCodeCatalog` — **TERMINÉ S-013** (`OpenCodeCatalog.exposure()` + guide dérivé du contrat)
-[x] ACADEMY-2/3 : implémenter les ports N0 — **CLOS côté academy S-013** (D-ACADEMY-11-1 : la boucle `FormationRuntimePort` appartient à l'étage privé ; `SessionMemoryContract` déjà implémenté par codex `PgVectorSessionMemory` S-094)
-[x] ACADEMY-12-2 : writers `install.sh` unique (Linux apt / macOS Colima, queue commune verbatim) + `install.bat` (sonde admin+WSL2, WSL2/Desktop resumable) + port `EnvironmentProbe` + adapter `HostEnvironmentProbe` + `HostOs.fromOsName` + task `checkContainerEngine` (verdict rapporté) + functional TestKit + dogfooding Linux — **TERMINÉ S-015**
-[x] ACADEMY-15 (socle + producteur) : `academy.a11y`, `auditTrainingAccessibility` opt-in/advisory, agrégation de **tous** les rapports producteurs, couverture par type (`producer-report-incomplete`), 18 unit + 4 functional + 8 scénarios BDD `@a11y`, dogfooding cross-borough `document 0.0.29` → `academy 0.0.2` — **TERMINÉ S-018** (reste `GBL-011-4` audiodescription capsule + matériel FPA réel)
-[x] ACADEMY-15 (Moodle statique) : `MoodleAccessibilityInspector` + `MoodleA11yAuditor` + port/adapter HTTP + tâche opt-in `auditMoodleAccessibility`, 25 unit + 8 BDD `@moodle-a11y` + 5 functional TestKit, dogfooding réel Moodle 5.2.3, bug compose `SITE_URL` corrigé — **TERMINÉ S-019** (opencode reste une limite déclarée)
-[x] ACADEMY-15-5 (porte d'acceptation agrégée) : `AcademyA11yReport` + `AcademyA11yAcceptance` (conjonction, gap déclaré, limites non levables), tâche `auditAcademyAcceptance` opt-in/advisory, 16 unit + 6 BDD `@acceptance` + 5 functional TestKit, dogfooding réel S-018/S-019 — **TERMINÉ S-021**
-[ ] ACADEMY-12-3 : dogfooding environnement Windows réel (`install.bat`, `docker compose config`, parité, images tirées) — ne pas livrer sans preuve
-[ ] ACADEMY-17 : **épreuve de savoir-faire (V2)** — `assign` Moodle + `DeliverableSpec`/`DeliverableReport` (N0) + `validateLearnerDeliverable` (document) + agrégation academy ; **quiz autorisé mais optionnel** (rollback pilote 2026-11-15) ; 7 US ~20 pts, **CADRÉ 2026-11-15**, v1 manuelle non bloquée
-[x] ACADEMY-10-0 : cadrage détaillé Spring Boot WebFlux — `CADRAGE_EPIC_ACADEMY_10_SPRING_BOOT.adoc` (faits vérifiés 2026-11-02, spike Boot 4.1.2 exécuté, 12 décisions, 7 options écartées, 6 US, plan fichier par fichier) — **TERMINÉ S-020**, décision pilote attendue pour 10-1→10-6
-[ ] ACADEMY-10 : migration du bridge Ktor → Spring Boot WebFlux (cadrage détaillé S-020) — à ordonnancer sur décision pilote ; **pas de bump BOM requis pour compiler** (catalogue academy autonome), alignement MEMPHIS = décision séparée ; Boot 4.1.2 GA + Jackson 3
-[x] ACADEMY-9 : support Qualiopi — **TRANSFÉRÉ à training (TRN-13) S-022** : Qualiopi = domaine formation ; academy ne porte pas de traces de conformité (elle expose seulement ses rapports d'accessibilité)
-[ ] Vérifier la conformité avec les décisions actées dans VISION_PIPELINE_FORMATION.adoc (sections 3.3, 9.2, 8.2) — **corrigée S-013** : § 6 (academy n'implémente pas la boucle)
-[ ] Définir précisément les dépendances nécessaires pour les runtime-contracts (N0, quand ACADEMY-4/2/3)
+[x] Push vers origin cccp-education/academy-gradle (repo vide crÃ©Ã©, origin configurÃ©)
+[x] ACADEMY-1-0 : extension typÃ©e `academyInstaller` (pattern Property-based)
+[x] ACADEMY-6-0 : rÃ©diger `CADRAGE_EPIC_ACADEMY_INSTALLER.adoc` (frontiÃ¨res, contenu des scripts, seed DB, articulation 1/5/6/7)
+[x] ACADEMY-6-4 : compose complet (network, volumes nommÃ©s, healthcheck PostgreSQL, `.env` noms-seuls) + paritÃ© structurelle Linux/Windows + dogfooding `docker compose config`
+[x] ACADEMY-6-5 : seed DB data-only au premier `compose up` (service one-shot `moodle-seed`, entrypoint idempotent, `seed-course.sql`) + paritÃ© structurelle Linux/Windows + idempotence prouvÃ©e PostgreSQL 16 rÃ©el
+[x] ACADEMY-6-6 : dogfooding conteneur Ã©phÃ©mÃ¨re (installeur Linux rÃ©el, Ã©tapes 1â7) â **TERMINÃ S-007** (5 Ã©carts dÃ©couverts + corrigÃ©s, run rÃ©el complet prouvÃ©)
+[x] ACADEMY-6-7 : Cucumber BDD Ã©tendu (contenu OS, erreurs, idempotence) â **TERMINÃ S-008** (+ alignement D-ACADEMY-6-10)
+[x] ACADEMY-5 : service `workspace` rÃ©insÃ©rÃ© dans `composeBody()` (image gÃ©nÃ©rÃ©e `cccp-education/academy-workspace` sur `gradle:9.7.1-jdk25`, profile `agent`) + `opencode.json` + `AGENTS.md` gÃ©nÃ©rÃ©s â **TERMINÃ S-009** (le TODO laissÃ© S-007 est rÃ©solu ; la publication d'image est remplacÃ©e par un build local `docker compose build`)
+[x] Recadrer ACADEMY-6-1/2/3 â **CADUQUES S-008** (absorbÃ©s par 6-7, D-ACADEMY-6-18)
+[x] ACADEMY-7 : BYOK LLM â `ByokLlmConfig` (runtime-contracts N0) â `opencode.json` multi-provider (OLLAMA_LOCAL/OLLAMA_CLOUD/GEMINI/HUGGINGFACE/CUSTOM), clÃ© **par env var, jamais la valeur** â **TERMINÃ S-010** (domaine `academy.byok`, `{env:NAME}`, `.env`âcomposeâJSON, dogfooding non-fuite)
+[x] ACADEMY-8 : webhooks Moodle + bridge Ktor â **TERMINÃ S-011** (domaine `academy.bridge`, serveur Ktor opt-in, schÃ©ma academy, anti-corruption `BridgeWire`, dogfooding serveur+curl) ; le daemon N1 stdin/stdout n'est pas rÃ©utilisÃ© (transport additionnel, D-ACADEMY-8-1)
+[x] ACADEMY-4 : consumption du matÃ©riel versionnÃ© (exigence N0 lue + verdict + guide) â **TERMINÃ S-012** (frontiÃ¨re des verbes corrigÃ©e : le transport git reste au bureau BUREAU-3 ; academy lit le pivot EPIC K)
+[x] Publication Maven Central d'academy â **TERMINÃE S-012** (academy-plugin + marker `education.cccp.academy` 0.0.1, bundle nmcp `5c54af3f-1bfc-405f-950a-1172fff86b7a`, AUTOMATIC)
+[x] ACADEMY-11 : injection du matÃ©riel dans Moodle â **S-013 3/4 US + S-016 4/4 US** (domaine `academy.moodle`, tÃ¢che `generateMoodleImport` opt-in/dÃ©gradÃ©e, service compose one-shot `moodle-material` avec volume partagÃ© + garde de rejeu, BDD 12 scÃ©narios, dogfooding rÃ©el `compose up` via les outils natifs `moosh`/`moodle-blueprint`) â **EPIC TERMINÃ**
+[x] ACADEMY-2 : brancher `ToolExposure` (N0) sur `OpenCodeCatalog` â **TERMINÃ S-013** (`OpenCodeCatalog.exposure()` + guide dÃ©rivÃ© du contrat)
+[x] ACADEMY-2/3 : implÃ©menter les ports N0 â **CLOS cÃ´tÃ© academy S-013** (D-ACADEMY-11-1 : la boucle `FormationRuntimePort` appartient Ã  l'Ã©tage privÃ© ; `SessionMemoryContract` dÃ©jÃ  implÃ©mentÃ© par codex `PgVectorSessionMemory` S-094)
+[x] ACADEMY-12-2 : writers `install.sh` unique (Linux apt / macOS Colima, queue commune verbatim) + `install.bat` (sonde admin+WSL2, WSL2/Desktop resumable) + port `EnvironmentProbe` + adapter `HostEnvironmentProbe` + `HostOs.fromOsName` + task `checkContainerEngine` (verdict rapportÃ©) + functional TestKit + dogfooding Linux â **TERMINÃ S-015**
+[x] ACADEMY-15 (socle + producteur) : `academy.a11y`, `auditTrainingAccessibility` opt-in/advisory, agrÃ©gation de **tous** les rapports producteurs, couverture par type (`producer-report-incomplete`), 18 unit + 4 functional + 8 scÃ©narios BDD `@a11y`, dogfooding cross-borough `document 0.0.29` â `academy 0.0.2` â **TERMINÃ S-018** (reste `GBL-011-4` audiodescription capsule + matÃ©riel FPA rÃ©el)
+[x] ACADEMY-15 (Moodle statique) : `MoodleAccessibilityInspector` + `MoodleA11yAuditor` + port/adapter HTTP + tÃ¢che opt-in `auditMoodleAccessibility`, 25 unit + 8 BDD `@moodle-a11y` + 5 functional TestKit, dogfooding rÃ©el Moodle 5.2.3, bug compose `SITE_URL` corrigÃ© â **TERMINÃ S-019** (opencode reste une limite dÃ©clarÃ©e)
+[x] ACADEMY-15-5 (porte d'acceptation agrÃ©gÃ©e) : `AcademyA11yReport` + `AcademyA11yAcceptance` (conjonction, gap dÃ©clarÃ©, limites non levables), tÃ¢che `auditAcademyAcceptance` opt-in/advisory, 16 unit + 6 BDD `@acceptance` + 5 functional TestKit, dogfooding rÃ©el S-018/S-019 â **TERMINÃ S-021**
+[ ] ACADEMY-12-3 : dogfooding environnement Windows rÃ©el (`install.bat`, `docker compose config`, paritÃ©, images tirÃ©es) â ne pas livrer sans preuve
+[ ] ACADEMY-17 : **Ã©preuve de savoir-faire (V2)** â `assign` Moodle + `DeliverableSpec`/`DeliverableReport` (N0) + `validateLearnerDeliverable` (document) + agrÃ©gation academy ; **quiz autorisÃ© mais optionnel** (rollback pilote 2026-11-15) ; 7 US ~20 pts, **CADRÃ 2026-11-15**, v1 manuelle non bloquÃ©e
+[x] ACADEMY-10-0 : cadrage dÃ©taillÃ© Spring Boot WebFlux â `CADRAGE_EPIC_ACADEMY_10_SPRING_BOOT.adoc` (faits vÃ©rifiÃ©s 2026-11-02, spike Boot 4.1.2 exÃ©cutÃ©, 12 dÃ©cisions, 7 options Ã©cartÃ©es, 6 US, plan fichier par fichier) â **TERMINÃ S-020**, dÃ©cision pilote attendue pour 10-1â10-6
+[ ] ACADEMY-10 : migration du bridge Ktor â Spring Boot WebFlux (cadrage dÃ©taillÃ© S-020) â Ã  ordonnancer sur dÃ©cision pilote ; **pas de bump BOM requis pour compiler** (catalogue academy autonome), alignement MEMPHIS = dÃ©cision sÃ©parÃ©e ; Boot 4.1.2 GA + Jackson 3
+[x] ACADEMY-9 : support Qualiopi â **TRANSFÃRÃ Ã  training (TRN-13) S-022** : Qualiopi = domaine formation ; academy ne porte pas de traces de conformitÃ© (elle expose seulement ses rapports d'accessibilitÃ©)
+[ ] VÃ©rifier la conformitÃ© avec les dÃ©cisions actÃ©es dans VISION_PIPELINE_FORMATION.adoc (sections 3.3, 9.2, 8.2) â **corrigÃ©e S-013** : Â§ 6 (academy n'implÃ©mente pas la boucle)
+[ ] DÃ©finir prÃ©cisÃ©ment les dÃ©pendances nÃ©cessaires pour les runtime-contracts (N0, quand ACADEMY-4/2/3)
 '''
-== Observations — audit chaîne de livraison & accessibilité (2026-11-01)
+== Observations â audit chaÃ®ne de livraison & accessibilitÃ© (2026-11-01)
 
-_Constat mesuré sur disque et sur Maven Central, pas sur l'INDEX._
+_Constat mesurÃ© sur disque et sur Maven Central, pas sur l'INDEX._
 
 [cols="1,4,2", options="header"]
 |===
 | # | Constat | Recommandation
 
 | O-1
-| **Aucun workflow CI** dans le dépôt alors que `academy-plugin 0.0.1/0.0.2` est publié Central. 234 `@Test`, 21 functional, 84 `.feature` ne sont jamais exécutés automatiquement.
-| Créer un workflow `test.yml` (JDK 25, `working-directory: academy-plugin`, `./gradlew check` + runners Cucumber dédiés) et une garde de publication qui refuse une version non prouvée.
+| **Aucun workflow CI** dans le dÃ©pÃ´t alors que `academy-plugin 0.0.1/0.0.2` est publiÃ© Central. 234 `@Test`, 21 functional, 84 `.feature` ne sont jamais exÃ©cutÃ©s automatiquement.
+| CrÃ©er un workflow `test.yml` (JDK 25, `working-directory: academy-plugin`, `./gradlew check` + runners Cucumber dÃ©diÃ©s) et une garde de publication qui refuse une version non prouvÃ©e.
 
 | O-2
-| Le compose généré référence `erseco/alpine-moodle:v5.2.3` **par tag** ; aucun `docker save`. La « boîte locale » exige donc un accès réseau au premier lancement.
-| Épingler les images par **digest**, produire un bundle (`docker save` des 3-4 images + chargement idempotent) et un chemin d'installation hors-ligne ; vérifier par un test qui coupe le réseau.
+| Le compose gÃ©nÃ©rÃ© rÃ©fÃ©rence `erseco/alpine-moodle:v5.2.3` **par tag** ; aucun `docker save`. La Â« boÃ®te locale Â» exige donc un accÃ¨s rÃ©seau au premier lancement.
+| Ãpingler les images par **digest**, produire un bundle (`docker save` des 3-4 images + chargement idempotent) et un chemin d'installation hors-ligne ; vÃ©rifier par un test qui coupe le rÃ©seau.
 
 | O-3
-| Aucune sonde d'accessibilité : ni sur le thème Moodle, ni sur `opencode`, ni sur le matériel injecté. La promesse « public inclusif » n'est aujourd'hui adossée à aucune mesure.
-| Ajouter une tâche `auditTrainingAccessibility` (rapport versionné) et une **porte d'acceptation** : un livrable n'est déclaré accessible qu'avec rapport + limites + test d'usage consigné.
+| Aucune sonde d'accessibilitÃ© : ni sur le thÃ¨me Moodle, ni sur `opencode`, ni sur le matÃ©riel injectÃ©. La promesse Â« public inclusif Â» n'est aujourd'hui adossÃ©e Ã  aucune mesure.
+| Ajouter une tÃ¢che `auditTrainingAccessibility` (rapport versionnÃ©) et une **porte d'acceptation** : un livrable n'est dÃ©clarÃ© accessible qu'avec rapport + limites + test d'usage consignÃ©.
 
 | O-4
-| La conformité **Qualiopi** relève de **training** (TRN-13, transféré d'ACADEMY-9 S-022) : academy ne porte ni traces de bilan, ni assiduité, ni revendication de certification. La porte d'accessibilité (ACADEMY-15) peut **fournir une preuve** consommable par training, mais ne l'administre pas.
-| Conserver la séparation : training authorise et trace la conformité ; academy mesure l'accessibilité de la boîte et expose ses rapports.
+| La conformitÃ© **Qualiopi** relÃ¨ve de **training** (TRN-13, transfÃ©rÃ© d'ACADEMY-9 S-022) : academy ne porte ni traces de bilan, ni assiduitÃ©, ni revendication de certification. La porte d'accessibilitÃ© (ACADEMY-15) peut **fournir une preuve** consommable par training, mais ne l'administre pas.
+| Conserver la sÃ©paration : training authorise et trace la conformitÃ© ; academy mesure l'accessibilitÃ© de la boÃ®te et expose ses rapports.
 |===
 
-=== ACADEMY-13 — CI de test obligatoire (~3 pts)
+=== ACADEMY-13 â CI de test obligatoire (~3 pts)
 
-*Statut* : ✅ TERMINÉ (S-017 / S-224).
-*Livré* : `.github/workflows/test.yml` à la racine du dépôt — job `test`
+*Statut* : â TERMINÃ (S-017 / S-224).
+*LivrÃ©* : `.github/workflows/test.yml` Ã  la racine du dÃ©pÃ´t â job `test`
 (`./gradlew build` dans `academy-plugin`, JDK 25 temurin, `setup-gradle@v4`,
-annotation publique par test en échec, puis `publishToMavenLocal`) et job
+annotation publique par test en Ã©chec, puis `publishToMavenLocal`) et job
 `publish` en garde structurelle (`if: startsWith(github.ref, 'refs/tags/v')`,
-`needs: [test]`, GPG + secrets OSSRH, `CCCP_PUBLISH=true`). `build` exécute
-`check` : unit, `functionalTest`, le runner Cucumber agrégé et les six runners
-dédiés, plus `validatePlugins`.
-*Preuve locale* : compiles + `validatePlugins` VERTS, YAML parsé, tâche
-`buildOfflineBundle` visible côté consommateur.
-*Preuve CI* : run `41351698417` **VERT** — `Build and Test` ✅ (unit +
-functional + Cucumber), `Verify POM generation` ✅, `Publish to Maven Central`
+`needs: [test]`, GPG + secrets OSSRH, `CCCP_PUBLISH=true`). `build` exÃ©cute
+`check` : unit, `functionalTest`, le runner Cucumber agrÃ©gÃ© et les six runners
+dÃ©diÃ©s, plus `validatePlugins`.
+*Preuve locale* : compiles + `validatePlugins` VERTS, YAML parsÃ©, tÃ¢che
+`buildOfflineBundle` visible cÃ´tÃ© consommateur.
+*Preuve CI* : run `41351698417` **VERT** â `Build and Test` â (unit +
+functional + Cucumber), `Verify POM generation` â, `Publish to Maven Central`
 **skipped** (garde `v*` + `needs: [test]`).
-*Leçon* : `com.gradle.plugin-publish` signe **automatiquement** dès que le
-plugin `signing` est appliqué ; un job CI sans clé ne peut donc pas exécuter
-`publishToMavenLocal` (deux runs rouges avant diagnostic). La vérification
-keyless génère le POM (`generatePomFileForPluginMavenPublication`) et contrôle
-ses coordonnées.
-*Dérive corrigée* : le catalogue du consommateur racine épinglait encore
-`academy-plugin = "0.0.1"` alors que le build est `0.0.2` → bump `0.0.2`.
+*LeÃ§on* : `com.gradle.plugin-publish` signe **automatiquement** dÃ¨s que le
+plugin `signing` est appliquÃ© ; un job CI sans clÃ© ne peut donc pas exÃ©cuter
+`publishToMavenLocal` (deux runs rouges avant diagnostic). La vÃ©rification
+keyless gÃ©nÃ¨re le POM (`generatePomFileForPluginMavenPublication`) et contrÃ´le
+ses coordonnÃ©es.
+*DÃ©rive corrigÃ©e* : le catalogue du consommateur racine Ã©pinglait encore
+`academy-plugin = "0.0.1"` alors que le build est `0.0.2` â bump `0.0.2`.
 
-*Mise à jour S-026 — cibles de publication granulaires* : le job `publish`
-accepte `workflow_dispatch.inputs.target` (`plugin-portal` défaut,
+*Mise Ã  jour S-026 â cibles de publication granulaires* : le job `publish`
+accepte `workflow_dispatch.inputs.target` (`plugin-portal` dÃ©faut,
 `maven-central`, `both`). La cible **Gradle Plugin Portal** utilise
 `CCCP_GRADLE_PUBLISH_KEY`/`CCCP_GRADLE_PUBLISH_SECRET` (compte
-`cccp-education`, secrets repo ajoutés le 2026-11-05) via `./gradlew
-publishPlugins` ; la cible Maven Central reste conditionnée à
-`maven-central`/`both`. Un tag `v*` publie par défaut sur le Portal
-(restriction Sonatype → 2026-12-01). Les secrets `OSSRH_*`/`GPG_*` restent à
+`cccp-education`, secrets repo ajoutÃ©s le 2026-11-05) via `./gradlew
+publishPlugins` ; la cible Maven Central reste conditionnÃ©e Ã 
+`maven-central`/`both`. Un tag `v*` publie par dÃ©faut sur le Portal
+(restriction Sonatype â 2026-12-01). Les secrets `OSSRH_*`/`GPG_*` restent Ã 
 ajouter pour la cible Central.
 
-=== ACADEMY-14 — Bundle hors-ligne (~5 pts) — ✅ TERMINÉ
+=== ACADEMY-14 â Bundle hors-ligne (~5 pts) â â TERMINÃ
 
-*Statut* : ✅ TERMINÉ (S-017 / S-224) — bundle, image workspace pré-construite,
-pinning digest et dogfooding CI **prouvés**.
-*Livré* :
+*Statut* : â TERMINÃ (S-017 / S-224) â bundle, image workspace prÃ©-construite,
+pinning digest et dogfooding CI **prouvÃ©s**.
+*LivrÃ©* :
 - domaine pur `academy.installer.offline` : `OfflineImage` (tag + digest,
   `pinnedReference`), `OfflineImageCatalog` (Moodle, PostgreSQL, Ollama,
   Portainer, base `gradle:9.7.1-jdk25`, image workspace), `DockerImageCommands`
   (pull/build/save/load/inspect), `ImageDigest` (parse `sha256:<64 hex>`),
-  `OfflineBundleManifest` (JSON versionné) ;
+  `OfflineBundleManifest` (JSON versionnÃ©) ;
 - port `DockerImageRunner` + adapter `ProcessDockerImageRunner` (drain du flux
-  avant `waitFor`, timeout, échec non fatal) ;
-- tâche `buildOfflineBundle` opt-in (`academyInstaller.offlineBundleEnabled`,
-  défaut `false`) : pull des images de service, **build de l'image workspace**
-  (`docker build` sur le Dockerfile généré), résolution des digests, `docker
-  save` d'une archive unique, écriture du manifeste à côté ;
-- **blocage `opencode` résolu** : l'image workspace est pré-construite sur la
-  machine (en ligne) qui fabrique le bundle, puis sauvegardée dans l'archive.
-  L'hôte hors-ligne charge l'image et `docker compose up` l'utilise sans
-  exécuter le `curl | bash` du Dockerfile (compose réutilise l'image locale) ;
+  avant `waitFor`, timeout, Ã©chec non fatal) ;
+- tÃ¢che `buildOfflineBundle` opt-in (`academyInstaller.offlineBundleEnabled`,
+  dÃ©faut `false`) : pull des images de service, **build de l'image workspace**
+  (`docker build` sur le Dockerfile gÃ©nÃ©rÃ©), rÃ©solution des digests, `docker
+  save` d'une archive unique, Ã©criture du manifeste Ã  cÃ´tÃ© ;
+- **blocage `opencode` rÃ©solu** : l'image workspace est prÃ©-construite sur la
+  machine (en ligne) qui fabrique le bundle, puis sauvegardÃ©e dans l'archive.
+  L'hÃ´te hors-ligne charge l'image et `docker compose up` l'utilise sans
+  exÃ©cuter le `curl | bash` du Dockerfile (compose rÃ©utilise l'image locale) ;
 - **pinning digest** : `InstallerPlatform.image()` consomme le manifeste via
-  `GenerateInstallerTask.offlineManifestFiles` (input tolérant) ; `composeBody`
-  écrit `repo:tag@sha256:...` quand un digest est connu, la référence historique
+  `GenerateInstallerTask.offlineManifestFiles` (input tolÃ©rant) ; `composeBody`
+  Ã©crit `repo:tag@sha256:...` quand un digest est connu, la rÃ©fÃ©rence historique
   sinon (byte-identique) ;
 - extension : `offlineImages`, `offlineBundleFile`, `offlineManifestFile` ;
 - installateur : bloc `docker load -i "$APP_DIR/offline-images.tar"` (Unix) /
   `if exist ... docker load -i ...` (Windows) uniquement quand l'option est
-  active — backward compatible sinon.
+  active â backward compatible sinon.
 - tests (CI) : `OfflineImageTest`, `OfflineImageCatalogTest`,
   `DockerImageCommandsTest` (dont `build`), `ImageDigestTest`,
   `OfflineBundleManifestTest`, `BuildOfflineBundleTaskTest` (runner factice,
   build + save + manifest), `InstallerScriptGeneratorOfflineTest`,
   `InstallerScriptGeneratorDigestTest` (pinning + repli).
-*Preuve dogfooding* — `.github/workflows/offline-dogfood.yml`
+*Preuve dogfooding* â `.github/workflows/offline-dogfood.yml`
 (`workflow_dispatch` + hebdomadaire, **non bloquant**, jamais dans `test.yml`) :
-`dogfood/` (`includeBuild("../academy-plugin")`) → `buildOfflineBundle` +
-`generateLinuxInstaller` → installer → `docker load` →
-`docker compose --profile agent up --pull never --no-build` → Moodle HTTP 200 →
-conteneur `workspace` sur l'image chargée (forme pinnée `…:latest@sha256:…`) →
-logs sans `Pulling`/`Building` → manifeste + logs téléversés. Run `41362217647`
-**VERT** (tous les steps, 6 images chargées). Cadrage :
+`dogfood/` (`includeBuild("../academy-plugin")`) â `buildOfflineBundle` +
+`generateLinuxInstaller` â installer â `docker load` â
+`docker compose --profile agent up --pull never --no-build` â Moodle HTTP 200 â
+conteneur `workspace` sur l'image chargÃ©e (forme pinnÃ©e `â¦:latest@sha256:â¦`) â
+logs sans `Pulling`/`Building` â manifeste + logs tÃ©lÃ©versÃ©s. Run `41362217647`
+**VERT** (tous les steps, 6 images chargÃ©es). Cadrage :
 `.agents/CADRAGE_ACADEMY_14_OFFLINE_DOGFOOD.adoc`.
-*Bugs réels trouvés par le dogfooding* (corrigés) :
+*Bugs rÃ©els trouvÃ©s par le dogfooding* (corrigÃ©s) :
 . `generateLinuxInstaller` consommait l'output de `buildOfflineBundle` sans
-  dépendance déclarée (validation Gradle) → `dependsOn("buildOfflineBundle")` ;
+  dÃ©pendance dÃ©clarÃ©e (validation Gradle) â `dependsOn("buildOfflineBundle")` ;
 . `postgres` sortait en erreur 1 car `.env` laisse `POSTGRES_PASSWORD` vide par
-  design → le workflow injecte des valeurs jetables ;
-. le service `workspace` est derrière le profil Compose `agent` → `--profile agent` ;
-. l'assertion d'image était trop stricte : le pinning digest produit
-  `…:latest@sha256:…` → assertion acceptant les deux formes.
-*Suites (optionnelles)* : test en `network namespace` (hors périmètre,
-`--pull never --no-build` est la preuve proportionnée) ; variante consommant
-l'artefact Central publié.
-*Critère de sortie* : ✅ workflow dédié **VERT**, `compose up` sans pull ni build,
-image workspace chargée, manifeste téléversé.
+  design â le workflow injecte des valeurs jetables ;
+. le service `workspace` est derriÃ¨re le profil Compose `agent` â `--profile agent` ;
+. l'assertion d'image Ã©tait trop stricte : le pinning digest produit
+  `â¦:latest@sha256:â¦` â assertion acceptant les deux formes.
+*Suites (optionnelles)* : test en `network namespace` (hors pÃ©rimÃ¨tre,
+`--pull never --no-build` est la preuve proportionnÃ©e) ; variante consommant
+l'artefact Central publiÃ©.
+*CritÃ¨re de sortie* : â workflow dÃ©diÃ© **VERT**, `compose up` sans pull ni build,
+image workspace chargÃ©e, manifeste tÃ©lÃ©versÃ©.
 
-=== ACADEMY-15 — Accessibilité de la boîte (~4 pts, en cours)
+=== ACADEMY-15 â AccessibilitÃ© de la boÃ®te (~4 pts, en cours)
 
-*Statut* : 🟡 EN COURS (S-017→S-021) — matériel, Moodle statique **et** porte
-d'acceptation agrégée livrés et dogfoodés ; reste le producteur vidéo
-(`GBL-011-4`), le **matériel de formation réel produit par training** et l'audit
-opencode (limite déclarée). La porte est **opérationnelle** : elle mesure et
-déclare ses limites.
-*Livré* :
+*Statut* : ð¡ EN COURS (S-017âS-021) â matÃ©riel, Moodle statique **et** porte
+d'acceptation agrÃ©gÃ©e livrÃ©s et dogfoodÃ©s ; reste le producteur vidÃ©o
+(`GBL-011-4`), le **matÃ©riel de formation rÃ©el produit par training** et l'audit
+opencode (limite dÃ©clarÃ©e). La porte est **opÃ©rationnelle** : elle mesure et
+dÃ©clare ses limites.
+*LivrÃ©* :
 - domaine `academy.a11y` : `A11yFinding`/`A11ySeverity`/`A11yReadiness`,
-  `A11yRules`, `MaterialA11yReport` (JSON versionné, **limites déclarées**) ;
+  `A11yRules`, `MaterialA11yReport` (JSON versionnÃ©, **limites dÃ©clarÃ©es**) ;
 - `VideoA11yInspector` : sous-titres `ERROR`, transcription et audiodescription
-  `WARNING` (convention de nommage `foo.mp4` → `foo.vtt/.srt/.ass`,
+  `WARNING` (convention de nommage `foo.mp4` â `foo.vtt/.srt/.ass`,
   `foo.txt/.md`, `foo.audiodesc.*`) ;
-- `ProducerReportInspector` (**S-018**) : agrège **tous** les
-  `a11y-report.json`/`accessibility-report.json` du matériel (findings +
-  limites), rapport malformé = **limite déclarée** (jamais un crash, jamais un
-  masquage d'un rapport valide) ; **couverture par type** — un livrable
-  HTML/EPUB/PDF non déclaré reçoit `producer-report-incomplete` (WARNING), et
-  l'absence de tout rapport `producer-report-missing` — jamais un « vérifié »
+- `ProducerReportInspector` (**S-018**) : agrÃ¨ge **tous** les
+  `a11y-report.json`/`accessibility-report.json` du matÃ©riel (findings +
+  limites), rapport malformÃ© = **limite dÃ©clarÃ©e** (jamais un crash, jamais un
+  masquage d'un rapport valide) ; **couverture par type** â un livrable
+  HTML/EPUB/PDF non dÃ©clarÃ© reÃ§oit `producer-report-incomplete` (WARNING), et
+  l'absence de tout rapport `producer-report-missing` â jamais un Â« vÃ©rifiÃ© Â»
   silencieux ;
 - `MaterialA11yAuditor` : verdict `MISSING` / `DEGRADED` / `VERIFIED`, limites
-  déclarées (PDF non PDF/UA, interactif Moodle/opencode hors périmètre,
-  audiodescription étendue non implémentée) ;
-- tâche `auditTrainingAccessibility` opt-in (`a11yAuditEnabled`, défaut `false`),
-  **advisory** sauf `a11yStrict` (un `ERROR` échoue), rapport
+  dÃ©clarÃ©es (PDF non PDF/UA, interactif Moodle/opencode hors pÃ©rimÃ¨tre,
+  audiodescription Ã©tendue non implÃ©mentÃ©e) ;
+- tÃ¢che `auditTrainingAccessibility` opt-in (`a11yAuditEnabled`, dÃ©faut `false`),
+  **advisory** sauf `a11yStrict` (un `ERROR` Ã©choue), rapport
   `build/academy/a11y/accessibility-report.json` ;
 - tests (CI, **S-018**) : 18 unit a11y (`VideoA11yInspectorTest`,
   `MaterialA11yAuditorTest`, `MaterialA11yReportTest`,
   `AuditTrainingAccessibilityTaskTest`, `ProducerReportInspectorTest`) +
   **4 functional TestKit** (`AcademyA11yFunctionalTest` : opt-in `SKIPPED`,
-  advisory, strict, matériel absent) + **8 scénarios BDD `@a11y`**
+  advisory, strict, matÃ©riel absent) + **8 scÃ©narios BDD `@a11y`**
   (`AcademyA11ySteps`, `AcademyA11yCucumberRunner`, `cucumberTestA11y`) ;
   `ktlintCheck` et `validatePlugins` VERTS ;
 - **dogfooding cross-borough (S-018)** : `document-plugin 0.0.29` produit un
-  vrai `a11y-report.json` (4 findings) → `academy-plugin 0.0.2` l'agrège
-  (8 findings : 4 producteur + 3 vidéo + 1 `producer-report-incomplete`).
+  vrai `a11y-report.json` (4 findings) â `academy-plugin 0.0.2` l'agrÃ¨ge
+  (8 findings : 4 producteur + 3 vidÃ©o + 1 `producer-report-incomplete`).
 - **Moodle statique (S-019 / GBL-011-5)** : `MoodleAccessibilityInspector`
-  (`lang`, `alt`, nom accessible de contrôle, `th`, `h1` ; 6 règles stables),
+  (`lang`, `alt`, nom accessible de contrÃ´le, `th`, `h1` ; 6 rÃ¨gles stables),
   `MoodleA11yAuditor` (verdict + limites), port `MoodlePageFetcher` + adapter
-  `HttpMoodlePageFetcher` (JDK HttpClient, `null` jamais de throw), tâche
+  `HttpMoodlePageFetcher` (JDK HttpClient, `null` jamais de throw), tÃ¢che
   opt-in/advisory `auditMoodleAccessibility` (`moodleA11yEnabled`,
   `moodleA11yStrict`, `moodleA11yBaseUrl`, `moodleA11yPaths`,
-  `moodleA11yReportFile`) ; 25 unit (dont vrai `HttpServer`), 8 scénarios BDD
-  `@moodle-a11y`, 5 functional TestKit (serveur HTTP local) ; **dogfooding réel**
-  Moodle 5.2.3 + PostgreSQL 16 sur le compose généré → `VERIFIED` 0 finding.
-  Le dogfooding a révélé le **bug compose `SITE_URL`** (image Moodle =
-  `http://localhost`, port 80) corrigé en `http://localhost:8080`.
-- **Porte d'acceptation agrégée (S-021 / GBL-011-5)** : `A11yLayerReport` +
-  `AcademyA11yReport` (JSON versionné) + `AcademyA11yAcceptance` (conjonction des
-  couches ; couche absente = **gap déclaré** ; `MISSING`/`DEGRADED`/`VERIFIED` ;
-  limites non levables : usage test avec une personne concernée + opencode, une
-  seule mention opencode) + tâche opt-in/advisory `auditAcademyAcceptance`
+  `moodleA11yReportFile`) ; 25 unit (dont vrai `HttpServer`), 8 scÃ©narios BDD
+  `@moodle-a11y`, 5 functional TestKit (serveur HTTP local) ; **dogfooding rÃ©el**
+  Moodle 5.2.3 + PostgreSQL 16 sur le compose gÃ©nÃ©rÃ© â `VERIFIED` 0 finding.
+  Le dogfooding a rÃ©vÃ©lÃ© le **bug compose `SITE_URL`** (image Moodle =
+  `http://localhost`, port 80) corrigÃ© en `http://localhost:8080`.
+- **Porte d'acceptation agrÃ©gÃ©e (S-021 / GBL-011-5)** : `A11yLayerReport` +
+  `AcademyA11yReport` (JSON versionnÃ©) + `AcademyA11yAcceptance` (conjonction des
+  couches ; couche absente = **gap dÃ©clarÃ©** ; `MISSING`/`DEGRADED`/`VERIFIED` ;
+  limites non levables : usage test avec une personne concernÃ©e + opencode, une
+  seule mention opencode) + tÃ¢che opt-in/advisory `auditAcademyAcceptance`
   (`acceptanceEnabled`, `acceptanceStrict`, `acceptanceReportFile` ; inputs
-  `@InputFiles @Optional` tolérants : rapport absent/malformé = gap) ; 16 unit +
-  6 scénarios BDD `@acceptance` + 5 functional TestKit ; **dogfooding réel** sur
-  les rapports S-018/S-019 → `DEGRADED` (2 couches, 8 findings, Moodle
-  `VERIFIED`), limite périmée du matériel corrigée.
+  `@InputFiles @Optional` tolÃ©rants : rapport absent/malformÃ© = gap) ; 16 unit +
+  6 scÃ©narios BDD `@acceptance` + 5 functional TestKit ; **dogfooding rÃ©el** sur
+  les rapports S-018/S-019 â `DEGRADED` (2 couches, 8 findings, Moodle
+  `VERIFIED`), limite pÃ©rimÃ©e du matÃ©riel corrigÃ©e.
 
-*Décisions ACADEMY-15 (S-021)* :
+*DÃ©cisions ACADEMY-15 (S-021)* :
 
 |===
-| ID | Décision
-| D-ACADEMY-15-1 | Acceptation = **conjonction** des couches disponibles : `MISSING` si aucun rapport, `DEGRADED` si finding / couche absente / couche non-`VERIFIED`, `VERIFIED` sinon. Une couche absente est un **gap déclaré**.
-| D-ACADEMY-15-2 | `acceptanceStrict` échoue sur **`ERROR` seulement** ; les `WARNING` restent visibles (advisory).
-| D-ACADEMY-15-3 | Le rapport agrégé porte les limites de couche + les limites non levables (usage test, opencode) ; les limites de couche mentionnant opencode sont remplacées par la limite agrégée (une seule mention).
-| D-ACADEMY-15-4 | La couche Moodle est mesurée en **statique HTTP** (S-019) ; l'opencode (TUI) reste une limite déclarée, jamais une promesse.
+| ID | DÃ©cision
+| D-ACADEMY-15-1 | Acceptation = **conjonction** des couches disponibles : `MISSING` si aucun rapport, `DEGRADED` si finding / couche absente / couche non-`VERIFIED`, `VERIFIED` sinon. Une couche absente est un **gap dÃ©clarÃ©**.
+| D-ACADEMY-15-2 | `acceptanceStrict` Ã©choue sur **`ERROR` seulement** ; les `WARNING` restent visibles (advisory).
+| D-ACADEMY-15-3 | Le rapport agrÃ©gÃ© porte les limites de couche + les limites non levables (usage test, opencode) ; les limites de couche mentionnant opencode sont remplacÃ©es par la limite agrÃ©gÃ©e (une seule mention).
+| D-ACADEMY-15-4 | La couche Moodle est mesurÃ©e en **statique HTTP** (S-019) ; l'opencode (TUI) reste une limite dÃ©clarÃ©e, jamais une promesse.
 |===
 
 *Reste* :
-. `capsule` doit produire l'audiodescription (GBL-011-4) ; academy la détecte
-  déjà (`foo.audiodesc.*`), mais tant que le producteur est muet le constat
-  reste un `WARNING` — un propriétaire par couche.
-. « Matériel vérifié » sur le **matériel de formation réel produit par
-  training** : dépend du matériel SPG/SPD généré (gate corpus MVP0) en plus de
+. `capsule` doit produire l'audiodescription (GBL-011-4) ; academy la dÃ©tecte
+  dÃ©jÃ  (`foo.audiodesc.*`), mais tant que le producteur est muet le constat
+  reste un `WARNING` â un propriÃ©taire par couche.
+. Â« MatÃ©riel vÃ©rifiÃ© Â» sur le **matÃ©riel de formation rÃ©el produit par
+  training** : dÃ©pend du matÃ©riel SPG/SPD gÃ©nÃ©rÃ© (gate corpus MVP0) en plus de
   `GBL-011-3`/`-4`.
-. Audit **opencode** (TUI) — hors périmètre, déclaré en limite du rapport ; le
+. Audit **opencode** (TUI) â hors pÃ©rimÃ¨tre, dÃ©clarÃ© en limite du rapport ; le
   rendu visuel Moodle (focus, contraste, JavaScript) reste hors de l'audit
   statique.
-*Critère de sortie* : rapport d'audit + limites + **matériel vérifié**
-(dépend `GBL-011-3`/`-4`/`-6`).
+*CritÃ¨re de sortie* : rapport d'audit + limites + **matÃ©riel vÃ©rifiÃ©**
+(dÃ©pend `GBL-011-3`/`-4`/`-6`).
 
 ---
 
-== 🟡 EPIC ACADEMY-16 — Poste de travail apprenant (S-023→S-025) — EN COURS
+== ð¡ EPIC ACADEMY-16 â Poste de travail apprenant (S-023âS-025) â EN COURS
 
-**Origine** — arbitrage pilote S-023 : *« l'acheteur est l'apprenant »*, le
-commercial est chez **talaria.school**. Le référentiel FPA exige que le
-candidat **produise** un SPG, un SPD, un storyboard et une capsule vidéo pour
+**Origine** â arbitrage pilote S-023 : *Â« l'acheteur est l'apprenant Â»*, le
+commercial est chez **talaria.school**. Le rÃ©fÃ©rentiel FPA exige que le
+candidat **produise** un SPG, un SPD, un storyboard et une capsule vidÃ©o pour
 son dossier technique (`scans/92.adoc`, `scans/95.adoc`). Academy n'est donc
-pas une simple boîte Moodle : c'est **l'atelier de certification**.
+pas une simple boÃ®te Moodle : c'est **l'atelier de certification**.
 
-**Constat** — academy produit un installeur *dans le build du consommateur*,
-pas un artefact distribuable. Le matériel est une entrée (frontière S-022), la
-boîte est vide par défaut, il n'existe aucun README, Windows n'est pas prouvé,
-et `talaria T-FULFILLMENT US-0` (P0) n'a pas tranché le modèle de remise.
+**Constat** â academy produit un installeur *dans le build du consommateur*,
+pas un artefact distribuable. Le matÃ©riel est une entrÃ©e (frontiÃ¨re S-022), la
+boÃ®te est vide par dÃ©faut, il n'existe aucun README, Windows n'est pas prouvÃ©,
+et `talaria T-FULFILLMENT US-0` (P0) n'a pas tranchÃ© le modÃ¨le de remise.
 
-*Décisions* : voir `.agents/CADRAGE_EPIC_ACADEMY_16_LEARNER_WORKSTATION.adoc`
-(`D-LWA-1..12`). En résumé :
+*DÃ©cisions* : voir `.agents/CADRAGE_EPIC_ACADEMY_16_LEARNER_WORKSTATION.adoc`
+(`D-LWA-1..12`). En rÃ©sumÃ© :
 
 * livrable = **zip** `academy-workstation-<version>.zip` (`buildLearnerWorkstation`) ;
-* le **module pilote peut être manuel** (AsciiDoc + `metadata.json` EPIC K) — v1 non bloquée par le gate `training` ;
-* parcours guidé **SPG → SPD → slides → capsule → dossier PDF**, tâches exactes de `OpenCodeCatalog` ;
-* défaut **cloud BYOK**, Ollama opt-in ;
-* manifeste `sha256` vérifiable, **aucun DRM** ; progression locale + export `academy-report.json` opt-in ;
+* le **module pilote peut Ãªtre manuel** (AsciiDoc + `metadata.json` EPIC K) â v1 non bloquÃ©e par le gate `training` ;
+* parcours guidÃ© **SPG â SPD â slides â capsule â dossier PDF**, tÃ¢ches exactes de `OpenCodeCatalog` ;
+* dÃ©faut **cloud BYOK**, Ollama opt-in ;
+* manifeste `sha256` vÃ©rifiable, **aucun DRM** ; progression locale + export `academy-report.json` opt-in ;
 * **Windows P0** (`ACADEMY-12-3` remonte en P0).
 
 |===
 | # | US | Pts | Statut
-| US-0 | Cadrage — décisions, schéma, options écartées, risques | 2 | ✅ TERMINÉ (S-023)
-| US-1 | `LearnerWorkstationManifest` (domaine pur + tests de contrat) | 3 | ✅ TERMINÉ (S-024)
-| US-2 | Tâche `buildLearnerWorkstation` (zip agrégé, outils opencode, projet Gradle généré) | 4 | ✅ TERMINÉ (S-024)
-| US-3 | `WorkflowGuideGenerator` (parcours + `AGENTS.md` + README apprenant) | 3 | ✅ TERMINÉ (S-025)
-| US-4 | Profils BYOK (`cloud` défaut / `local-ollama` opt-in) | 2 | ✅ TERMINÉ (S-025)
-| US-5 | `AcademyProgressExport` (`academy-report.json` opt-in) | 2 | 🟡 À FAIRE
-| US-6 | BDD + functional TestKit (zip, manifeste, README, profil) | 2 | 🟡 À FAIRE
-| US-7 | Dogfooding machine vierge (1 commande + 1 clé → production réelle) | 3 | 🟡 À FAIRE
-| US-8 | Windows réel (couplé `ACADEMY-12-3`) | 3 | 🟡 À FAIRE
+| US-0 | Cadrage â dÃ©cisions, schÃ©ma, options Ã©cartÃ©es, risques | 2 | â TERMINÃ (S-023)
+| US-1 | `LearnerWorkstationManifest` (domaine pur + tests de contrat) | 3 | â TERMINÃ (S-024)
+| US-2 | TÃ¢che `buildLearnerWorkstation` (zip agrÃ©gÃ©, outils opencode, projet Gradle gÃ©nÃ©rÃ©) | 4 | â TERMINÃ (S-024)
+| US-3 | `WorkflowGuideGenerator` (parcours + `AGENTS.md` + README apprenant) | 3 | â TERMINÃ (S-025)
+| US-4 | Profils BYOK (`cloud` dÃ©faut / `local-ollama` opt-in) | 2 | â TERMINÃ (S-025)
+| US-5 | `AcademyProgressExport` (`academy-report.json` opt-in) | 2 | ð¡ Ã FAIRE
+| US-6 | BDD + functional TestKit (zip, manifeste, README, profil) | 2 | ð¡ Ã FAIRE
+| US-7 | Dogfooding machine vierge (1 commande + 1 clÃ© â production rÃ©elle) | 3 | ð¡ Ã FAIRE
+| US-8 | Windows rÃ©el (couplÃ© `ACADEMY-12-3`) | 3 | ð¡ Ã FAIRE
 |===
 
-*Total* : 9 US, ~24 pts. *Méthode* : baby-step DDD/TDD/BDD.
+*Total* : 9 US, ~24 pts. *MÃ©thode* : baby-step DDD/TDD/BDD.
 
-*Critère de sortie* : sur une machine vierge + Docker, `install.sh`/`install.bat`
-démarre Moodle, injecte le module pilote et arme opencode en **< 15 min** avec
-**une seule clé BYOK** ; l'apprenant produit SPG → slides → capsule → PDF sans
-commande inventée ; manifeste `sha256` vérifiable ; Windows prouvé.
+*CritÃ¨re de sortie* : sur une machine vierge + Docker, `install.sh`/`install.bat`
+dÃ©marre Moodle, injecte le module pilote et arme opencode en **< 15 min** avec
+**une seule clÃ© BYOK** ; l'apprenant produit SPG â slides â capsule â PDF sans
+commande inventÃ©e ; manifeste `sha256` vÃ©rifiable ; Windows prouvÃ©.
 
 *Non-goals* : auteuriser le contenu (training), encaisser (talaria), multi-tenant,
 Spring Boot (`ACADEMY-10`), audiodescription (`GBL-011-4`), publication Central.
 
 '''
 
-== 🟡 EPIC ACADEMY-17 — Épreuve de savoir-faire : évaluation par livrable (V2) — CADRÉ
+== ð¡ EPIC ACADEMY-17 â Ãpreuve de savoir-faire : Ã©valuation par livrable (V2) â CADRÃ
 
-**Origine** — décision pilote du 2026-11-15. Le premier module vendu n'est pas une
-formation Qualiopi mais un **geste professionnel** (« Initiation à AsciiDoc »). Or un
-geste ne s'évalue pas par restitution : la preuve de la transmission du savoir-faire
-est **le livrable de l'apprenant**. Le **quiz reste autorisé mais optionnel** : aucun
-module n'est tenu d'en avoir. La conformité Qualiopi, elle, reste hors academy
-(frontière `training` / TRN-13, D-ACADEMY-9).
+**Origine** â dÃ©cision pilote du 2026-11-15. Le premier module vendu n'est pas une
+formation Qualiopi mais un **geste professionnel** (Â« Initiation Ã  AsciiDoc Â»). Or un
+geste ne s'Ã©value pas par restitution : la preuve de la transmission du savoir-faire
+est **le livrable de l'apprenant**. Le **quiz reste autorisÃ© mais optionnel** : aucun
+module n'est tenu d'en avoir. La conformitÃ© Qualiopi, elle, reste hors academy
+(frontiÃ¨re `training` / TRN-13, D-ACADEMY-9).
 
-**Constat mesuré** — l'épreuve n'est pas exprimable aujourd'hui :
+**Constat mesurÃ©** â l'Ã©preuve n'est pas exprimable aujourd'hui :
 
-* `MoodleActivityType` = `label`, `page`, `quiz`, `resource`, `url` — **pas de `assign`** :
-  le plan Moodle ne sait pas exprimer un dépôt de livrable ;
-* `MaterialArtifactType` décrit les **artefacts producteurs** (SPG, SPD, SLIDES,
-  DOCUMENT, CAPSULE, QUIZ) — le livrable est produit par **l'apprenant**, ce n'est pas
-  un matériel ;
-* aucune grille de correction n'existe : la seule évaluation câblée est le quiz.
+* `MoodleActivityType` = `label`, `page`, `quiz`, `resource`, `url` â **pas de `assign`** :
+  le plan Moodle ne sait pas exprimer un dÃ©pÃ´t de livrable ;
+* `MaterialArtifactType` dÃ©crit les **artefacts producteurs** (SPG, SPD, SLIDES,
+  DOCUMENT, CAPSULE, QUIZ) â le livrable est produit par **l'apprenant**, ce n'est pas
+  un matÃ©riel ;
+* aucune grille de correction n'existe : la seule Ã©valuation cÃ¢blÃ©e est le quiz.
 
-**Principe** — la preuve est **exécutable**. Le livrable est un document AsciiDoc :
-il se vérifie mécaniquement (parse, constructions requises, rendu HTML/PDF) avec la
-stack déjà en place. Academy **ne corrige pas** : elle consomme un **rapport** produit
-par `document` (même patron que l'accessibilité — `ProducerReportInspector`, S-018) et
-se contente de **mapper** l'épreuve sur une activité Moodle.
+**Principe** â la preuve est **exÃ©cutable**. Le livrable est un document AsciiDoc :
+il se vÃ©rifie mÃ©caniquement (parse, constructions requises, rendu HTML/PDF) avec la
+stack dÃ©jÃ  en place. Academy **ne corrige pas** : elle consomme un **rapport** produit
+par `document` (mÃªme patron que l'accessibilitÃ© â `ProducerReportInspector`, S-018) et
+se contente de **mapper** l'Ã©preuve sur une activitÃ© Moodle.
 
 |===
 | # | US | Pts | Statut
-| US-0 | Cadrage — contrat d'épreuve, frontières, risque `moosh assign`, découpage v1/v2 | 2 | 🟡 À FAIRE
-| US-1 | Contrat N0 `DeliverableSpec` / `DeliverableFinding` / `DeliverableReport` dans `runtime-contracts` | 3 | 🟡 À FAIRE
-| US-2 | `MoodleActivityType.ASSIGN` + mapping épreuve → `assign` + plan (`MoodleImportPlan`) | 3 | 🟡 À FAIRE
-| US-3 | `document` : tâche `validateLearnerDeliverable` → `deliverable-report.json` | 4 | 🟡 À FAIRE
-| US-4 | academy : agrégation du rapport d'épreuve + verdict + feedback | 3 | 🟡 À FAIRE
-| US-5 | BDD + functional TestKit (plan `assign`, script `moosh`, rapport agrégé) | 2 | 🟡 À FAIRE
-| US-6 | Dogfooding réel : module AsciiDoc déposé → rapport → verdict | 3 | 🟡 À FAIRE
+| US-0 | Cadrage â contrat d'Ã©preuve, frontiÃ¨res, risque `moosh assign`, dÃ©coupage v1/v2 | 2 | ð¡ Ã FAIRE
+| US-1 | Contrat N0 `DeliverableSpec` / `DeliverableFinding` / `DeliverableReport` dans `runtime-contracts` | 3 | ð¡ Ã FAIRE
+| US-2 | `MoodleActivityType.ASSIGN` + mapping Ã©preuve â `assign` + plan (`MoodleImportPlan`) | 3 | ð¡ Ã FAIRE
+| US-3 | `document` : tÃ¢che `validateLearnerDeliverable` â `deliverable-report.json` | 4 | ð¡ Ã FAIRE
+| US-4 | academy : agrÃ©gation du rapport d'Ã©preuve + verdict + feedback | 3 | ð¡ Ã FAIRE
+| US-5 | BDD + functional TestKit (plan `assign`, script `moosh`, rapport agrÃ©gÃ©) | 2 | ð¡ Ã FAIRE
+| US-6 | Dogfooding rÃ©el : module AsciiDoc dÃ©posÃ© â rapport â verdict | 3 | ð¡ Ã FAIRE
 |===
 
-*Total* : 7 US, ~20 pts. *Méthode* : baby-step DDD/TDD/BDD.
+*Total* : 7 US, ~20 pts. *MÃ©thode* : baby-step DDD/TDD/BDD.
 
-*Critère de sortie* — sur une instance Moodle réelle : le cours porte une activité
-`assign` qui accepte un fichier ; l'apprenant dépose son `.adoc` + son HTML/PDF ; le
+*CritÃ¨re de sortie* â sur une instance Moodle rÃ©elle : le cours porte une activitÃ©
+`assign` qui accepte un fichier ; l'apprenant dÃ©pose son `.adoc` + son HTML/PDF ; le
 `deliverable-report.json` nomme chaque construction manquante (fichier + ligne) et rend
 un verdict `ACCEPTED` / `REJECTED` **reproductible** (deux runs identiques).
 
-*Non-goals* — auteuriser le contenu (training), la conformité Qualiopi (training,
-TRN-13), la correction du style rédactionnel (relecture humaine, advisory), l'upload
-vers un stockage externe, la notation automatique de la qualité pédagogique.
+*Non-goals* â auteuriser le contenu (training), la conformitÃ© Qualiopi (training,
+TRN-13), la correction du style rÃ©dactionnel (relecture humaine, advisory), l'upload
+vers un stockage externe, la notation automatique de la qualitÃ© pÃ©dagogique.
 
-*Risque nommé* — `moosh activity-add assign` et l'activation de `assignsubmission_file`
-ne sont **pas vérifiés** sur `erseco/alpine-moodle:v5.2.3`. US-2 commence par une
+*Risque nommÃ©* â `moosh activity-add assign` et l'activation de `assignsubmission_file`
+ne sont **pas vÃ©rifiÃ©s** sur `erseco/alpine-moodle:v5.2.3`. US-2 commence par une
 preuve sur l'image, pas par du code.
 
 '''
 
-== Décisions ACADEMY-17 — Épreuve de savoir-faire (cadrage 2026-11-15)
+== DÃ©cisions ACADEMY-17 â Ãpreuve de savoir-faire (cadrage 2026-11-15)
 
 |===
-| ID | Décision | Rationale
-| D-ACADEMY-17-1 | **Le quiz est autorisé mais optionnel** : aucun module n'est tenu d'en avoir. Pour un geste professionnel, l'épreuve est un **livrable** ; pour une formation Qualiopi, quiz et épreuve peuvent coexister. | Un geste s'évalue par production ; le quiz reste un outil légitime quand il sert l'apprentissage.
-| D-ACADEMY-17-2 | L'épreuve n'entre **pas** dans `MaterialArtifactType` : un `AssessmentSpec` distinct sépare le **matériel** (producteur) de l'**épreuve** (apprenant). | Éviter le mélange des vocabulaires ; un type inconnu reste ignoré (D-ACADEMY-4-6).
-| D-ACADEMY-17-3 | La correction est **exécutable** et portée par `document` (parse + rendu). Academy ne lit **jamais** le corps AsciiDoc. | Frontière § 3.3 conservée ; zéro couplage N2→N2.
-| D-ACADEMY-17-4 | Academy consomme un **rapport** (`deliverable-report.json`), patron `ProducerReportInspector` (S-018). | Même mécanisme que l'accessibilité : academy agrège, elle ne corrige pas.
-| D-ACADEMY-17-5 | Un seul module Moodle réel : `assign` (`mod/assign`), piloté par `moosh`. Toute autre voie (forum, e-mail, page) est une **dégradation v1**. | Vocabulaire Moodle réel, jamais inventé (D-ACADEMY-11-7).
-| D-ACADEMY-17-6 | La **v1 manuelle** (page consigne + grille + envoi par message) reste valide et **n'est pas bloquée** par cet EPIC. | La première vente ne dépend pas de la V2.
-| D-ACADEMY-17-7 | La grille est **déclarative et versionnée** (`DeliverableSpec`) : le verdict machine est reproductible ; la relecture humaine reste un complément advisory. | « Prouvé » = reproductible, pas une impression.
-| D-ACADEMY-17-8 | Aucune trace de conformité Qualiopi dans academy ; l'épreuve produit une **preuve technique** consommable par training. | Frontière S-022 reconduite.
-| D-ACADEMY-17-9 | `QUIZ` **reste pleinement supporté** (`MaterialArtifactType.QUIZ`, `MoodleActivityType.QUIZ`, mapping `quiz`, `moosh activity-add quiz`) et **optionnel** : aucun matériel n'est tenu d'en déclarer un. | Ni dormant, ni obligatoire : le mapping existant sert dès qu'un module en a un, geste ou Qualiopi.
+| ID | DÃ©cision | Rationale
+| D-ACADEMY-17-1 | **Le quiz est autorisÃ© mais optionnel** : aucun module n'est tenu d'en avoir. Pour un geste professionnel, l'Ã©preuve est un **livrable** ; pour une formation Qualiopi, quiz et Ã©preuve peuvent coexister. | Un geste s'Ã©value par production ; le quiz reste un outil lÃ©gitime quand il sert l'apprentissage.
+| D-ACADEMY-17-2 | L'Ã©preuve n'entre **pas** dans `MaterialArtifactType` : un `AssessmentSpec` distinct sÃ©pare le **matÃ©riel** (producteur) de l'**Ã©preuve** (apprenant). | Ãviter le mÃ©lange des vocabulaires ; un type inconnu reste ignorÃ© (D-ACADEMY-4-6).
+| D-ACADEMY-17-3 | La correction est **exÃ©cutable** et portÃ©e par `document` (parse + rendu). Academy ne lit **jamais** le corps AsciiDoc. | FrontiÃ¨re Â§ 3.3 conservÃ©e ; zÃ©ro couplage N2âN2.
+| D-ACADEMY-17-4 | Academy consomme un **rapport** (`deliverable-report.json`), patron `ProducerReportInspector` (S-018). | MÃªme mÃ©canisme que l'accessibilitÃ© : academy agrÃ¨ge, elle ne corrige pas.
+| D-ACADEMY-17-5 | Un seul module Moodle rÃ©el : `assign` (`mod/assign`), pilotÃ© par `moosh`. Toute autre voie (forum, e-mail, page) est une **dÃ©gradation v1**. | Vocabulaire Moodle rÃ©el, jamais inventÃ© (D-ACADEMY-11-7).
+| D-ACADEMY-17-6 | La **v1 manuelle** (page consigne + grille + envoi par message) reste valide et **n'est pas bloquÃ©e** par cet EPIC. | La premiÃ¨re vente ne dÃ©pend pas de la V2.
+| D-ACADEMY-17-7 | La grille est **dÃ©clarative et versionnÃ©e** (`DeliverableSpec`) : le verdict machine est reproductible ; la relecture humaine reste un complÃ©ment advisory. | Â« ProuvÃ© Â» = reproductible, pas une impression.
+| D-ACADEMY-17-8 | Aucune trace de conformitÃ© Qualiopi dans academy ; l'Ã©preuve produit une **preuve technique** consommable par training. | FrontiÃ¨re S-022 reconduite.
+| D-ACADEMY-17-9 | `QUIZ` **reste pleinement supportÃ©** (`MaterialArtifactType.QUIZ`, `MoodleActivityType.QUIZ`, mapping `quiz`, `moosh activity-add quiz`) et **optionnel** : aucun matÃ©riel n'est tenu d'en dÃ©clarer un. | Ni dormant, ni obligatoire : le mapping existant sert dÃ¨s qu'un module en a un, geste ou Qualiopi.
 |===
 
 '''
 
-== Session 030 — CNV-17 (JitPack canal unique) — 2026-11-14
+== Session 030 â CNV-17 (JitPack canal unique) â 2026-11-14
 
-Migration de publication terminée : `runtime-contracts` et
-`opencode-session-contracts` en coordonnées JitPack
+Migration de publication terminÃ©e : `runtime-contracts` et
+`opencode-session-contracts` en coordonnÃ©es JitPack
 `com.github.cccp-education.workspace-bom:*:0.0.136` (fin de
-`education.cccp:*`), JitPack ajouté aux `repositories` projet, shim
-`conventions-plugin:0.0.17` sans préfixe `v`, JitPack en résolution de
-dépendances (racine, `academy-plugin`, `dogfood`). CI `Test` verte
+`education.cccp:*`), JitPack ajoutÃ© aux `repositories` projet, shim
+`conventions-plugin:0.0.17` sans prÃ©fixe `v`, JitPack en rÃ©solution de
+dÃ©pendances (racine, `academy-plugin`, `dogfood`). CI `Test` verte
 `43469596159` / `43463716893`. Aucun item backlog nouveau : la suite est de la
-**maintenance** ; **ACADEMY-10** reste ouvert (décision pilote attendue).
+**maintenance** ; **ACADEMY-10** reste ouvert (dÃ©cision pilote attendue).
 Rapport `.agents/sessions/030-cnv-17-jitpack-channel.adoc`.
 
-== Session 032 — GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
+== Session 032 â GBL-014-5 (canal) + GBL-014-4 (shim) + GBL-013-10 (Node 26)
 
-_Note de gouvernance (aucune US créée)._ Canal conditionnel (`-Pchannel`,
-défaut `jitpack`) sur les 3 builds (racine, `academy-plugin`, `dogfood`) +
+_Note de gouvernance (aucune US crÃ©Ã©e)._ Canal conditionnel (`-Pchannel`,
+dÃ©faut `jitpack`) sur les 3 builds (racine, `academy-plugin`, `dogfood`) +
 `ci/run.sh -Pchannel` (`build`, `publish` POM) (`12c5292`) ; shim
 `conventions-plugin 0.0.19` (`b896289`) ; actions `node24`-natives
-(`test.yml`, `offline-dogfood.yml`) et image `cccp-ci-base` re-pinée
-`sha256:03ead378…` (Node 26.13.1) (`5e03c6f`, `8f41f84`).
-**✅ TERMINÉ (S-032)** — CI `Test` verte (`43660719961`, `43670867999`,
-`43685736987`, `43690063795`) ; run du commit de rollout annulé
+(`test.yml`, `offline-dogfood.yml`) et image `cccp-ci-base` re-pinÃ©e
+`sha256:03ead378â¦` (Node 26.13.1) (`5e03c6f`, `8f41f84`).
+**â TERMINÃ (S-032)** â CI `Test` verte (`43660719961`, `43670867999`,
+`43685736987`, `43690063795`) ; run du commit de rollout annulÃ©
 (`43660567736`). Rapport `.agents/sessions/032-gbl-014-5-channel-rollout.adoc`.
+**OK 2026-11-30 (canal dual)** - Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut central ; migration central + conventions 0.0.20 + BOM 0.0.140.

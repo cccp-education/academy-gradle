@@ -180,3 +180,5 @@ _Session 027 (2026-11-05) — Compatibilité Gradle Plugin Portal (academy)_
   `43690063795`) ; run du commit de rollout annulé (`43660567736`).
 * Rapport `.agents/sessions/032-gbl-014-5-channel-rollout.adoc`.
 
+
+[2026-11-30] Session 033 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.
