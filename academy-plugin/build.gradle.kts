@@ -1,36 +1,18 @@
 import build.CucumberTaskSpec
-import org.gradle.plugin.compatibility.compatibility
-import org.gradle.plugins.signing.SigningExtension
 
 plugins {
-    alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.serialization)
-    `java-gradle-plugin`
-    `maven-publish`
     alias(libs.plugins.plugin.publish)
-    // LINT-ADOPT-13 (S-336) — static analysis gate; the CI runs `./gradlew build`
-    // → `check` includes ktlintCheck, so the gate is free (no extra step).
+    id("education.cccp.build.gradle-plugin") version "0.0.24"
+    id("education.cccp.build.publishing") version "0.0.24"
     id("education.cccp.build.lint") version "0.0.24"
+    id("education.cccp.build.functional-test") version "0.0.24"
     // CNV-19.2 — focused Cucumber runners registered by the convention.
     id("education.cccp.build.cucumber") version "0.0.24"
 }
 
 group = "education.cccp"
 version = "0.0.3"
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-    withSourcesJar()
-    withJavadocJar()
-}
-
-kotlin {
-    jvmToolchain(25)
-    compilerOptions {
-        freeCompilerArgs.addAll("-Xjsr305=strict")
-    }
-}
 
 // ACADEMY-16 — the workstation manifest records the academy version that
 // produced it. The plugin reads it from its own jar manifest, so the value
@@ -41,23 +23,7 @@ tasks.jar {
     }
 }
 
-repositories {
-    mavenCentral()
-    gradlePluginPortal()
-    maven("https://jitpack.io")
-}
-
-val functionalTest by sourceSets.creating {
-    java.srcDir("src/functionalTest/kotlin")
-    resources.srcDir("src/functionalTest/resources")
-}
-
-sourceSets.test {
-    java.srcDir("src/test/scenarios")
-}
-
 dependencies {
-    compileOnly(gradleApi())
     implementation(libs.kotlin.gradle.plugin)
 
     // ACADEMY-7-1 — N0 formation runtime contracts (ByokLlmConfig, LlmProviderKind).
@@ -87,22 +53,7 @@ dependencies {
     testImplementation(libs.junit.platform.suite)
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.assertj.core)
-
-    add(functionalTest.implementationConfigurationName, gradleTestKit())
-    add(functionalTest.implementationConfigurationName, libs.kotlin.test.junit5)
-    add(functionalTest.implementationConfigurationName, libs.junit.jupiter)
-    add(functionalTest.runtimeOnlyConfigurationName, libs.junit.platform.launcher)
 }
-
-val functionalTestTask =
-    tasks.register<Test>("functionalTest") {
-        testClassesDirs = functionalTest.output.classesDirs
-        classpath = configurations[functionalTest.runtimeClasspathConfigurationName] + functionalTest.output
-        useJUnitPlatform()
-    }
-
-gradlePlugin.testSourceSets.add(functionalTest)
-tasks.check { dependsOn(functionalTestTask) }
 
 val cucumberTest =
     tasks.register<Test>("cucumberTest") {
@@ -217,14 +168,6 @@ cucumberConventions {
         )
 }
 
-tasks.withType<Test>().configureEach {
-    useJUnitPlatform()
-    testLogging {
-        events("passed", "skipped", "failed")
-        showStandardStreams = true
-    }
-}
-
 gradlePlugin {
     website.set("https://github.com/cccp-education/academy-gradle")
     vcsUrl.set("https://github.com/cccp-education/academy-gradle.git")
@@ -235,64 +178,14 @@ gradlePlugin {
             description = "Learner experience as a Gradle plugin — Moodle LMS archive (no VPS), opencode agent, BYOK LLM. Single-user build artefact."
             implementationClass = "education.cccp.academy.AcademyPlugin"
             tags = listOf("cccp", "academy", "education", "learning", "lms", "opencode")
-            // ACADEMY-16 — Gradle Plugin Portal compatibility metadata.
-            // Declared false until the plugin's tasks are proven with the
-            // feature enabled (honest declaration, no badge claim).
-            compatibility {
-                features {
-                    configurationCache.set(false)
-                    isolatedProjects.set(false)
-                }
-            }
         }
     }
 }
 
-publishing {
-    publications {
-        withType<MavenPublication> {
-            pom {
-                name.set("Academy Gradle Plugin")
-                description.set(
-                    "Academy Plugin — consommateur d'expérience pédagogique via Moodle LMS archive, opencode agent et BYOK LLM. Aucun VPS - artefact de build mono-utilisateur.",
-                )
-                url.set("https://github.com/cccp-education/academy-gradle")
-                licenses {
-                    license {
-                        name.set("Apache-2.0")
-                        url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
-                    }
-                }
-                developers {
-                    developer {
-                        id.set("cccp-education")
-                        name.set("CCCP Education")
-                        email.set("cccp.edu@gmail.com")
-                    }
-                }
-                scm {
-                    connection.set("https://github.com/cccp-education/academy-gradle.git")
-                    developerConnection.set("https://github.com/cccp-education/academy-gradle.git")
-                    url.set("https://github.com/cccp-education/academy-gradle")
-                }
-            }
-        }
-    }
-    repositories {
-        mavenCentral()
-    }
-}
-
-// CNV-16 — apply signing only when a signature is expected. plugin-publish
-// auto-signs as soon as it sees the signing plugin, so applying it on JitPack
-// (no GPG key) would fail publishToMavenLocal.
-val jitpackBuild = providers.environmentVariable("JITPACK").orNull == "true"
-val isPublishing = System.getenv("CCCP_PUBLISH") == "true"
-val isCi = System.getenv("CI") == "true"
-if (!jitpackBuild && (isPublishing || !isCi) && !version.toString().endsWith("-SNAPSHOT")) {
-    apply(plugin = "signing")
-    configure<SigningExtension> {
-        useGpgCmd()
-        sign(publishing.publications)
-    }
+publishingConventions {
+    pomName = "Academy Gradle Plugin"
+    pomDescription =
+        "Academy Plugin — consommateur d'expérience pédagogique via Moodle LMS archive, " +
+        "opencode agent et BYOK LLM. Aucun VPS - artefact de build mono-utilisateur."
+    developerEmail = "cccp.edu@gmail.com"
 }
