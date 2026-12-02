@@ -80,3 +80,5 @@ zéro test local. Rapport `.agents/sessions/032-gbl-014-5-channel-rollout.adoc`.
 
 
 [2026-11-30] Session 033 — canal dual + academy 0.0.3. Catalogue ws central (ws.* contracts) ; publication academy-plugin 0.0.3 (Central + Portal) ; defaut central ; conventions 0.0.20.
+
+[2026-12-01] Session 034 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `academy-gradle/academy-plugin/.agents/sessions/034-conventions-adoption.adoc`.
