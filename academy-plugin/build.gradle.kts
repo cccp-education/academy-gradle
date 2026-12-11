@@ -185,7 +185,7 @@ gradlePlugin {
 publishingConventions {
     pomName = "Academy Gradle Plugin"
     pomDescription =
-        "Academy Plugin — consommateur d'expérience pédagogique via Moodle LMS archive, " +
-        "opencode agent et BYOK LLM. Aucun VPS - artefact de build mono-utilisateur."
+        "Academy Plugin — learner experience consumer via Moodle LMS archive, " +
+        "opencode agent and BYOK LLM. No VPS — single-user build artefact."
     developerEmail = "cccp.edu@gmail.com"
 }
