@@ -86,11 +86,11 @@ zéro test local. Rapport `.agents/sessions/032-gbl-014-5-channel-rollout.adoc`.
 [2026-12-11] Session 035 — **ACADEMY-18 CADRÉ** (gouvernance pure) : double runtime OpenCode **V1/V2**, **V2 par défaut**, V1 opt-in. Constat : V1 câblé dans `OpenCodeConfigGenerator` (`provider`/`npm`/`options`), `OpenCodeToolGenerator` (`.opencode/tools/cccp.ts` + `@opencode-ai/plugin`), `WorkspaceDockerfileGenerator` (`https://opencode.ai/install`) et absence de version dans l'extension/manifeste/README. Décisions `D-ACADEMY-18-1..10` (V2 défaut, V1 épinglé, formes disjointes, custom tools V1 vs plugin V2, install épinglée, manifeste versionné, `openCodeVersion` + CLI, changement de défaut assumé, hors périmètre fallback/API/magic-stick/suppression V1). 7 US ~20 pts. Aucun code modifié ; AsciiDoc validé. Rapport `.agents/sessions/035-academy-18-cadrage-double-runtime-opencode.adoc`.
 
 
-text:::
+'''
 
 == Kotlin 2.5.0 alignment (2026-12-11)
 
 * Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
-text:::
+'''
