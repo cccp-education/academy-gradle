@@ -3,12 +3,12 @@ import build.CucumberTaskSpec
 plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.plugin.publish)
-    id("education.cccp.build.gradle-plugin") version "0.0.26"
-    id("education.cccp.build.publishing") version "0.0.26"
-    id("education.cccp.build.lint") version "0.0.26"
-    id("education.cccp.build.functional-test") version "0.0.26"
+    id("education.cccp.build.gradle-plugin") version "0.0.27"
+    id("education.cccp.build.publishing") version "0.0.27"
+    id("education.cccp.build.lint") version "0.0.27"
+    id("education.cccp.build.functional-test") version "0.0.27"
     // CNV-19.2 — focused Cucumber runners registered by the convention.
-    id("education.cccp.build.cucumber") version "0.0.26"
+    id("education.cccp.build.cucumber") version "0.0.27"
 }
 
 group = "education.cccp"
