@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
 :session: 036
 :date: 2026-12-11
-:etat: Session 035 ✅ — **ACADEMY-18 CADRÉ** (double runtime OpenCode V1/V2, V2 par défaut). Mission 036 : ACADEMY-18 US-1/US-2 (domaine de version + générateur de config V1/V2), puis ACADEMY-10/16/17 sur arbitrage.
+:etat: Kotlin 2.5.0 aligné. ✅ Kotlin 2.5.0 aligné (conventions 0.0.28, catalogue 0.0.176) — cross-borough.
 
 == Session 035 — ACADEMY-18 : double runtime OpenCode (cadrage)
 
@@ -101,3 +101,8 @@ des formes **disjointes** — config V1 (`provider`/`npm`/`options`) ou V2
 plugin V2 (`@opencode/plugin` + `ctx.tool.transform`), Dockerfile `/install` ou
 `/v2/install`. V1 reste **opt-in** et n'est pas supprimée. 7 US ~20 pts ;
 cadrage BACKLOG + `~/workspace/configuration/.agents/CADRAGE_MIGRATION_OPENCODE_1.19.6_VERS_2.x.adoc`.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/.../CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
