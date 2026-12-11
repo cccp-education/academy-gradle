@@ -3,9 +3,11 @@
 :toclevels: 2
 
 _DerniÃ¨re mise Ã  jour_ : 2026-11-15 â **EPIC ACADEMY-17 CADRÃ** (Ã©preuve de savoir-faire par **livrable**, le **quiz reste autorisÃ© mais optionnel** ; activitÃ© Moodle `assign` + contrat N0 `DeliverableSpec`/`DeliverableReport` + validation exÃ©cutable dans `document`) â dÃ©cision pilote : un geste professionnel se prouve par la production de l'apprenant, sans obligation de quiz. 9 dÃ©cisions `D-ACADEMY-17-1..9`, 7 US ~20 pts ; **v1 manuelle non bloquÃ©e**. ; 2026-11-05 (session 025) â **ACADEMY-16 US-3/US-4 TERMINÃS** : parcours de certification FPA (SPG/SPD Ã©crits par le candidat â slides â capsule â dossier PDF) injectÃ© dans `AGENTS.md` + README ; profil **`CLOUD_BYOK` par dÃ©faut** (sans Ollama local) / `LOCAL_OLLAMA` opt-in, compose conditionnel Linux/Windows. Dogfooding `/tmp` â `academy-workstation-0.0.3+fpa-pilot-0.0.1.zip` (manifeste `CLOUD_BYOK`, `opencode.json` `ollama-cloud`, installeur sans Ollama). Rappel S-022 : **frontiÃ¨re FPA/Qualiopi = training**. ACADEMY-9 (support Qualiopi) est **transfÃ©rÃ© Ã  training (TRN-13)** ; academy ne porte aucune trace de conformitÃ© et se limite Ã  mesurer l'accessibilitÃ© de la boÃ®te. Rappel historique S-016 : **ACADEMY-11-4 TERMINÃ + EPIC ACADEMY-11 CLOS (S-016)** â service compose one-shot `moodle-material` : il **applique** le plan stagÃ© aprÃ¨s le schÃ©ma Moodle, en pilotant les outils natifs de l'image (`moosh`). **Volume nommÃ© `moodle-html:/var/www/html`** partagÃ© par `moodle` et `moodle-material` (indispensable : `moosh` bootstrappe contre l'install). **Garde de rejeu** `sha256(plan.json)` â marqueur `.academy-applied-plan` dans le volume inscriptible (`moosh activity-add` **ne dÃ©doublonne pas**). **Input tolÃ©rant** `GenerateInstallerTask.moodleMaterialFiles` (`@InputFiles @Optional`) : un re-run simple rÃ©-rend un plan changÃ© (fin de la staleness silencieuse). Lecture matÃ©riel partagÃ©e (`MoodleMaterialReader`). **Dogfooding rÃ©el `compose up`** : cours `formation-fpa` + sections + activitÃ©s, contenu AsciiDoc en base, rejeu no-op â **3 bugs rÃ©els attrapÃ©s**. Gates 710 unit + 21 functional + 71 Cucumber 0 FAIL. **Ordre du jour pilote : ACADEMY-12-3** (dogfooding Windows rÃ©el, hÃ´te requis), puis ACADEMY-10 (cadrage/dÃ©cision pilote) ; ACADEMY-9 transfÃ©rÃ© Ã  training.
+_Dernière mise à jour_ : 2026-12-11 — **EPIC ACADEMY-18 CADRÉ** — **double runtime OpenCode (V1/V2), V2 par défaut** : academy génère soit la configuration et les outils V1, soit la configuration et le plugin V2, au choix (`openCodeVersion`), sans mélange de formes ; V1 reste un mode de compatibilité, V2 devient le défaut.
 
 '''
-== Vision actÃ©e (S-002, arbitrage pilote)
+
+== Vision actée (S-002, arbitrage pilote)
 
 Le borough Bagdad (academy-gradle) livre une **ressource autonome** qui contient tout ce dont l'apprenant a besoin pour expÃ©rimenter la formation du pipeline cccp.education :
 
@@ -49,14 +51,15 @@ Le borough Bagdad (academy-gradle) livre une **ressource autonome** qui contient
 | ACADEMY-11 | Injection du matÃ©riel pÃ©dagogique dans Moodle (data structurÃ©e AsciiDoc â plan + applicateur natif) | â TERMINÃ 4/4 US (S-016) â 11-0/11-1/11-2/11-3 â S-013 ; 11-4 â S-016 (service compose one-shot `moodle-material` + dogfooding `compose up`)
 | ACADEMY-12 | Provisionnement de l'engine conteneurs par OS (Linux natif / Windows Docker Desktop WSL2 / macOS Colima) + Portainer partout | ð¡ EN COURS 3/4 US (S-015) â 12-0/12-1/12-2 â ; 12-3 ð¡ Ã FAIRE
 | ACADEMY-13 | CI de test obligatoire (unit + functionalTest + suites Cucumber) â l'artefact 0.0.2 est publiÃ© Central **sans aucun workflow** : 234 `@Test` et 84 `.feature` ne sont jamais exÃ©cutÃ©s automatiquement | â TERMINÃ (S-017 / S-224) â `.github/workflows/test.yml` + garde `publish` (tag `v*`, `needs: test`)
-| ACADEMY-14 | Bundle hors-ligne de la boÃ®te (images Ã©pinglÃ©es par digest + `docker save`/`load`, installation sans rÃ©seau, vÃ©rification de charge) â le compose rÃ©fÃ©rence `erseco/alpine-moodle:v5.2.3` par tag, donc la boÃ®te exige le rÃ©seau | â TERMINÃ (S-017 / S-224) â bundle + build workspace + `docker save` + pinning digest + installateur + dogfooding CI VERT (run `41362217647`) |
+| ACADEMY-14 | Bundle hors-ligne de la boÃ®te (images Ã©pinglÃ©es par digest + `docker save`/`load`, installation sans rÃ©seau, vÃ©rification de charge) â le compose rÃ©fÃ©rence `erseco/alpine-moodle:v5.2.3` par tag, donc la boÃ®te exige le rÃ©seau | â TERMINÃ (S-017 / S-224) â bundle + build workspace + `docker save` + pinning digest + installateur + dogfooding CI VERT (run `41362217647`)
 | ACADEMY-15 | AccessibilitÃ© de la boÃ®te : audit Moodle/opencode WCAG 2.1 AA, thÃ¨me et navigation clavier, matÃ©riel accessible vÃ©rifiÃ©, porte d'acceptation et rapport d'Ã©carts | ð¡ EN COURS (S-017âS-021) â matÃ©riel + Moodle statique + **porte d'acceptation agrÃ©gÃ©e** â ; reste `GBL-011-4` (audiodescription capsule), matÃ©riel FPA rÃ©el, opencode (limite dÃ©clarÃ©e)
 | ACADEMY-16 | **Poste de travail apprenant** (Learner Workstation) â zip prÃ©-construit oÃ¹ l'apprenant produit SPG/SPD/storyboard/capsule/dossier PDF, avec Moodle + opencode + BYOK + outillage | ð¡ EN COURS (S-023âS-025) â dossier `CADRAGE_EPIC_ACADEMY_16_LEARNER_WORKSTATION.adoc` ; 12 dÃ©cisions `D-LWA-1..12`, 9 US ~24 pts ; **US-0 â (S-023), US-1/US-2 â (S-024), US-3/US-4 â (S-025)** ; US-5â8 ð¡ Ã FAIRE ; boroughs publics = **outils opencode**, **profil cloud par dÃ©faut** ; **Windows P0**
 | ACADEMY-17 | **Ãpreuve de savoir-faire (V2)** â Ã©valuer un **geste professionnel** par le **livrable de l'apprenant** (sans obligation de QCM) : activitÃ© Moodle `assign`, contrat N0 `DeliverableSpec`/`DeliverableReport`, validation exÃ©cutable dans `document`, agrÃ©gation du rapport cÃ´tÃ© academy | ð¡ CADRÃ (2026-11-15) â 9 dÃ©cisions `D-ACADEMY-17-1..9`, 7 US ~20 pts ; **quiz autorisÃ© mais optionnel** (aucun module n'est tenu d'en avoir) ; **v1 manuelle** (page + grille + envoi) non bloquÃ©e
+| ACADEMY-18 | **Double runtime OpenCode (V1/V2), V2 par défaut** — academy propose le choix de la version d'OpenCode dans le poste apprenant : configuration V1 (`provider`/`npm`/`options`) ou V2 (`providers`/`package`/`settings`), outils V1 (`.opencode/tools/cccp.ts`) ou plugin V2 (`@opencode/plugin` + `ctx.tool.transform`), installation V1 (`/install`) ou V2 (`/v2/install`) ; `openCodeVersion` par défaut **V2**, V1 en compatibilité | 🟡 CADRÉ (2026-12-11) — 10 décisions `D-ACADEMY-18-1..10`, 7 US ~20 pts ; **V2 par défaut**, **V1 opt-in** conservé ; matrice V1/V2 obligatoire ; aucun mélange de formes
 |===
 
 '''
-== Sections dÃ©taillÃ©es des Ãpics
+== Sections détaillées des Épics
 
 === ACADEMY-0-BIS : Mise en conformitÃ© architecture article 0124 + gouvernance + repo
 
@@ -503,6 +506,7 @@ diagnostic. Ã ordonnancer sur dÃ©cision pilote.
 | 2026-11-02 | S-022 : **FrontiÃ¨re corrigÃ©e â FPA/Qualiopi = training** (dÃ©cision pilote). **ACADEMY-9 (Qualiopi) transfÃ©rÃ© Ã  training (TRN-13)** ; les mentions Â« traÃ§abilitÃ© Qualiopi Â» justifiant la persistance `bridge_events` deviennent une **traÃ§abilitÃ© technique locale** ; Â« matÃ©riel FPA rÃ©el Â» â Â« matÃ©riel de formation rÃ©el produit par training Â». Academy ne porte aucune trace de conformitÃ© ni revendication de certification ; elle expose des preuves d'accessibilitÃ© consommables. Aucun code modifiÃ©. |
 | 2026-11-15 | **EPIC ACADEMY-17 CADRÃ** (gouvernance pure, zÃ©ro code) â **Ã©preuve de savoir-faire (V2)** : un geste professionnel se prouve par le **livrable de l'apprenant**, sans obligation de QCM (le quiz reste **autorisÃ© mais optionnel** ; la conformitÃ© Qualiopi reste hors academy, training/TRN-13). Constat mesurÃ© : `MoodleActivityType` n'a **pas** de `assign`, `MaterialArtifactType` dÃ©crit les artefacts producteurs (donc pas le livrable apprenant), aucune grille de correction n'existe. Principe : la preuve est **exÃ©cutable** (livrable AsciiDoc â parse + constructions requises + rendu HTML/PDF) ; `document` produit `deliverable-report.json`, academy **agrÃ¨ge** (patron `ProducerReportInspector`, S-018) et mappe l'Ã©preuve sur `assign` via `moosh`. 9 dÃ©cisions `D-ACADEMY-17-1..9`, 7 US ~20 pts, risque nommÃ© (`moosh activity-add assign` + `assignsubmission_file` non vÃ©rifiÃ©s sur l'image), **v1 manuelle non bloquÃ©e**. |
 | 2026-11-15 | **Rollback pilote sur le quiz** (mÃªme jour) : le quiz **n'est plus rÃ©servÃ© aux formations Qualiopi** â il **reste supportÃ© et devient optionnel** (aucun module n'est tenu d'en avoir). `D-ACADEMY-17-1` et `D-ACADEMY-17-9` rÃ©Ã©crites ; EPIC, TODO et ligne de mise Ã  jour rÃ©alignÃ©s. L'Ã©preuve par livrable (`assign`, V2 de l'EPIC) reste **indÃ©pendante** du quiz. |
+| 2026-12-11 | **EPIC ACADEMY-18 CADRÉ** (gouvernance pure, zéro code) — **double runtime OpenCode (V1/V2), V2 par défaut** : academy est le seul borough qui génère la config, les outils, le Dockerfile et le manifeste du poste apprenant ; le V1 y est câblé à quatre endroits (`provider`/`npm`/`options`, `.opencode/tools/cccp.ts`, `https://opencode.ai/install`, absence de version). Décision : `openCodeVersion` (`V1`/`V2`, défaut **V2**), formes **disjointes** (config V1 vs V2, custom tools V1 vs plugin V2), installation épinglée par version, manifeste/installeur/README portent la version ; V1 reste **opt-in** et n'est pas supprimée. 10 décisions `D-ACADEMY-18-1..10`, 7 US ~20 pts. |
 |===
 
 '''
@@ -530,7 +534,8 @@ diagnostic. Ã ordonnancer sur dÃ©cision pilote.
 [x] ACADEMY-15-5 (porte d'acceptation agrÃ©gÃ©e) : `AcademyA11yReport` + `AcademyA11yAcceptance` (conjonction, gap dÃ©clarÃ©, limites non levables), tÃ¢che `auditAcademyAcceptance` opt-in/advisory, 16 unit + 6 BDD `@acceptance` + 5 functional TestKit, dogfooding rÃ©el S-018/S-019 â **TERMINÃ S-021**
 [ ] ACADEMY-12-3 : dogfooding environnement Windows rÃ©el (`install.bat`, `docker compose config`, paritÃ©, images tirÃ©es) â ne pas livrer sans preuve
 [ ] ACADEMY-17 : **Ã©preuve de savoir-faire (V2)** â `assign` Moodle + `DeliverableSpec`/`DeliverableReport` (N0) + `validateLearnerDeliverable` (document) + agrÃ©gation academy ; **quiz autorisÃ© mais optionnel** (rollback pilote 2026-11-15) ; 7 US ~20 pts, **CADRÃ 2026-11-15**, v1 manuelle non bloquÃ©e
-[x] ACADEMY-10-0 : cadrage dÃ©taillÃ© Spring Boot WebFlux â `CADRAGE_EPIC_ACADEMY_10_SPRING_BOOT.adoc` (faits vÃ©rifiÃ©s 2026-11-02, spike Boot 4.1.2 exÃ©cutÃ©, 12 dÃ©cisions, 7 options Ã©cartÃ©es, 6 US, plan fichier par fichier) â **TERMINÃ S-020**, dÃ©cision pilote attendue pour 10-1â10-6
+[ ] ACADEMY-18 : **double runtime OpenCode (V1/V2), V2 par défaut** — `openCodeVersion` (défaut V2), config V1 `provider`/`npm`/`options` vs V2 `providers`/`package`/`settings`, outils V1 `.opencode/tools/cccp.ts` vs plugin V2 `@opencode/plugin`, Dockerfile `/install` vs `/v2/install`, manifeste + installeur + README ; 7 US ~20 pts, **CADRÉ 2026-12-11**, V1 opt-in conservé
+[x] ACADEMY-10-0 : cadrage détaillé Spring Boot WebFlux â `CADRAGE_EPIC_ACADEMY_10_SPRING_BOOT.adoc` (faits vÃ©rifiÃ©s 2026-11-02, spike Boot 4.1.2 exÃ©cutÃ©, 12 dÃ©cisions, 7 options Ã©cartÃ©es, 6 US, plan fichier par fichier) â **TERMINÃ S-020**, dÃ©cision pilote attendue pour 10-1â10-6
 [ ] ACADEMY-10 : migration du bridge Ktor â Spring Boot WebFlux (cadrage dÃ©taillÃ© S-020) â Ã  ordonnancer sur dÃ©cision pilote ; **pas de bump BOM requis pour compiler** (catalogue academy autonome), alignement MEMPHIS = dÃ©cision sÃ©parÃ©e ; Boot 4.1.2 GA + Jackson 3
 [x] ACADEMY-9 : support Qualiopi â **TRANSFÃRÃ Ã  training (TRN-13) S-022** : Qualiopi = domaine formation ; academy ne porte pas de traces de conformitÃ© (elle expose seulement ses rapports d'accessibilitÃ©)
 [ ] VÃ©rifier la conformitÃ© avec les dÃ©cisions actÃ©es dans VISION_PIPELINE_FORMATION.adoc (sections 3.3, 9.2, 8.2) â **corrigÃ©e S-013** : Â§ 6 (academy n'implÃ©mente pas la boucle)
@@ -846,6 +851,109 @@ preuve sur l'image, pas par du code.
 | D-ACADEMY-17-7 | La grille est **dÃ©clarative et versionnÃ©e** (`DeliverableSpec`) : le verdict machine est reproductible ; la relecture humaine reste un complÃ©ment advisory. | Â« ProuvÃ© Â» = reproductible, pas une impression.
 | D-ACADEMY-17-8 | Aucune trace de conformitÃ© Qualiopi dans academy ; l'Ã©preuve produit une **preuve technique** consommable par training. | FrontiÃ¨re S-022 reconduite.
 | D-ACADEMY-17-9 | `QUIZ` **reste pleinement supportÃ©** (`MaterialArtifactType.QUIZ`, `MoodleActivityType.QUIZ`, mapping `quiz`, `moosh activity-add quiz`) et **optionnel** : aucun matÃ©riel n'est tenu d'en dÃ©clarer un. | Ni dormant, ni obligatoire : le mapping existant sert dÃ¨s qu'un module en a un, geste ou Qualiopi.
+|===
+
+'''
+
+== 🟡 EPIC ACADEMY-18 — Double runtime OpenCode (V1/V2), V2 par défaut — CADRÉ
+
+**Origine** — décision pilote du 2026-12-11, suite au cadrage de migration
+`~/workspace/configuration/.agents/CADRAGE_MIGRATION_OPENCODE_1.19.6_VERS_2.x.adoc`.
+Academy est le **seul borough qui génère** la configuration OpenCode, les
+outils OpenCode, le Dockerfile de l'image apprenant et le manifeste du poste
+de travail. Aujourd'hui ces artefacts sont **V1 en dur** ; OpenCode 2.x casse
+les plugins, les custom tools et l'API serveur. Academy doit donc proposer
+**les deux versions au choix**, avec **V2 par défaut**, sans dupliquer la
+logique métier ni mélanger les deux formes dans un même artefact.
+
+**Constat mesuré** — le V1 est câblé à quatre endroits :
+
+* `OpenCodeConfigGenerator` écrit `provider` / `npm` / `options` (forme V1) ;
+* `OpenCodeToolGenerator` écrit `.opencode/tools/cccp.ts` avec `tool()` de
+  `@opencode-ai/plugin` (custom tool V1) ;
+* `WorkspaceDockerfileGenerator` installe `https://opencode.ai/install` et le
+  test historique attend `opencode --version = 1.18.31` ;
+* `OpenCodeConfig`, l'extension `academyInstaller`, l'installeur, le manifeste
+  et le README ne portent **aucune notion de version**.
+
+La documentation V2 ne documente plus les custom tools `.opencode/tools/` :
+le chemin V2 est un **plugin** (`@opencode/plugin`, `Plugin.define`,
+`ctx.tool.transform`). Les deux mécanismes doivent coexister **par version**,
+pas dans le même fichier.
+
+=== Principe
+
+. **La version est un domaine**, pas une chaîne dispersée :
+  `OpenCodeRuntimeVersion` (`V1`, `V2`) + `OpenCodeRuntimeSpec` (URL
+  d'installation, forme de configuration, forme d'outils).
+. **V2 est le défaut** ; V1 est un **mode de compatibilité** explicite,
+  conservé et épinglé, avec une horizon de dépréciation à décider plus tard.
+. **Aucun mélange** : un artefact V1 ne contient que des clés V1 ; un artefact
+  V2 ne contient que des clés V2.
+. **Une seule source de vérité** : l'extension `academyInstaller`
+  (`openCodeVersion`, défaut `V2`), miroir DSL/CLI
+  (`-Pacademy.openCodeVersion=v1|v2`).
+. **Le manifeste est la preuve** : il enregistre la version choisie, les
+  fichiers générés et leurs digests.
+. **Pas de fallback plugin, pas d'API serveur** dans academy : ces sujets
+  restent hors périmètre (voir le cadrage de migration du workspace).
+
+=== Matrice V1 / V2
+
+[cols="2,4,4", options="header"]
+|===
+| Élément | V1 (compatibilité) | V2 (défaut)
+| Configuration | `provider` / `npm` / `options.baseURL` | `providers` / `package` / `settings.baseURL`
+| Outils | `.opencode/tools/cccp.ts` + `tool()` + `@opencode-ai/plugin` | `.opencode/plugins/cccp.ts` + `Plugin.define` + `ctx.tool.transform`
+| Installation | `https://opencode.ai/install` | `https://opencode.ai/v2/install`
+| Version testée | `1.19.6` (dernière ligne V1) | `2.5.1` (ou version V2 testée et épinglée)
+| Statut | opt-in, dépréciation future | **défaut**
+|===
+
+=== US
+
+|===
+| # | US | Pts | Statut
+| US-0 | Cadrage — matrice V1/V2, décisions, options écartées, risques | 2 | 🟡 À FAIRE
+| US-1 | Domaine `OpenCodeRuntimeVersion` + `OpenCodeRuntimeSpec` (URL, config, outils) + tests | 3 | 🟡 À FAIRE
+| US-2 | `OpenCodeConfigGenerator` V1/V2 (formes disjointes) + tests de caractérisation | 3 | 🟡 À FAIRE
+| US-3 | `OpenCodeToolGenerator` V1/V2 + template plugin V2 + tests | 4 | 🟡 À FAIRE
+| US-4 | Dockerfile, installeur, manifeste, extension/CLI, README — version portée de bout en bout | 3 | 🟡 À FAIRE
+| US-5 | BDD `@opencode-runtime` + functional TestKit matrice V1/V2 | 2 | 🟡 À FAIRE
+| US-6 | Dogfooding des deux runtimes dans l'image + CI + notes de release | 3 | 🟡 À FAIRE
+|===
+
+*Total* : 7 US, ~20 pts. *Méthode* : baby-step DDD/TDD/BDD.
+
+*Critère de sortie* — un build par défaut produit un poste **V2** (config V2,
+plugin V2, image V2) qui démarre et expose les outils ; un build
+`-Pacademy.openCodeVersion=v1` produit un poste **V1** qui démarre et expose
+les custom tools V1 ; les deux manifestes nomment la version et les digests ;
+la matrice CI est verte ; aucun secret.
+
+*Non-goals* — migrer le workspace de l'utilisateur (cadrage séparé), le plugin
+de fallback, l'API serveur OpenCode, `magic-stick`, la suppression de V1, la
+publication Central/Portal.
+
+*Risques nommés* — résolution de `@opencode/plugin` dans l'image apprenant ;
+URL/version V2 qui bougent (épingler et tester) ; dérive entre les deux
+chemins (matrice obligatoire) ; changement de défaut qui casse les anciens
+postes (notes de release + opt-in V1) ; parité Windows.
+
+== Décisions ACADEMY-18 — Double runtime OpenCode (cadrage 2026-12-11)
+
+|===
+| ID | Décision | Rationale
+| D-ACADEMY-18-1 | **V2 est la version par défaut** de `openCodeVersion`. | La migration V2 est actée ; le défaut doit refléter la cible, pas l'héritage.
+| D-ACADEMY-18-2 | **V1 reste offerte en opt-in** et n'est pas supprimée dans cet EPIC ; elle est épinglée à une version testée. | Les postes et artefacts existants doivent rester reproductibles ; la dépréciation est une décision ultérieure.
+| D-ACADEMY-18-3 | La version est un **enum de domaine** (`OpenCodeRuntimeVersion`), jamais une chaîne libre dans les générateurs. | Une seule vérité, testable, sans dérive de casse ou de valeur.
+| D-ACADEMY-18-4 | **Aucun mélange V1/V2** dans un même artefact : deux formes disjointes, deux branches de générateur. | V2 normalise la config V1, mais pas les plugins/custom tools ; un mélange produirait un artefact ambigu.
+| D-ACADEMY-18-5 | Les **outils** suivent la version : custom tools V1, **plugin V2** (`ctx.tool.transform`). | Le format `.opencode/tools/` est V1 ; le chemin V2 documenté est le plugin.
+| D-ACADEMY-18-6 | L'installation est **épinglée et testée** par version ; pas de « latest » flottant. | Une image reproductible ne dépend pas du jour du build.
+| D-ACADEMY-18-7 | Le **manifeste** enregistre `openCodeVersion` + les digests des fichiers générés. | La preuve de version est dans l'artefact, pas dans un commentaire.
+| D-ACADEMY-18-8 | L'extension expose `openCodeVersion` (défaut V2) avec miroir CLI `-Pacademy.openCodeVersion=v1\|v2`. | Le choix doit être scriptable en CI et en dogfooding.
+| D-ACADEMY-18-9 | Un consommateur **sans propriété** obtient V2 (changement de défaut assumé) ; V1 reste accessible par opt-in. | Le défaut suit la cible ; l'opt-in protège l'existant.
+| D-ACADEMY-18-10 | **Hors périmètre** : fallback plugin, API serveur, `magic-stick`, suppression de V1, publication. | Academy reste un générateur de poste, pas un runtime de migration.
 |===
 
 '''

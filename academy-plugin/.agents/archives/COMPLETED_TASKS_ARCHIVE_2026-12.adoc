@@ -3,3 +3,9 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `academy-gradle/academy-plugin/.agents/sessions/034-conventions-adoption.adoc`.
+
+== Session 035 — 2026-12-11 — ACADEMY-18 cadré (double runtime OpenCode V1/V2)
+
+* EPIC **ACADEMY-18** CADRÉ : `openCodeVersion` (**V2 par défaut**, V1 opt-in), config V1/V2, outils V1/plugin V2, Dockerfile `/install` vs `/v2/install`, manifeste/installeur/README versionnés.
+* 10 décisions `D-ACADEMY-18-1..10`, 7 US ~20 pts ; aucun code modifié ; AsciiDoc validé.
+* Rapport `academy-gradle/academy-plugin/.agents/sessions/035-academy-18-cadrage-double-runtime-opencode.adoc`.

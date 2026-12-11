@@ -1,0 +1,69 @@
+= Session 035 — ACADEMY-18 : double runtime OpenCode (V1/V2), V2 par défaut
+:session: 035
+:date: 2026-12-11
+:type: Gouvernance pure — cadrage, zéro code
+:statut: ✅ TERMINÉE
+
+== Mission
+
+Cadrer l'EPIC **ACADEMY-18** demandé par le pilote : academy doit proposer
+**les deux versions d'OpenCode au choix**, avec **V2 par défaut**.
+
+Academy est le seul borough qui génère la configuration OpenCode, les outils
+OpenCode, le Dockerfile de l'image apprenant et le manifeste du poste de
+travail. Ces artefacts sont aujourd'hui **V1 en dur** ; OpenCode 2.x casse les
+plugins, les custom tools et l'API serveur.
+
+== Constats mesurés
+
+[cols="2,5", options="header"]
+|===
+| Élément | Constat
+
+| Configuration | `OpenCodeConfigGenerator` écrit `provider` / `npm` / `options` (V1)
+| Outils | `OpenCodeToolGenerator` écrit `.opencode/tools/cccp.ts` avec `tool()` de `@opencode-ai/plugin` (custom tool V1)
+| Image | `WorkspaceDockerfileGenerator` installe `https://opencode.ai/install` ; le test historique attend `opencode --version = 1.18.31`
+| Version | `OpenCodeConfig`, l'extension `academyInstaller`, l'installeur, le manifeste et le README ne portent aucune notion de version
+| V2 | La documentation V2 ne documente plus les custom tools `.opencode/tools/` ; le chemin V2 est un plugin (`@opencode/plugin`, `Plugin.define`, `ctx.tool.transform`)
+|===
+
+== Décisions (D-ACADEMY-18-1..10)
+
+. **V2 par défaut** (`openCodeVersion = V2`).
+. **V1 opt-in** conservé et épinglé ; pas de suppression dans cet EPIC.
+. Version modélisée par un **enum de domaine** `OpenCodeRuntimeVersion`, pas une chaîne libre.
+. **Aucun mélange V1/V2** dans un même artefact : formes disjointes.
+. Outils par version : custom tools V1, **plugin V2**.
+. Installation **épinglée et testée** par version ; pas de `latest` flottant.
+. Manifeste : `openCodeVersion` + digests des fichiers générés.
+. Extension `openCodeVersion` (défaut V2) + miroir CLI `-Pacademy.openCodeVersion=v1|v2`.
+. Changement de défaut assumé : sans propriété → V2 ; V1 accessible en opt-in.
+. Hors périmètre : fallback plugin, API serveur, `magic-stick`, suppression V1, publication.
+
+== Livrables
+
+* `.agents/BACKLOG.adoc` : EPIC ACADEMY-18 ajouté (table des Épics, section
+  détaillée, matrice V1/V2, 7 US ~20 pts, décisions, risques, critères de
+  sortie, TODO, historique).
+* `.agents/INDEX.adoc` : `_Épic ouvert_` ACADEMY-18.
+* `.agents/PROMPT_REPRISE.adoc` : cible ouverte ACADEMY-18 + mission.
+* `~/workspace/configuration/.agents/CADRAGE_MIGRATION_OPENCODE_1.19.6_VERS_2.x.adoc` :
+  cadrage de migration du workspace qui motive l'EPIC.
+
+== Gates
+
+Aucun code ni test modifié. AsciiDoc validé (`asciidoctor` OK). Local = Build,
+Tests = CI. Zéro secret.
+
+== Suite
+
+US-0 → US-6 : domaine de version, générateur de config V1/V2, générateur
+d'outils V1/V2, Dockerfile/installeur/manifeste/README, BDD + TestKit matrice,
+dogfooding des deux runtimes + CI + notes de release.
+
+== Références
+
+* `.agents/BACKLOG.adoc` § ACADEMY-18
+* `~/workspace/configuration/.agents/CADRAGE_MIGRATION_OPENCODE_1.19.6_VERS_2.x.adoc`
+* Doc OpenCode : https://opencode.ai/docs/migrate-v1/ (config V1 normalisée,
+  plugins et API serveur cassés en V2)

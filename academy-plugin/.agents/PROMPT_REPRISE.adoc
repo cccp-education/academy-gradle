@@ -1,7 +1,21 @@
-= PROMPT_REPRISE — academy-gradle (Session 032 terminée — canal dual + Node LTS)
-:session: 033
-:date: 2026-11-15
-:etat: Session 032 ✅ — GBL-014-5 / GBL-014-4 / GBL-013-10 (CI `Test` verte). Mission 033 : maintenance (ACADEMY-10 ouvert, ACADEMY-17 cadré).
+= PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
+:session: 036
+:date: 2026-12-11
+:etat: Session 035 ✅ — **ACADEMY-18 CADRÉ** (double runtime OpenCode V1/V2, V2 par défaut). Mission 036 : ACADEMY-18 US-1/US-2 (domaine de version + générateur de config V1/V2), puis ACADEMY-10/16/17 sur arbitrage.
+
+== Session 035 — ACADEMY-18 : double runtime OpenCode (cadrage)
+
+Décision pilote : academy propose **V1 ou V2 au choix**, avec **V2 par défaut**.
+Constat : le V1 est câblé à quatre endroits (`OpenCodeConfigGenerator`
+`provider`/`npm`/`options`, `OpenCodeToolGenerator` `.opencode/tools/cccp.ts`,
+`WorkspaceDockerfileGenerator` `https://opencode.ai/install`, absence de
+version dans `OpenCodeConfig`/extension/manifeste/README). Décisions
+`D-ACADEMY-18-1..10` : V2 défaut, V1 opt-in épinglé, formes disjointes,
+custom tools V1 vs plugin V2, install épinglée, manifeste versionné,
+`openCodeVersion` extension + CLI, changement de défaut assumé, hors périmètre
+fallback/API serveur/`magic-stick`/suppression V1. 7 US ~20 pts. Aucun code
+modifié ; AsciiDoc validé. Rapport
+`.agents/sessions/035-academy-18-cadrage-double-runtime-opencode.adoc`.
 
 == Session 032 — canal dual + shim + Node LTS
 
@@ -46,8 +60,13 @@ livraison) appartient à **talaria.school**.
 * Kotlin 2.4.10, Ktor 3.2.0, JDK 25 ; contrats N0 `0.0.136` (JitPack).
 * Working tree propre ; CI verte au dernier commit (`8f41f84`).
 
-== Mission session 033 — maintenance
+== Mission session 036 — ACADEMY-18 puis maintenance
 
+. **ACADEMY-18 US-1/US-2** : domaine `OpenCodeRuntimeVersion` +
+   `OpenCodeRuntimeSpec` (URL, config, outils), puis `OpenCodeConfigGenerator`
+   V1/V2 ; défaut **V2**, formes disjointes, tests de caractérisation.
+. **ACADEMY-18 US-3→US-6** : outils V1/plugin V2, Dockerfile/installeur/
+   manifeste/README, BDD + TestKit matrice, dogfooding des deux runtimes.
 . **ACADEMY-10** (Spring Boot WebFlux) : **seulement** sur décision pilote
    (cadrage S-020 ; bump BOM/Jackson 3 = décision cross-borough).
 . **ACADEMY-16 US-5→US-8** : export `academy-report.json` opt-in, BDD/TestKit
@@ -72,3 +91,13 @@ Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementa
 == Session 034 — Adoption convention (clôture)
 
 Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `academy-gradle/academy-plugin/.agents/sessions/034-conventions-adoption.adoc`.
+
+== Cible ouverte — ACADEMY-18 (cadré 2026-12-11)
+
+**Double runtime OpenCode (V1/V2), V2 par défaut.** Academy génère le poste
+apprenant : il doit proposer `openCodeVersion = V1 | V2` (défaut **V2**), avec
+des formes **disjointes** — config V1 (`provider`/`npm`/`options`) ou V2
+(`providers`/`package`/`settings`), outils V1 (`.opencode/tools/cccp.ts`) ou
+plugin V2 (`@opencode/plugin` + `ctx.tool.transform`), Dockerfile `/install` ou
+`/v2/install`. V1 reste **opt-in** et n'est pas supprimée. 7 US ~20 pts ;
+cadrage BACKLOG + `~/workspace/configuration/.agents/CADRAGE_MIGRATION_OPENCODE_1.19.6_VERS_2.x.adoc`.
