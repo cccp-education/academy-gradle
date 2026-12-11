@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
-:session: 036
+:session: 37
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ Kotlin 2.5.0 aligné (conventions 0.0.28, catalogue 0.0.176) — cross-borough.
 
