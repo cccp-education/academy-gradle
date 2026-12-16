@@ -1,7 +1,11 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
-:session: 37
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. ✅ Kotlin 2.5.0 aligné (conventions 0.0.28, catalogue 0.0.176) — cross-borough.
+:session: 038
+:date: 2026-12-16
+:etat: ✅ S-038 — hygiène AsciiDoc : 0 ERROR/0 WARNING (SESSIONS_HISTORY.adoc, TEST_COVERAGE_ANALYSIS.adoc). Kotlin 2.5.0 aligné. ✅ Kotlin 2.5.0 aligné (conventions 0.0.28, catalogue 0.0.176) — cross-borough.
+
+== Session 038 — Hygiène AsciiDoc (2026-12-16)
+* Réparation documentaire : 0 ERROR / 0 WARNING (`SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).
+* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
 
 == Session 035 — ACADEMY-18 : double runtime OpenCode (cadrage)
 
