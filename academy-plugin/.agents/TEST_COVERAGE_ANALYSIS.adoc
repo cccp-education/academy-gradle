@@ -90,6 +90,7 @@ Session 025 : **ACADEMY-16 US-3/US-4** — 13 nouveaux `@Test` : `WorkflowGuideG
 
 ## Évolution future
 
+|===
 | Date | Tests | Résultat |
 | 2026-09-19 | Aucun (session build/gouvernance) | N/A |
 | 2026-09-20 | Aucun (session recadrage gouvernance) | N/A |
