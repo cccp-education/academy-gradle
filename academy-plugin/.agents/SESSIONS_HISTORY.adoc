@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — academy-gradle
 
+== Session 041 — 2026-12-18
+
+Titre:: Re-pin catalogue 0.0.250
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+
 |===
 | # | Date | Sujet | Points | Résumé
 | 000 | 2026-09-19 | Bootstrap academy-gradle (Bagdad) | 2 | Initialisation du borough : gouvernance (AGENT, SESSION_CHECKLIST, INDEX, PROMPT_REPRISE), structure plugin academy-plugin, placeholder AcademyPlugin.kt, compilation + publishToMavenLocal.

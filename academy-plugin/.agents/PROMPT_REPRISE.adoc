@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
-:session: 038
+:session: 041
 :date: 2026-12-16
 :etat: ✅ S-038 — hygiène AsciiDoc : 0 ERROR/0 WARNING (SESSIONS_HISTORY.adoc, TEST_COVERAGE_ANALYSIS.adoc). Kotlin 2.5.0 aligné. ✅ Kotlin 2.5.0 aligné (conventions 0.0.28, catalogue 0.0.176) — cross-borough.
 
@@ -114,3 +114,8 @@ cadrage BACKLOG + `~/workspace/configuration/.agents/CADRAGE_MIGRATION_OPENCODE_
 == Cloture session — catalogue 0.0.249 (2026-12-18)
 * Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `4c279c0`), CI verte. Surface consommateur modifiee ? oui (build pin).
 * Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
+
+== Clôture S-041 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+Rapport : `.agents/sessions/041-catalog-0.0.250.adoc`.
