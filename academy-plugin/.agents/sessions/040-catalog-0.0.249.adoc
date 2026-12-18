@@ -1,0 +1,14 @@
+= Session 040 — Re-pin catalogue 0.0.249
+:session: 40
+:borough: Bagdad — academy-gradle
+:date: 2026-12-18
+
+== Mission
+Activer la vague 0.0.249 chez le consommateur academy.
+
+== Correctif
+* `settings.gradle.kts` catalogue `0.0.248 → 0.0.249` (commit `4c279c0`) ; compiles VERTS.
+
+== Vérifications
+* CI `test.yml` : `Build & Test` **vert** ; seul le job `Publish (plugin-portal)` échoue (publication, orthogonal).
+* Zéro test local, zéro publication.
