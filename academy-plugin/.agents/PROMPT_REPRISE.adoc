@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
-:session: 041
-:date: 2026-12-16
-:etat: ✅ S-038 — hygiène AsciiDoc : 0 ERROR/0 WARNING (SESSIONS_HISTORY.adoc, TEST_COVERAGE_ANALYSIS.adoc). Kotlin 2.5.0 aligné. ✅ Kotlin 2.5.0 aligné (conventions 0.0.28, catalogue 0.0.176) — cross-borough.
+:session: 043
+:date: 2026-12-19
+:etat: ✅ S-042 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
 
 == Session 038 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).
