@@ -1,0 +1,31 @@
+= Session 043 — CNV-21-2 : rollout conventions 0.0.56 (academy)
+
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (consommateur, aucune publication)
+
+== Mission
+
+Appliquer le rollout `CNV-21` (S-097) sur `academy-gradle` : aligner les
+plugins de convention sur `0.0.56` et supprimer les défauts Cucumber
+redondants lorsque la convention les porte déjà.
+
+== Livré
+
+* 5 pins `education.cccp.build.*` passés de `0.0.32` à `0.0.56` dans
+  `academy-plugin/build.gradle.kts` :
+  `gradle-plugin`, `publishing`, `lint`, `functional-test`, `cucumber`.
+* `cucumberTest` manuel conservé avec `failOnNoDiscoveredTests = false` :
+  la tâche inclut le jar (`files(tasks.jar.get().archiveFile)`) et n'est pas
+  le runner de base de la convention (`registerBaseTask = false`).
+* Aucun autre bloc redondant à supprimer (le build ne configurait déjà que
+  les pins et ce `cucumberTest` manuel).
+* Gates locales : `compileKotlin` et `validatePlugins` VERTS.
+* Commit `1f2463e` — `refactor(academy): adopt conventions 0.0.56 and remove
+  redundant cucumber defaults (CNV-21, S-097)`.
+* Aucun bump de version, aucune publication, aucun tag.
+* Surface consommateur modifiée ? **non** (pins de build logic seulement).
+
+== Prochaine session
+
+* Poursuivre la maintenance/rollout ; ACADEMY-18 (double runtime OpenCode)
+  et ACADEMY-16 restent les cibles fonctionnelles ouvertes.

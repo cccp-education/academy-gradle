@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
-:session: 043
-:date: 2026-12-19
-:etat: ✅ S-042 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
+:session: 044
+:date: 2026-12-29
+:etat: ✅ S-043 — CNV-21-2 rollout conventions 0.0.56 (5 pins 0.0.32 → 0.0.56) ; compile + validatePlugins VERTS ; commit `1f2463e` ; aucune publication.
 
 == Session 038 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).
@@ -119,3 +119,11 @@ cadrage BACKLOG + `~/workspace/configuration/.agents/CADRAGE_MIGRATION_OPENCODE_
 
 Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
 Rapport : `.agents/sessions/041-catalog-0.0.250.adoc`.
+
+== Clôture S-043 — CNV-21-2 rollout conventions 0.0.56 (2026-12-29)
+
+5 pins `education.cccp.build.*` `0.0.32 → 0.0.56` ; `cucumberTest` manuel
+conservé (`failOnNoDiscoveredTests = false`, inclut le jar, hors runner de base
+convention). Aucun autre bloc redondant. `compileKotlin` + `validatePlugins`
+VERTS ; commit `1f2463e` ; aucun bump/publication ; surface consommateur non.
+Rapport : `.agents/sessions/043-cnv-21-2-rollout-conventions-0.0.56.adoc`.

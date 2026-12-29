@@ -1,4 +1,13 @@
 
+== Session 043 — 2026-12-29 — CNV-21-2 rollout conventions 0.0.56
+
+=== Fait
+* 5 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (`gradle-plugin`, `publishing`, `lint`, `functional-test`, `cucumber`).
+* `cucumberTest` manuel conservé (`failOnNoDiscoveredTests = false`, inclut le jar, hors runner de base convention) ; aucun autre bloc redondant.
+* `compileKotlin` + `validatePlugins` VERTS ; commit `1f2463e` ; aucun bump/publication ; surface consommateur non modifiée.
+
+=== Prochaine session
+* Poursuivre la maintenance/rollout ; ACADEMY-18 et ACADEMY-16 restent ouverts.
 
 == Session 042 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 

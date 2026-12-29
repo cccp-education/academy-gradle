@@ -111,3 +111,5 @@ AsciiDoc), chargement **0 ERROR / 0 WARNING**. Aucun code/test/build.
 Commit `fe4ebbb`. Rapport `.agents/sessions/038-hygiene-asciidoc.adoc`.
 
 [2026-12-19] Session 042 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/042-catalog-0.0.251.adoc`.
+
+[2026-12-29] Session 043 — **CNV-21-2 rollout conventions 0.0.56** : 5 pins `education.cccp.build.*` 0.0.32 → 0.0.56 ; `cucumberTest` manuel conservé (`failOnNoDiscoveredTests = false`, inclut le jar, hors runner de base convention) ; compile + validatePlugins VERTS ; commit `1f2463e` ; aucun bump/publication ; surface consommateur non modifiée. Rapport `.agents/sessions/043-cnv-21-2-rollout-conventions-0.0.56.adoc`.
