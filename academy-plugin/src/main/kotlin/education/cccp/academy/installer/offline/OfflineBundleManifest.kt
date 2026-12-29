@@ -16,11 +16,11 @@ import kotlinx.serialization.json.Json
  * @property images the archived images, in pull order
  */
 @Serializable
-data class OfflineBundleManifest(
+public data class OfflineBundleManifest(
     val version: Int = 1,
     val images: List<OfflineImage> = emptyList(),
 ) {
-    companion object {
+    public companion object {
         private val json =
             Json {
                 prettyPrint = true
@@ -28,9 +28,9 @@ data class OfflineBundleManifest(
             }
 
         /** Serializes the manifest deterministically (pretty, stable key order). */
-        fun toJson(manifest: OfflineBundleManifest): String = json.encodeToString(manifest)
+        public fun toJson(manifest: OfflineBundleManifest): String = json.encodeToString(manifest)
 
         /** Parses a manifest, tolerating unknown keys for forward compatibility. */
-        fun fromJson(text: String): OfflineBundleManifest = json.decodeFromString(text)
+        public fun fromJson(text: String): OfflineBundleManifest = json.decodeFromString(text)
     }
 }

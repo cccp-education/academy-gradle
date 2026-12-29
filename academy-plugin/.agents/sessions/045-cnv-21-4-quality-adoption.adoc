@@ -1,0 +1,55 @@
+= Session 045 — CNV-21-4 : adoption de la convention `quality`
+:session: 045
+:date: 2026-12-29
+:type: adoption convention qualité (conventions 0.0.57)
+
+== Mission
+
+Adopter la convention gelée `education.cccp.build.quality` (conventions
+`0.0.57`) dans `academy-plugin`, selon le patron pilote `document-gradle` /
+`bureau-gradle` : API explicite stricte (`-Xexplicit-api=strict`),
+`allWarningsAsErrors`, validation ABI Kotlin, verrouillage des dépendances.
+
+== Gouvernance d'abord
+
+* Cadrage `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` créé.
+* Entrée `CNV-21-4` ajoutée à `BACKLOG.adoc`.
+
+== Livré
+
+* `academy-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre
+  changement de build).
+* API explicite sur `src/main/kotlin` : **347 diagnostics traités** sur les
+  **74 fichiers** `main` — **329** modificateurs de visibilité `public` et
+  **18** types de retour/propriétés explicites (constantes `A11yRules`,
+  `LIMITS`, `MoodleMaterial.artifactType: MaterialArtifactType?`,
+  `MoodleMaterialReader.PIVOT_FILE_NAME: String`). Comportement strictement
+  identique.
+* Warnings Kotlin (main / test / functionalTest) : **0** avec
+  `allWarningsAsErrors` (aucun warning à corriger).
+* `academy-plugin/api/academy-plugin.api` généré par `updateKotlinAbi`
+  (1437 lignes) et versionné.
+* `academy-plugin/gradle.lockfile` (324 lignes) +
+  `academy-plugin/settings-gradle.lockfile` (5 lignes) générés par
+  `dependencies --write-locks`.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` VERTS.
+* `ktlintCheck` VERT (main, test, functionalTest, scripts Kotlin).
+* `validatePlugins` VERT.
+* `checkKotlinAbi` VERT.
+* Aucun bump de version, aucune publication, aucun tag.
+* Surface consommateur modifiée ? **non** (convention de build interne ; API
+  publique rendue explicite à l'identique).
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/academy-gradle -f target=plugin-portal`
+  → résultat consigné après exécution.
+
+== Prochaine session
+
+* Poursuivre la maintenance/rollout ; ACADEMY-18 (double runtime OpenCode
+  V1/V2) et ACADEMY-16 restent les cibles fonctionnelles ouvertes.

@@ -12,12 +12,12 @@ package education.cccp.academy.installer.offline
  * without a tag, which Docker resolves to `:latest`; the references are written
  * explicitly so the bundle is deterministic.
  */
-object OfflineImageCatalog {
-    const val MOODLE: String = "erseco/alpine-moodle:v5.2.3"
-    const val POSTGRES: String = "postgres:16"
-    const val OLLAMA: String = "ollama/ollama:latest"
-    const val PORTAINER: String = "portainer/portainer-ce:latest"
-    const val WORKSPACE_BASE: String = "gradle:9.7.1-jdk25"
+public object OfflineImageCatalog {
+    public const val MOODLE: String = "erseco/alpine-moodle:v5.2.3"
+    public const val POSTGRES: String = "postgres:16"
+    public const val OLLAMA: String = "ollama/ollama:latest"
+    public const val PORTAINER: String = "portainer/portainer-ce:latest"
+    public const val WORKSPACE_BASE: String = "gradle:9.7.1-jdk25"
 
     /**
      * ACADEMY-14 — the learner workspace image. It is **built** by the bundle
@@ -26,8 +26,8 @@ object OfflineImageCatalog {
      * the pre-built image is what makes the box offline: the Dockerfile installs
      * `opencode` from a network script, which would fail on a fresh offline host.
      */
-    const val WORKSPACE_IMAGE: String = "cccp-education/academy-workspace:latest"
+    public const val WORKSPACE_IMAGE: String = "cccp-education/academy-workspace:latest"
 
     /** Deterministic, duplicate-free default pull list (the built image is added by the task). */
-    val defaults: List<String> = listOf(MOODLE, POSTGRES, OLLAMA, PORTAINER, WORKSPACE_BASE)
+    public val defaults: List<String> = listOf(MOODLE, POSTGRES, OLLAMA, PORTAINER, WORKSPACE_BASE)
 }

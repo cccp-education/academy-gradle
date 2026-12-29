@@ -33,22 +33,22 @@ import java.io.File
  *  - `offline-images.json`, the manifest (tags + resolved digests).
  */
 @DisableCachingByDefault(because = "Pulls and saves container images; never cached (ACADEMY-14)")
-abstract class BuildOfflineBundleTask : DefaultTask() {
+public abstract class BuildOfflineBundleTask : DefaultTask() {
     /** Image references to pull and archive (defaults are wired by the plugin). */
     @get:Input
-    abstract val references: ListProperty<String>
+    public abstract val references: ListProperty<String>
 
     /** The `docker save` archive. */
     @get:OutputFile
-    abstract val bundleFile: RegularFileProperty
+    public abstract val bundleFile: RegularFileProperty
 
     /** The manifest written next to the archive. */
     @get:OutputFile
-    abstract val manifestFile: RegularFileProperty
+    public abstract val manifestFile: RegularFileProperty
 
     /** Process seam — the default adapter is wired by the plugin. */
     @get:Internal
-    abstract val dockerRunner: Property<DockerImageRunner>
+    public abstract val dockerRunner: Property<DockerImageRunner>
 
     /**
      * ACADEMY-14 — the learner workspace image, **built** (not pulled) from the
@@ -57,10 +57,10 @@ abstract class BuildOfflineBundleTask : DefaultTask() {
      * script, which cannot run on a fresh offline host.
      */
     @get:Internal
-    abstract val workspaceImage: Property<String>
+    public abstract val workspaceImage: Property<String>
 
     @TaskAction
-    fun buildBundle() {
+    public fun buildBundle() {
         val runner = dockerRunner.get()
         val images =
             references.get().distinct().map { reference ->

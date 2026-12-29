@@ -26,14 +26,14 @@ import org.gradle.work.DisableCachingByDefault
  * (P0 S-014). The learner reads the reported strategy and runs the installer.
  */
 @DisableCachingByDefault(because = "Probes the host, which lives outside the build cache (ACADEMY-12-2)")
-abstract class CheckContainerEngineTask : DefaultTask() {
+public abstract class CheckContainerEngineTask : DefaultTask() {
     /**
      * The host probe — injected. Defaults to the real [HostEnvironmentProbe]
      * adapter; tests override it with a fake to drive the decision without a
      * machine (D-ACADEMY-12-6).
      */
     @get:Internal
-    abstract val environmentProbe: Property<EnvironmentProbe>
+    public abstract val environmentProbe: Property<EnvironmentProbe>
 
     init {
         group = "academy"
@@ -41,10 +41,10 @@ abstract class CheckContainerEngineTask : DefaultTask() {
     }
 
     /** The pure verdict for the observed host. */
-    fun strategy(): DockerStrategy = DockerStrategyDecider.decide(environmentProbe.get().observe())
+    public fun strategy(): DockerStrategy = DockerStrategyDecider.decide(environmentProbe.get().observe())
 
     @TaskAction
-    fun checkContainerEngine() {
+    public fun checkContainerEngine() {
         when (val strategy = strategy()) {
             is DockerStrategy.AlreadyReady ->
                 logger.lifecycle(

@@ -8,7 +8,7 @@ import education.cccp.academy.opencode.OpenCodePlugin
  * @property relativePath path relative to the workstation root
  * @property content rendered content
  */
-data class WorkstationProjectFile(
+public data class WorkstationProjectFile(
     val relativePath: String,
     val content: String,
 ) {
@@ -35,9 +35,9 @@ data class WorkstationProjectFile(
  * combined plugin set applies cleanly; a conflicting subset can be disabled by
  * blanking a version in the catalog.
  */
-object WorkstationProjectGenerator {
+public object WorkstationProjectGenerator {
     /** Renders the learner project files for the enabled [plugins]. */
-    fun render(
+    public fun render(
         plugins: List<OpenCodePlugin>,
         rootProjectName: String = "academy-workstation",
     ): List<WorkstationProjectFile> {

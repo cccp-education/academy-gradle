@@ -36,31 +36,31 @@ import java.io.File
  * default (D-ACADEMY-11-6): an empty material directory writes nothing.
  */
 @DisableCachingByDefault(because = "Reads the learner material directory, which lives outside the build cache (ACADEMY-11-2)")
-abstract class GenerateMoodleImportTask : DefaultTask() {
+public abstract class GenerateMoodleImportTask : DefaultTask() {
     /** Opt-in switch — mirrors `academyInstaller.moodleImportEnabled`. */
     @get:Input
-    abstract val moodleImportEnabled: Property<Boolean>
+    public abstract val moodleImportEnabled: Property<Boolean>
 
     /** Directory holding the pulled material and its EPIC K pivots. */
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputDirectory
     @get:Optional
-    abstract val materialDir: DirectoryProperty
+    public abstract val materialDir: DirectoryProperty
 
     /** Shortname of the target Moodle course (idempotency key). */
     @get:Input
-    abstract val courseShortName: Property<String>
+    public abstract val courseShortName: Property<String>
 
     /** Human-readable full name of the target course. */
     @get:Input
-    abstract val courseFullName: Property<String>
+    public abstract val courseFullName: Property<String>
 
     /** Output directory for `plan.json` and `ingest.sh`. */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val plan = buildPlan()
         if (plan.isEmpty) {
             logger.lifecycle("[academy] no training material to inject - nothing to generate (D-ACADEMY-11-6)")
@@ -82,7 +82,7 @@ abstract class GenerateMoodleImportTask : DefaultTask() {
      * the learner pulls, so absent material is a legitimate state, never an
      * error (patron D-ACADEMY-4-7).
      */
-    fun buildPlan(): MoodleImportPlan {
+    public fun buildPlan(): MoodleImportPlan {
         val dir = materialDir.orNull?.asFile
         val material = if (dir != null) MoodleMaterialReader.read(dir) else emptyList()
         return MoodlePlanBuilder.build(

@@ -5,7 +5,7 @@ import kotlinx.serialization.json.Json
 import java.io.File
 
 /** ACADEMY-15 — what a producer report contributes to the material audit. */
-data class ProducerInspection(
+public data class ProducerInspection(
     val findings: List<A11yFinding>,
     val limits: List<String>,
 )
@@ -27,7 +27,7 @@ data class ProducerInspection(
  * The reader is tolerant (unknown fields/rules/kinds ignored) and a malformed
  * report is a declared limit, not a crash.
  */
-object ProducerReportInspector {
+public object ProducerReportInspector {
     private val REPORT_NAMES = setOf("a11y-report.json", "accessibility-report.json")
     private val TEXT_EXTENSIONS =
         mapOf(
@@ -38,7 +38,7 @@ object ProducerReportInspector {
     private val json = Json { ignoreUnknownKeys = true }
 
     /** Reads every producer report of [materialDir] against the [files] it contains. */
-    fun inspect(
+    public fun inspect(
         materialDir: File,
         files: List<File>,
     ): ProducerInspection {

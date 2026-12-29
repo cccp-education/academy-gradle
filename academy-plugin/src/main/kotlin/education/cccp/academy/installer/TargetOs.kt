@@ -8,9 +8,9 @@ package education.cccp.academy.installer
  * @property scriptName installer file name for the platform
  * @property dirName platform sub-directory under the output directory
  */
-enum class TargetOs(
-    val scriptName: String,
-    val dirName: String,
+public enum class TargetOs(
+    public val scriptName: String,
+    public val dirName: String,
 ) {
     LINUX("install.sh", "linux"),
     WINDOWS("install.bat", "windows"),

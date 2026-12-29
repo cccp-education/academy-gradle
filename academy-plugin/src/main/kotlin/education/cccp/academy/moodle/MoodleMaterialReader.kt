@@ -15,16 +15,16 @@ import java.io.File
  * Shared by `generateMoodleImport` (inspection/dogfooding) and `buildAllInstallers`
  * (the installer stages a self-contained injection), so the read rule lives once.
  */
-object MoodleMaterialReader {
+public object MoodleMaterialReader {
     /** The EPIC K pivot file every producing borough writes next to its output. */
-    const val PIVOT_FILE_NAME = "metadata.json"
+    public const val PIVOT_FILE_NAME: String = "metadata.json"
 
     /**
      * Reads every pivot under [root] and pairs it with the alphabetically first
      * sibling artifact (the only file the producer convention associates with a
      * pivot). Returns an empty list when [root] does not exist.
      */
-    fun read(root: File): List<MoodleMaterial> {
+    public fun read(root: File): List<MoodleMaterial> {
         if (!root.isDirectory) return emptyList()
         return root
             .walkTopDown()

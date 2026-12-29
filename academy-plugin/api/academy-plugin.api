@@ -1,0 +1,1437 @@
+public abstract class education/cccp/academy/AcademyInstallerExtension {
+	public fun <init> ()V
+	public abstract fun getA11yAuditEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getA11yReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getA11yStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getAcceptanceEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getAcceptanceReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getAcceptanceStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getApplicationName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getApplicationVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBridgeEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBridgeHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBridgePort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getComposeEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCredentialsEnvPrefix ()Lorg/gradle/api/provider/Property;
+	public abstract fun getGradleVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getJavaVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMaterialCurrentVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMaterialDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getMaterialExpectedTypes ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getMaterialRemoteUrl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleA11yBaseUrl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleA11yEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleA11yPaths ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getMoodleA11yReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getMoodleA11yStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleCourseFullName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleCourseShortName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleImportEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleMaterialDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOfflineBundleEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOfflineBundleFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOfflineImages ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getOfflineManifestFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOpenCodeApiKeyEnvVar ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenCodeEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenCodeModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenCodeProvider ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenCodeProviderUrl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getTargets ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getWorkstationModuleId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWorkstationModuleVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWorkstationOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getWorkstationProfile ()Lorg/gradle/api/provider/Property;
+}
+
+public final class education/cccp/academy/AcademyPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public abstract class education/cccp/academy/AuditAcademyAcceptanceTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun audit ()V
+	public abstract fun getAcceptanceEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getAcceptanceStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMaterialReports ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getMoodleReports ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class education/cccp/academy/AuditMoodleAccessibilityTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun audit ()V
+	public abstract fun getFetcher ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleA11yBaseUrl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleA11yEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleA11yPaths ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getMoodleA11yStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class education/cccp/academy/AuditTrainingAccessibilityTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun audit ()V
+	public abstract fun getA11yAuditEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getA11yStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMaterialFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public abstract class education/cccp/academy/BuildLearnerWorkstationTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun build ()V
+	public abstract fun getAcademyVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getApplicationName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getApplicationVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getInstallersDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getMaterialFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getModuleId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getModuleVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOfflineFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getOpenCodeApiKeyEnvVar ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenCodeModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenCodeProvider ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOpenCodeProviderUrl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getProfile ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class education/cccp/academy/BuildOfflineBundleTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun buildBundle ()V
+	public abstract fun getBundleFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getDockerRunner ()Lorg/gradle/api/provider/Property;
+	public abstract fun getManifestFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getReferences ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getWorkspaceImage ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class education/cccp/academy/CheckContainerEngineTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun checkContainerEngine ()V
+	public abstract fun getEnvironmentProbe ()Lorg/gradle/api/provider/Property;
+	public final fun strategy ()Leducation/cccp/academy/env/DockerStrategy;
+}
+
+public abstract class education/cccp/academy/GenerateInstallerTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getInstallerExtension ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMoodleMaterialFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getOfflineManifestFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getTargetOs ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class education/cccp/academy/GenerateMoodleImportTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun buildPlan ()Leducation/cccp/academy/moodle/MoodleImportPlan;
+	public final fun generate ()V
+	public abstract fun getCourseFullName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCourseShortName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMaterialDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getMoodleImportEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class education/cccp/academy/InspectTrainingMaterialTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getMaterialCurrentVersion ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMaterialDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getMaterialExpectedTypes ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getMaterialRemoteUrl ()Lorg/gradle/api/provider/Property;
+	public final fun hasRequirement ()Z
+	public final fun inspect ()Leducation/cccp/academy/material/MaterialReadiness;
+	public final fun inspectMaterial ()V
+	public final fun requirement ()Leducation/cccp/academy/material/MaterialRequirement;
+}
+
+public abstract class education/cccp/academy/ServeWebhookBridgeTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun config ()Leducation/cccp/academy/bridge/BridgeServerConfig;
+	public abstract fun getBridgeEnabled ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBridgeHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getBridgePort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getModel ()Lorg/gradle/api/provider/Property;
+	public abstract fun getProviderId ()Lorg/gradle/api/provider/Property;
+	public abstract fun getServerLauncher ()Lorg/gradle/api/provider/Property;
+	public final fun serve ()V
+}
+
+public final class education/cccp/academy/a11y/A11yDeliverable : java/lang/Enum {
+	public static final field Companion Leducation/cccp/academy/a11y/A11yDeliverable$Companion;
+	public static final field EPUB Leducation/cccp/academy/a11y/A11yDeliverable;
+	public static final field HTML Leducation/cccp/academy/a11y/A11yDeliverable;
+	public static final field MOODLE Leducation/cccp/academy/a11y/A11yDeliverable;
+	public static final field PDF Leducation/cccp/academy/a11y/A11yDeliverable;
+	public static final field VIDEO Leducation/cccp/academy/a11y/A11yDeliverable;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/a11y/A11yDeliverable;
+	public static fun values ()[Leducation/cccp/academy/a11y/A11yDeliverable;
+}
+
+public final class education/cccp/academy/a11y/A11yDeliverable$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/A11yFinding {
+	public static final field Companion Leducation/cccp/academy/a11y/A11yFinding$Companion;
+	public fun <init> (Leducation/cccp/academy/a11y/A11yDeliverable;Ljava/lang/String;Leducation/cccp/academy/a11y/A11ySeverity;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Leducation/cccp/academy/a11y/A11yDeliverable;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Leducation/cccp/academy/a11y/A11ySeverity;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Leducation/cccp/academy/a11y/A11yDeliverable;Ljava/lang/String;Leducation/cccp/academy/a11y/A11ySeverity;Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/a11y/A11yFinding;
+	public static synthetic fun copy$default (Leducation/cccp/academy/a11y/A11yFinding;Leducation/cccp/academy/a11y/A11yDeliverable;Ljava/lang/String;Leducation/cccp/academy/a11y/A11ySeverity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/a11y/A11yFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeliverable ()Leducation/cccp/academy/a11y/A11yDeliverable;
+	public final fun getLocation ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRule ()Ljava/lang/String;
+	public final fun getSeverity ()Leducation/cccp/academy/a11y/A11ySeverity;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/a11y/A11yFinding$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/A11yFinding$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/a11y/A11yFinding;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/a11y/A11yFinding;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/A11yFinding$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/A11yLayerReport {
+	public static final field Companion Leducation/cccp/academy/a11y/A11yLayerReport$Companion;
+	public fun <init> (Ljava/lang/String;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Leducation/cccp/academy/a11y/A11yReadiness;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;)Leducation/cccp/academy/a11y/A11yLayerReport;
+	public static synthetic fun copy$default (Leducation/cccp/academy/a11y/A11yLayerReport;Ljava/lang/String;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/a11y/A11yLayerReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFindings ()Ljava/util/List;
+	public final fun getLayer ()Ljava/lang/String;
+	public final fun getLimits ()Ljava/util/List;
+	public final fun getReadiness ()Leducation/cccp/academy/a11y/A11yReadiness;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/a11y/A11yLayerReport$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/A11yLayerReport$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/a11y/A11yLayerReport;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/a11y/A11yLayerReport;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/A11yLayerReport$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/A11yReadiness : java/lang/Enum {
+	public static final field Companion Leducation/cccp/academy/a11y/A11yReadiness$Companion;
+	public static final field DEGRADED Leducation/cccp/academy/a11y/A11yReadiness;
+	public static final field MISSING Leducation/cccp/academy/a11y/A11yReadiness;
+	public static final field VERIFIED Leducation/cccp/academy/a11y/A11yReadiness;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/a11y/A11yReadiness;
+	public static fun values ()[Leducation/cccp/academy/a11y/A11yReadiness;
+}
+
+public final class education/cccp/academy/a11y/A11yReadiness$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/A11yRules {
+	public static final field AUDIO_DESCRIPTION_MISSING Ljava/lang/String;
+	public static final field INSTANCE Leducation/cccp/academy/a11y/A11yRules;
+	public static final field MOODLE_FORM_CONTROL_LABEL_MISSING Ljava/lang/String;
+	public static final field MOODLE_H1_MISSING Ljava/lang/String;
+	public static final field MOODLE_IMAGE_ALT_MISSING Ljava/lang/String;
+	public static final field MOODLE_LANG_MISSING Ljava/lang/String;
+	public static final field MOODLE_PAGE_UNREACHABLE Ljava/lang/String;
+	public static final field MOODLE_TABLE_HEADER_MISSING Ljava/lang/String;
+	public static final field PDF_NOT_TAGGED Ljava/lang/String;
+	public static final field PRODUCER_FINDING Ljava/lang/String;
+	public static final field PRODUCER_REPORT_INCOMPLETE Ljava/lang/String;
+	public static final field PRODUCER_REPORT_MISSING Ljava/lang/String;
+	public static final field VIDEO_SUBTITLES_MISSING Ljava/lang/String;
+	public static final field VIDEO_TRANSCRIPT_MISSING Ljava/lang/String;
+}
+
+public final class education/cccp/academy/a11y/A11ySeverity : java/lang/Enum {
+	public static final field Companion Leducation/cccp/academy/a11y/A11ySeverity$Companion;
+	public static final field ERROR Leducation/cccp/academy/a11y/A11ySeverity;
+	public static final field INFO Leducation/cccp/academy/a11y/A11ySeverity;
+	public static final field WARNING Leducation/cccp/academy/a11y/A11ySeverity;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/a11y/A11ySeverity;
+	public static fun values ()[Leducation/cccp/academy/a11y/A11ySeverity;
+}
+
+public final class education/cccp/academy/a11y/A11ySeverity$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/A11yStandard : java/lang/Enum {
+	public static final field Companion Leducation/cccp/academy/a11y/A11yStandard$Companion;
+	public static final field RGAA_41 Leducation/cccp/academy/a11y/A11yStandard;
+	public static final field WCAG_21_AA Leducation/cccp/academy/a11y/A11yStandard;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/a11y/A11yStandard;
+	public static fun values ()[Leducation/cccp/academy/a11y/A11yStandard;
+}
+
+public final class education/cccp/academy/a11y/A11yStandard$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/AcademyA11yAcceptance {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/AcademyA11yAcceptance;
+	public final fun accept (Leducation/cccp/academy/a11y/MaterialA11yReport;Leducation/cccp/academy/a11y/MaterialA11yReport;)Leducation/cccp/academy/a11y/AcademyA11yReport;
+	public final fun getLIMITS ()Ljava/util/List;
+}
+
+public final class education/cccp/academy/a11y/AcademyA11yReport {
+	public static final field Companion Leducation/cccp/academy/a11y/AcademyA11yReport$Companion;
+	public fun <init> (ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Leducation/cccp/academy/a11y/A11yStandard;
+	public final fun component3 ()Leducation/cccp/academy/a11y/A11yReadiness;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;)Leducation/cccp/academy/a11y/AcademyA11yReport;
+	public static synthetic fun copy$default (Leducation/cccp/academy/a11y/AcademyA11yReport;ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/a11y/AcademyA11yReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLayers ()Ljava/util/List;
+	public final fun getLimits ()Ljava/util/List;
+	public final fun getReadiness ()Leducation/cccp/academy/a11y/A11yReadiness;
+	public final fun getStandard ()Leducation/cccp/academy/a11y/A11yStandard;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/a11y/AcademyA11yReport$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/AcademyA11yReport$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/a11y/AcademyA11yReport;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/a11y/AcademyA11yReport;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/AcademyA11yReport$Companion {
+	public final fun fromJson (Ljava/lang/String;)Leducation/cccp/academy/a11y/AcademyA11yReport;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public final fun toJson (Leducation/cccp/academy/a11y/AcademyA11yReport;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/a11y/HttpMoodlePageFetcher : education/cccp/academy/a11y/MoodlePageFetcher {
+	public fun <init> ()V
+	public fun <init> (J)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun fetch (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/a11y/MaterialA11yAuditor {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/MaterialA11yAuditor;
+	public final fun audit (Ljava/io/File;)Leducation/cccp/academy/a11y/MaterialA11yReport;
+	public final fun getLIMITS ()Ljava/util/List;
+}
+
+public final class education/cccp/academy/a11y/MaterialA11yReport {
+	public static final field Companion Leducation/cccp/academy/a11y/MaterialA11yReport$Companion;
+	public fun <init> (ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Leducation/cccp/academy/a11y/A11yStandard;
+	public final fun component3 ()Leducation/cccp/academy/a11y/A11yReadiness;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;)Leducation/cccp/academy/a11y/MaterialA11yReport;
+	public static synthetic fun copy$default (Leducation/cccp/academy/a11y/MaterialA11yReport;ILeducation/cccp/academy/a11y/A11yStandard;Leducation/cccp/academy/a11y/A11yReadiness;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/a11y/MaterialA11yReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFindings ()Ljava/util/List;
+	public final fun getLimits ()Ljava/util/List;
+	public final fun getReadiness ()Leducation/cccp/academy/a11y/A11yReadiness;
+	public final fun getStandard ()Leducation/cccp/academy/a11y/A11yStandard;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/a11y/MaterialA11yReport$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/MaterialA11yReport$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/a11y/MaterialA11yReport;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/a11y/MaterialA11yReport;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/a11y/MaterialA11yReport$Companion {
+	public final fun fromJson (Ljava/lang/String;)Leducation/cccp/academy/a11y/MaterialA11yReport;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public final fun toJson (Leducation/cccp/academy/a11y/MaterialA11yReport;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/a11y/MoodleA11yAuditor {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/MoodleA11yAuditor;
+	public final fun audit (Ljava/util/List;)Leducation/cccp/academy/a11y/MaterialA11yReport;
+	public final fun getLIMITS ()Ljava/util/List;
+}
+
+public final class education/cccp/academy/a11y/MoodleAccessibilityInspector {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/MoodleAccessibilityInspector;
+	public final fun inspect (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class education/cccp/academy/a11y/MoodlePage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Z)Leducation/cccp/academy/a11y/MoodlePage;
+	public static synthetic fun copy$default (Leducation/cccp/academy/a11y/MoodlePage;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Leducation/cccp/academy/a11y/MoodlePage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHtml ()Ljava/lang/String;
+	public final fun getLocation ()Ljava/lang/String;
+	public final fun getReachable ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class education/cccp/academy/a11y/MoodlePageFetcher {
+	public abstract fun fetch (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/a11y/ProducerInspection {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Leducation/cccp/academy/a11y/ProducerInspection;
+	public static synthetic fun copy$default (Leducation/cccp/academy/a11y/ProducerInspection;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/a11y/ProducerInspection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFindings ()Ljava/util/List;
+	public final fun getLimits ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/a11y/ProducerReportInspector {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/ProducerReportInspector;
+	public final fun inspect (Ljava/io/File;Ljava/util/List;)Leducation/cccp/academy/a11y/ProducerInspection;
+}
+
+public final class education/cccp/academy/a11y/VideoA11yInspector {
+	public static final field INSTANCE Leducation/cccp/academy/a11y/VideoA11yInspector;
+	public final fun inspect (Ljava/io/File;)Ljava/util/List;
+	public final fun supports (Ljava/io/File;)Z
+}
+
+public final class education/cccp/academy/bridge/BridgeAck {
+	public static final field Companion Leducation/cccp/academy/bridge/BridgeAck$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/bridge/BridgeAck;
+	public static synthetic fun copy$default (Leducation/cccp/academy/bridge/BridgeAck;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/bridge/BridgeAck;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEventName ()Ljava/lang/String;
+	public final fun getOutput ()Ljava/lang/String;
+	public final fun getSessionId ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/bridge/BridgeAck$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/bridge/BridgeAck$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/bridge/BridgeAck;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/bridge/BridgeAck;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/BridgeAck$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/BridgeEventTranslator {
+	public static final field INSTANCE Leducation/cccp/academy/bridge/BridgeEventTranslator;
+	public final fun toSessionPrompt (Leducation/cccp/academy/bridge/MoodleEvent;)Lcontracts/session/SessionPrompt;
+}
+
+public final class education/cccp/academy/bridge/BridgeHealth {
+	public static final field Companion Leducation/cccp/academy/bridge/BridgeHealth$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/bridge/BridgeHealth;
+	public static synthetic fun copy$default (Leducation/cccp/academy/bridge/BridgeHealth;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/bridge/BridgeHealth;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getProvider ()Ljava/lang/String;
+	public final fun getStatus ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/bridge/BridgeHealth$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/bridge/BridgeHealth$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/bridge/BridgeHealth;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/bridge/BridgeHealth;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/BridgeHealth$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/BridgeRoute {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/bridge/BridgeRoute;
+	public static synthetic fun copy$default (Leducation/cccp/academy/bridge/BridgeRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/bridge/BridgeRoute;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/bridge/BridgeRoutes {
+	public static final field INSTANCE Leducation/cccp/academy/bridge/BridgeRoutes;
+	public final fun getHEALTH ()Leducation/cccp/academy/bridge/BridgeRoute;
+	public final fun getMOODLE_EVENT ()Leducation/cccp/academy/bridge/BridgeRoute;
+	public final fun getRoutes ()Ljava/util/List;
+	public final fun getSESSION ()Leducation/cccp/academy/bridge/BridgeRoute;
+	public final fun methodFor (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/bridge/BridgeServerConfig {
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/bridge/BridgeServerConfig;
+	public static synthetic fun copy$default (Leducation/cccp/academy/bridge/BridgeServerConfig;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/bridge/BridgeServerConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getPort ()I
+	public final fun getProviderId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/bridge/BridgeWireKt {
+	public static final fun toSessionPrompt (Leducation/cccp/academy/bridge/SessionRequest;)Lcontracts/session/SessionPrompt;
+}
+
+public final class education/cccp/academy/bridge/ByokBridgeSupport {
+	public static final field INSTANCE Leducation/cccp/academy/bridge/ByokBridgeSupport;
+	public final fun describeRoutes ()Ljava/lang/String;
+	public final fun providerIdFor (Lcontracts/runtime/LlmProviderKind;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/bridge/MoodleEvent {
+	public static final field Companion Leducation/cccp/academy/bridge/MoodleEvent$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Leducation/cccp/academy/bridge/MoodleEvent;
+	public static synthetic fun copy$default (Leducation/cccp/academy/bridge/MoodleEvent;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Leducation/cccp/academy/bridge/MoodleEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCourseId ()Ljava/lang/String;
+	public final fun getEventName ()Ljava/lang/String;
+	public final fun getPayload ()Ljava/util/Map;
+	public final fun getUserId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/bridge/MoodleEvent$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/bridge/MoodleEvent$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/bridge/MoodleEvent;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/bridge/MoodleEvent;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/MoodleEvent$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/SessionRequest {
+	public static final field Companion Leducation/cccp/academy/bridge/SessionRequest$Companion;
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ILjava/lang/String;)Leducation/cccp/academy/bridge/SessionRequest;
+	public static synthetic fun copy$default (Leducation/cccp/academy/bridge/SessionRequest;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/bridge/SessionRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxActions ()I
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getPrompt ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/bridge/SessionRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/bridge/SessionRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/bridge/SessionRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/bridge/SessionRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/SessionRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/bridge/WebhookBridgeServerKt {
+	public static final fun installBridge (Lio/ktor/server/application/Application;Leducation/cccp/academy/bridge/BridgeServerConfig;)V
+	public static final fun startBridge (Leducation/cccp/academy/bridge/BridgeServerConfig;)V
+}
+
+public final class education/cccp/academy/byok/ByokProviderCatalog {
+	public static final field INSTANCE Leducation/cccp/academy/byok/ByokProviderCatalog;
+	public final fun getOLLAMA_LOCAL ()Leducation/cccp/academy/byok/ByokProviderSpec;
+	public final fun getSpecs ()Ljava/util/Map;
+	public final fun specFor (Lcontracts/runtime/LlmProviderKind;)Leducation/cccp/academy/byok/ByokProviderSpec;
+}
+
+public final class education/cccp/academy/byok/ByokProviderSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/byok/ByokProviderSpec;
+	public static synthetic fun copy$default (Leducation/cccp/academy/byok/ByokProviderSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/byok/ByokProviderSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKeyEnvVar ()Ljava/lang/String;
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getNpm ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class education/cccp/academy/env/DockerStrategy {
+	public abstract fun getOs ()Leducation/cccp/academy/env/HostOs;
+}
+
+public final class education/cccp/academy/env/DockerStrategy$AlreadyReady : education/cccp/academy/env/DockerStrategy {
+	public fun <init> (Leducation/cccp/academy/env/HostOs;)V
+	public final fun component1 ()Leducation/cccp/academy/env/HostOs;
+	public final fun copy (Leducation/cccp/academy/env/HostOs;)Leducation/cccp/academy/env/DockerStrategy$AlreadyReady;
+	public static synthetic fun copy$default (Leducation/cccp/academy/env/DockerStrategy$AlreadyReady;Leducation/cccp/academy/env/HostOs;ILjava/lang/Object;)Leducation/cccp/academy/env/DockerStrategy$AlreadyReady;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getOs ()Leducation/cccp/academy/env/HostOs;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/env/DockerStrategy$BootstrapWsl2First : education/cccp/academy/env/DockerStrategy {
+	public fun <init> (Leducation/cccp/academy/env/HostOs;)V
+	public final fun component1 ()Leducation/cccp/academy/env/HostOs;
+	public final fun copy (Leducation/cccp/academy/env/HostOs;)Leducation/cccp/academy/env/DockerStrategy$BootstrapWsl2First;
+	public static synthetic fun copy$default (Leducation/cccp/academy/env/DockerStrategy$BootstrapWsl2First;Leducation/cccp/academy/env/HostOs;ILjava/lang/Object;)Leducation/cccp/academy/env/DockerStrategy$BootstrapWsl2First;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getOs ()Leducation/cccp/academy/env/HostOs;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/env/DockerStrategy$InstallColima : education/cccp/academy/env/DockerStrategy {
+	public fun <init> (Leducation/cccp/academy/env/HostOs;)V
+	public final fun component1 ()Leducation/cccp/academy/env/HostOs;
+	public final fun copy (Leducation/cccp/academy/env/HostOs;)Leducation/cccp/academy/env/DockerStrategy$InstallColima;
+	public static synthetic fun copy$default (Leducation/cccp/academy/env/DockerStrategy$InstallColima;Leducation/cccp/academy/env/HostOs;ILjava/lang/Object;)Leducation/cccp/academy/env/DockerStrategy$InstallColima;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getOs ()Leducation/cccp/academy/env/HostOs;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/env/DockerStrategy$InstallDockerDesktop : education/cccp/academy/env/DockerStrategy {
+	public fun <init> (Leducation/cccp/academy/env/HostOs;)V
+	public final fun component1 ()Leducation/cccp/academy/env/HostOs;
+	public final fun copy (Leducation/cccp/academy/env/HostOs;)Leducation/cccp/academy/env/DockerStrategy$InstallDockerDesktop;
+	public static synthetic fun copy$default (Leducation/cccp/academy/env/DockerStrategy$InstallDockerDesktop;Leducation/cccp/academy/env/HostOs;ILjava/lang/Object;)Leducation/cccp/academy/env/DockerStrategy$InstallDockerDesktop;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getOs ()Leducation/cccp/academy/env/HostOs;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/env/DockerStrategy$InstallDockerEngine : education/cccp/academy/env/DockerStrategy {
+	public fun <init> (Leducation/cccp/academy/env/HostOs;)V
+	public final fun component1 ()Leducation/cccp/academy/env/HostOs;
+	public final fun copy (Leducation/cccp/academy/env/HostOs;)Leducation/cccp/academy/env/DockerStrategy$InstallDockerEngine;
+	public static synthetic fun copy$default (Leducation/cccp/academy/env/DockerStrategy$InstallDockerEngine;Leducation/cccp/academy/env/HostOs;ILjava/lang/Object;)Leducation/cccp/academy/env/DockerStrategy$InstallDockerEngine;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getOs ()Leducation/cccp/academy/env/HostOs;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/env/DockerStrategy$Unsupported : education/cccp/academy/env/DockerStrategy {
+	public fun <init> (Leducation/cccp/academy/env/HostOs;Ljava/lang/String;)V
+	public final fun component1 ()Leducation/cccp/academy/env/HostOs;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Leducation/cccp/academy/env/HostOs;Ljava/lang/String;)Leducation/cccp/academy/env/DockerStrategy$Unsupported;
+	public static synthetic fun copy$default (Leducation/cccp/academy/env/DockerStrategy$Unsupported;Leducation/cccp/academy/env/HostOs;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/env/DockerStrategy$Unsupported;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getOs ()Leducation/cccp/academy/env/HostOs;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/env/DockerStrategyDecider {
+	public static final field INSTANCE Leducation/cccp/academy/env/DockerStrategyDecider;
+	public final fun decide (Leducation/cccp/academy/env/EnvironmentFacts;)Leducation/cccp/academy/env/DockerStrategy;
+}
+
+public final class education/cccp/academy/env/EnvironmentFacts {
+	public fun <init> (Leducation/cccp/academy/env/HostOs;ZZZ)V
+	public final fun component1 ()Leducation/cccp/academy/env/HostOs;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun copy (Leducation/cccp/academy/env/HostOs;ZZZ)Leducation/cccp/academy/env/EnvironmentFacts;
+	public static synthetic fun copy$default (Leducation/cccp/academy/env/EnvironmentFacts;Leducation/cccp/academy/env/HostOs;ZZZILjava/lang/Object;)Leducation/cccp/academy/env/EnvironmentFacts;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdmin ()Z
+	public final fun getDockerEngineReady ()Z
+	public final fun getOs ()Leducation/cccp/academy/env/HostOs;
+	public final fun getWsl2Present ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class education/cccp/academy/env/EnvironmentProbe {
+	public abstract fun observe ()Leducation/cccp/academy/env/EnvironmentFacts;
+}
+
+public final class education/cccp/academy/env/HostOs : java/lang/Enum {
+	public static final field Companion Leducation/cccp/academy/env/HostOs$Companion;
+	public static final field LINUX Leducation/cccp/academy/env/HostOs;
+	public static final field MACOS Leducation/cccp/academy/env/HostOs;
+	public static final field UNKNOWN Leducation/cccp/academy/env/HostOs;
+	public static final field WINDOWS Leducation/cccp/academy/env/HostOs;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/env/HostOs;
+	public static fun values ()[Leducation/cccp/academy/env/HostOs;
+}
+
+public final class education/cccp/academy/env/HostOs$Companion {
+	public final fun fromOsName (Ljava/lang/String;)Leducation/cccp/academy/env/HostOs;
+}
+
+public final class education/cccp/academy/installer/HostEnvironmentProbe : education/cccp/academy/env/EnvironmentProbe {
+	public fun <init> ()V
+	public fun <init> (J)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun observe ()Leducation/cccp/academy/env/EnvironmentFacts;
+}
+
+public final class education/cccp/academy/installer/InstallerFile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/installer/InstallerFile;
+	public static synthetic fun copy$default (Leducation/cccp/academy/installer/InstallerFile;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/installer/InstallerFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getRelativePath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/installer/InstallerPlatform {
+	public fun <init> (Leducation/cccp/academy/installer/TargetOs;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;ZLjava/lang/String;ILeducation/cccp/academy/material/MaterialRequirement;ZLeducation/cccp/academy/moodle/MoodleImportPlan;ZZLjava/util/Map;)V
+	public synthetic fun <init> (Leducation/cccp/academy/installer/TargetOs;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;ZLjava/lang/String;ILeducation/cccp/academy/material/MaterialRequirement;ZLeducation/cccp/academy/moodle/MoodleImportPlan;ZZLjava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Leducation/cccp/academy/installer/TargetOs;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Lcontracts/runtime/LlmProviderKind;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Z
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()I
+	public final fun component16 ()Leducation/cccp/academy/material/MaterialRequirement;
+	public final fun component17 ()Z
+	public final fun component18 ()Leducation/cccp/academy/moodle/MoodleImportPlan;
+	public final fun component19 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()Z
+	public final fun component21 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Z
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Leducation/cccp/academy/installer/TargetOs;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;ZLjava/lang/String;ILeducation/cccp/academy/material/MaterialRequirement;ZLeducation/cccp/academy/moodle/MoodleImportPlan;ZZLjava/util/Map;)Leducation/cccp/academy/installer/InstallerPlatform;
+	public static synthetic fun copy$default (Leducation/cccp/academy/installer/InstallerPlatform;Leducation/cccp/academy/installer/TargetOs;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;ZLjava/lang/String;ILeducation/cccp/academy/material/MaterialRequirement;ZLeducation/cccp/academy/moodle/MoodleImportPlan;ZZLjava/util/Map;ILjava/lang/Object;)Leducation/cccp/academy/installer/InstallerPlatform;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApplicationName ()Ljava/lang/String;
+	public final fun getApplicationVersion ()Ljava/lang/String;
+	public final fun getBridgeEnabled ()Z
+	public final fun getBridgeHost ()Ljava/lang/String;
+	public final fun getBridgePort ()I
+	public final fun getComposeEnabled ()Z
+	public final fun getCredentialsEnvPrefix ()Ljava/lang/String;
+	public final fun getGradleVersion ()Ljava/lang/String;
+	public final fun getImageDigests ()Ljava/util/Map;
+	public final fun getJavaVersion ()Ljava/lang/String;
+	public final fun getMaterial ()Leducation/cccp/academy/material/MaterialRequirement;
+	public final fun getMoodleMaterialEnabled ()Z
+	public final fun getMoodlePlan ()Leducation/cccp/academy/moodle/MoodleImportPlan;
+	public final fun getOfflineBundleEnabled ()Z
+	public final fun getOllamaEnabled ()Z
+	public final fun getOpenCodeApiKeyEnvVar ()Ljava/lang/String;
+	public final fun getOpenCodeEnabled ()Z
+	public final fun getOpenCodeModel ()Ljava/lang/String;
+	public final fun getOpenCodeProvider ()Lcontracts/runtime/LlmProviderKind;
+	public final fun getOpenCodeProviderUrl ()Ljava/lang/String;
+	public final fun getOs ()Leducation/cccp/academy/installer/TargetOs;
+	public fun hashCode ()I
+	public final fun image (Ljava/lang/String;)Ljava/lang/String;
+	public final fun openCodeConfig ()Leducation/cccp/academy/opencode/OpenCodeConfig;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/installer/InstallerScriptGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/installer/InstallerScriptGenerator;
+	public final fun render (Leducation/cccp/academy/installer/InstallerPlatform;)Ljava/util/List;
+}
+
+public final class education/cccp/academy/installer/TargetOs : java/lang/Enum {
+	public static final field LINUX Leducation/cccp/academy/installer/TargetOs;
+	public static final field MACOS Leducation/cccp/academy/installer/TargetOs;
+	public static final field WINDOWS Leducation/cccp/academy/installer/TargetOs;
+	public final fun getDirName ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getScriptName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/installer/TargetOs;
+	public static fun values ()[Leducation/cccp/academy/installer/TargetOs;
+}
+
+public final class education/cccp/academy/installer/offline/DockerImageCommands {
+	public static final field INSTANCE Leducation/cccp/academy/installer/offline/DockerImageCommands;
+	public final fun build (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public final fun inspectDigest (Ljava/lang/String;)Ljava/util/List;
+	public final fun load (Ljava/lang/String;)Ljava/util/List;
+	public final fun pull (Ljava/lang/String;)Ljava/util/List;
+	public final fun save (Ljava/util/List;Ljava/lang/String;)Ljava/util/List;
+}
+
+public abstract interface class education/cccp/academy/installer/offline/DockerImageRunner {
+	public abstract fun run (Ljava/util/List;)Leducation/cccp/academy/installer/offline/DockerRunResult;
+}
+
+public final class education/cccp/academy/installer/offline/DockerRunResult {
+	public fun <init> (ILjava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Leducation/cccp/academy/installer/offline/DockerRunResult;
+	public static synthetic fun copy$default (Leducation/cccp/academy/installer/offline/DockerRunResult;ILjava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/installer/offline/DockerRunResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExitCode ()I
+	public final fun getOutput ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/installer/offline/ImageDigest {
+	public static final field INSTANCE Leducation/cccp/academy/installer/offline/ImageDigest;
+	public final fun parse (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/installer/offline/OfflineBundleManifest {
+	public static final field Companion Leducation/cccp/academy/installer/offline/OfflineBundleManifest$Companion;
+	public fun <init> ()V
+	public fun <init> (ILjava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Leducation/cccp/academy/installer/offline/OfflineBundleManifest;
+	public static synthetic fun copy$default (Leducation/cccp/academy/installer/offline/OfflineBundleManifest;ILjava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/installer/offline/OfflineBundleManifest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getImages ()Ljava/util/List;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/installer/offline/OfflineBundleManifest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/installer/offline/OfflineBundleManifest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/installer/offline/OfflineBundleManifest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/installer/offline/OfflineBundleManifest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/installer/offline/OfflineBundleManifest$Companion {
+	public final fun fromJson (Ljava/lang/String;)Leducation/cccp/academy/installer/offline/OfflineBundleManifest;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public final fun toJson (Leducation/cccp/academy/installer/offline/OfflineBundleManifest;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/installer/offline/OfflineImage {
+	public static final field Companion Leducation/cccp/academy/installer/offline/OfflineImage$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/installer/offline/OfflineImage;
+	public static synthetic fun copy$default (Leducation/cccp/academy/installer/offline/OfflineImage;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/installer/offline/OfflineImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDigest ()Ljava/lang/String;
+	public final fun getPinnedReference ()Ljava/lang/String;
+	public final fun getReference ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/installer/offline/OfflineImage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/installer/offline/OfflineImage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/installer/offline/OfflineImage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/installer/offline/OfflineImage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/installer/offline/OfflineImage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/installer/offline/OfflineImageCatalog {
+	public static final field INSTANCE Leducation/cccp/academy/installer/offline/OfflineImageCatalog;
+	public static final field MOODLE Ljava/lang/String;
+	public static final field OLLAMA Ljava/lang/String;
+	public static final field PORTAINER Ljava/lang/String;
+	public static final field POSTGRES Ljava/lang/String;
+	public static final field WORKSPACE_BASE Ljava/lang/String;
+	public static final field WORKSPACE_IMAGE Ljava/lang/String;
+	public final fun getDefaults ()Ljava/util/List;
+}
+
+public final class education/cccp/academy/installer/offline/ProcessDockerImageRunner : education/cccp/academy/installer/offline/DockerImageRunner {
+	public fun <init> ()V
+	public fun <init> (J)V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun run (Ljava/util/List;)Leducation/cccp/academy/installer/offline/DockerRunResult;
+}
+
+public final class education/cccp/academy/material/MaterialArtifactType : java/lang/Enum {
+	public static final field CAPSULE Leducation/cccp/academy/material/MaterialArtifactType;
+	public static final field Companion Leducation/cccp/academy/material/MaterialArtifactType$Companion;
+	public static final field DOCUMENT Leducation/cccp/academy/material/MaterialArtifactType;
+	public static final field QUIZ Leducation/cccp/academy/material/MaterialArtifactType;
+	public static final field SLIDES Leducation/cccp/academy/material/MaterialArtifactType;
+	public static final field SPD Leducation/cccp/academy/material/MaterialArtifactType;
+	public static final field SPG Leducation/cccp/academy/material/MaterialArtifactType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getPivotType ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/material/MaterialArtifactType;
+	public static fun values ()[Leducation/cccp/academy/material/MaterialArtifactType;
+}
+
+public final class education/cccp/academy/material/MaterialArtifactType$Companion {
+	public final fun fromPivotType (Ljava/lang/String;)Leducation/cccp/academy/material/MaterialArtifactType;
+}
+
+public final class education/cccp/academy/material/MaterialGuideGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/material/MaterialGuideGenerator;
+	public final fun render (Leducation/cccp/academy/material/MaterialRequirement;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/material/MaterialInspector {
+	public static final field INSTANCE Leducation/cccp/academy/material/MaterialInspector;
+	public final fun inspect (Leducation/cccp/academy/material/MaterialRequirement;Ljava/util/List;)Leducation/cccp/academy/material/MaterialReadiness;
+}
+
+public final class education/cccp/academy/material/MaterialManifest {
+	public static final field Companion Leducation/cccp/academy/material/MaterialManifest$Companion;
+	public fun <init> (Ljava/lang/String;Leducation/cccp/academy/material/MaterialArtifactType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Leducation/cccp/academy/material/MaterialArtifactType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Leducation/cccp/academy/material/MaterialArtifactType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Leducation/cccp/academy/material/MaterialManifest;
+	public static synthetic fun copy$default (Leducation/cccp/academy/material/MaterialManifest;Ljava/lang/String;Leducation/cccp/academy/material/MaterialArtifactType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/material/MaterialManifest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDependencies ()Ljava/util/List;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getRawType ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getType ()Leducation/cccp/academy/material/MaterialArtifactType;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/material/MaterialManifest$Companion {
+	public final fun fromJson (Ljava/lang/String;)Leducation/cccp/academy/material/MaterialManifest;
+}
+
+public abstract interface class education/cccp/academy/material/MaterialReadiness {
+}
+
+public final class education/cccp/academy/material/MaterialReadiness$Empty : education/cccp/academy/material/MaterialReadiness {
+	public static final field INSTANCE Leducation/cccp/academy/material/MaterialReadiness$Empty;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/material/MaterialReadiness$Incomplete : education/cccp/academy/material/MaterialReadiness {
+	public fun <init> (Ljava/util/List;Z)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Z
+	public final fun copy (Ljava/util/List;Z)Leducation/cccp/academy/material/MaterialReadiness$Incomplete;
+	public static synthetic fun copy$default (Leducation/cccp/academy/material/MaterialReadiness$Incomplete;Ljava/util/List;ZILjava/lang/Object;)Leducation/cccp/academy/material/MaterialReadiness$Incomplete;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMissingTypes ()Ljava/util/List;
+	public final fun getOutdated ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/material/MaterialReadiness$Ready : education/cccp/academy/material/MaterialReadiness {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Leducation/cccp/academy/material/MaterialReadiness$Ready;
+	public static synthetic fun copy$default (Leducation/cccp/academy/material/MaterialReadiness$Ready;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/material/MaterialReadiness$Ready;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPresentTypes ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/material/MaterialRequirement {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Leducation/cccp/academy/material/MaterialRequirement;
+	public static synthetic fun copy$default (Leducation/cccp/academy/material/MaterialRequirement;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/material/MaterialRequirement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ljava/lang/String;
+	public final fun getExpectedTypes ()Ljava/util/List;
+	public final fun getRemoteUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/moodle/MoodleActivity {
+	public fun <init> (Leducation/cccp/academy/moodle/MoodleActivityType;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Leducation/cccp/academy/moodle/MoodleActivityType;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Leducation/cccp/academy/moodle/MoodleActivityType;Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/moodle/MoodleActivity;
+	public static synthetic fun copy$default (Leducation/cccp/academy/moodle/MoodleActivity;Leducation/cccp/academy/moodle/MoodleActivityType;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/moodle/MoodleActivity;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSourcePath ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getType ()Leducation/cccp/academy/moodle/MoodleActivityType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/moodle/MoodleActivityMapping {
+	public static final field INSTANCE Leducation/cccp/academy/moodle/MoodleActivityMapping;
+	public final fun forMaterial (Leducation/cccp/academy/material/MaterialArtifactType;)Leducation/cccp/academy/moodle/MoodleActivityType;
+}
+
+public final class education/cccp/academy/moodle/MoodleActivityType : java/lang/Enum {
+	public static final field Companion Leducation/cccp/academy/moodle/MoodleActivityType$Companion;
+	public static final field LABEL Leducation/cccp/academy/moodle/MoodleActivityType;
+	public static final field PAGE Leducation/cccp/academy/moodle/MoodleActivityType;
+	public static final field QUIZ Leducation/cccp/academy/moodle/MoodleActivityType;
+	public static final field RESOURCE Leducation/cccp/academy/moodle/MoodleActivityType;
+	public static final field URL Leducation/cccp/academy/moodle/MoodleActivityType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getModuleName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/moodle/MoodleActivityType;
+	public static fun values ()[Leducation/cccp/academy/moodle/MoodleActivityType;
+}
+
+public final class education/cccp/academy/moodle/MoodleActivityType$Companion {
+	public final fun fromModuleName (Ljava/lang/String;)Leducation/cccp/academy/moodle/MoodleActivityType;
+}
+
+public final class education/cccp/academy/moodle/MoodleImportPlan {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Leducation/cccp/academy/moodle/MoodleImportPlan;
+	public static synthetic fun copy$default (Leducation/cccp/academy/moodle/MoodleImportPlan;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/moodle/MoodleImportPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActivityCount ()I
+	public final fun getCourseFormat ()Ljava/lang/String;
+	public final fun getCourseFullName ()Ljava/lang/String;
+	public final fun getCourseShortName ()Ljava/lang/String;
+	public final fun getSections ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/moodle/MoodleIngestionScriptGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/moodle/MoodleIngestionScriptGenerator;
+	public final fun renderApplicator (Leducation/cccp/academy/moodle/MoodleImportPlan;)Ljava/lang/String;
+	public final fun renderEntrypoint ()Ljava/lang/String;
+	public final fun renderPlanJson (Leducation/cccp/academy/moodle/MoodleImportPlan;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/moodle/MoodleMaterial {
+	public fun <init> (Ljava/lang/String;Leducation/cccp/academy/material/MaterialManifest;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Leducation/cccp/academy/material/MaterialManifest;
+	public final fun copy (Ljava/lang/String;Leducation/cccp/academy/material/MaterialManifest;)Leducation/cccp/academy/moodle/MoodleMaterial;
+	public static synthetic fun copy$default (Leducation/cccp/academy/moodle/MoodleMaterial;Ljava/lang/String;Leducation/cccp/academy/material/MaterialManifest;ILjava/lang/Object;)Leducation/cccp/academy/moodle/MoodleMaterial;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifactType ()Leducation/cccp/academy/material/MaterialArtifactType;
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getManifest ()Leducation/cccp/academy/material/MaterialManifest;
+	public final fun getModule ()Ljava/lang/String;
+	public final fun getRelativePath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/moodle/MoodleMaterialReader {
+	public static final field INSTANCE Leducation/cccp/academy/moodle/MoodleMaterialReader;
+	public static final field PIVOT_FILE_NAME Ljava/lang/String;
+	public final fun read (Ljava/io/File;)Ljava/util/List;
+}
+
+public final class education/cccp/academy/moodle/MoodlePlanBuilder {
+	public static final field INSTANCE Leducation/cccp/academy/moodle/MoodlePlanBuilder;
+	public final fun build (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Leducation/cccp/academy/moodle/MoodleImportPlan;
+}
+
+public final class education/cccp/academy/moodle/MoodleSection {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Leducation/cccp/academy/moodle/MoodleSection;
+	public static synthetic fun copy$default (Leducation/cccp/academy/moodle/MoodleSection;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/moodle/MoodleSection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActivities ()Ljava/util/List;
+	public final fun getModule ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/BridgeGuide {
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Leducation/cccp/academy/opencode/BridgeGuide;
+	public static synthetic fun copy$default (Leducation/cccp/academy/opencode/BridgeGuide;Ljava/lang/String;IILjava/lang/Object;)Leducation/cccp/academy/opencode/BridgeGuide;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHost ()Ljava/lang/String;
+	public final fun getPort ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/LearnerGuideGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/opencode/LearnerGuideGenerator;
+	public final fun render (Leducation/cccp/academy/opencode/OpenCodeConfig;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/OpenCodeCatalog {
+	public static final field INSTANCE Leducation/cccp/academy/opencode/OpenCodeCatalog;
+	public static final field PUBLIC_BOROUGHS_ROOT Ljava/lang/String;
+	public final fun exposure (Ljava/lang/String;)Lcontracts/runtime/ToolExposure;
+	public static synthetic fun exposure$default (Leducation/cccp/academy/opencode/OpenCodeCatalog;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/runtime/ToolExposure;
+	public final fun getAllTasks ()Ljava/util/List;
+	public final fun getEnabledPlugins ()Ljava/util/List;
+	public final fun getPlugins ()Ljava/util/List;
+	public final fun tasksFor (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class education/cccp/academy/opencode/OpenCodeConfig {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Leducation/cccp/academy/opencode/BridgeGuide;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Leducation/cccp/academy/opencode/BridgeGuide;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/runtime/LlmProviderKind;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Leducation/cccp/academy/opencode/BridgeGuide;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Leducation/cccp/academy/opencode/BridgeGuide;Z)Leducation/cccp/academy/opencode/OpenCodeConfig;
+	public static synthetic fun copy$default (Leducation/cccp/academy/opencode/OpenCodeConfig;Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Leducation/cccp/academy/opencode/BridgeGuide;ZILjava/lang/Object;)Leducation/cccp/academy/opencode/OpenCodeConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKeyEnvVar ()Ljava/lang/String;
+	public final fun getBridge ()Leducation/cccp/academy/opencode/BridgeGuide;
+	public final fun getLocalRuntimeEnabled ()Z
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getProvider ()Lcontracts/runtime/LlmProviderKind;
+	public final fun getProviderUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/OpenCodeConfigGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/opencode/OpenCodeConfigGenerator;
+	public final fun render (Leducation/cccp/academy/opencode/OpenCodeConfig;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/OpenCodePlugin {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Leducation/cccp/academy/opencode/OpenCodePlugin;
+	public static synthetic fun copy$default (Leducation/cccp/academy/opencode/OpenCodePlugin;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/opencode/OpenCodePlugin;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getTasks ()Ljava/util/List;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/OpenCodeToolFile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/opencode/OpenCodeToolFile;
+	public static synthetic fun copy$default (Leducation/cccp/academy/opencode/OpenCodeToolFile;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/opencode/OpenCodeToolFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getRelativePath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/OpenCodeToolGenerator {
+	public static final field FILE_NAME Ljava/lang/String;
+	public static final field INSTANCE Leducation/cccp/academy/opencode/OpenCodeToolGenerator;
+	public static final field TOOLS_DIRECTORY Ljava/lang/String;
+	public final fun exportName (Ljava/lang/String;)Ljava/lang/String;
+	public final fun renderAll (Ljava/util/List;)Leducation/cccp/academy/opencode/OpenCodeToolFile;
+}
+
+public final class education/cccp/academy/opencode/WorkflowGuideGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/opencode/WorkflowGuideGenerator;
+	public final fun render (Ljava/util/List;)Ljava/lang/String;
+	public static synthetic fun render$default (Leducation/cccp/academy/opencode/WorkflowGuideGenerator;Ljava/util/List;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/opencode/WorkspaceDockerfileGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/opencode/WorkspaceDockerfileGenerator;
+	public final fun render ()Ljava/lang/String;
+	public final fun render (Leducation/cccp/academy/opencode/OpenCodeConfig;)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/workstation/LearnerWorkstationManifest {
+	public static final field Companion Leducation/cccp/academy/workstation/LearnerWorkstationManifest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leducation/cccp/academy/workstation/WorkstationProfile;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Leducation/cccp/academy/workstation/WorkstationProfile;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leducation/cccp/academy/workstation/WorkstationProfile;Ljava/util/List;)Leducation/cccp/academy/workstation/LearnerWorkstationManifest;
+	public static synthetic fun copy$default (Leducation/cccp/academy/workstation/LearnerWorkstationManifest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leducation/cccp/academy/workstation/WorkstationProfile;Ljava/util/List;ILjava/lang/Object;)Leducation/cccp/academy/workstation/LearnerWorkstationManifest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcademyVersion ()Ljava/lang/String;
+	public final fun getFiles ()Ljava/util/List;
+	public final fun getModuleId ()Ljava/lang/String;
+	public final fun getModuleVersion ()Ljava/lang/String;
+	public final fun getProfile ()Leducation/cccp/academy/workstation/WorkstationProfile;
+	public final fun getWorkstationVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/workstation/LearnerWorkstationManifest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/workstation/LearnerWorkstationManifest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/workstation/LearnerWorkstationManifest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/workstation/LearnerWorkstationManifest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/workstation/LearnerWorkstationManifest$Companion {
+	public final fun of (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leducation/cccp/academy/workstation/WorkstationProfile;Ljava/util/List;)Leducation/cccp/academy/workstation/LearnerWorkstationManifest;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/workstation/ResolvedWorkstationLlm {
+	public fun <init> (Leducation/cccp/academy/workstation/WorkstationProfile;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;Z)V
+	public final fun component1 ()Leducation/cccp/academy/workstation/WorkstationProfile;
+	public final fun component2 ()Lcontracts/runtime/LlmProviderKind;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun copy (Leducation/cccp/academy/workstation/WorkstationProfile;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;Z)Leducation/cccp/academy/workstation/ResolvedWorkstationLlm;
+	public static synthetic fun copy$default (Leducation/cccp/academy/workstation/ResolvedWorkstationLlm;Leducation/cccp/academy/workstation/WorkstationProfile;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Leducation/cccp/academy/workstation/ResolvedWorkstationLlm;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKeyEnvVar ()Ljava/lang/String;
+	public final fun getOllamaEnabled ()Z
+	public final fun getProfile ()Leducation/cccp/academy/workstation/WorkstationProfile;
+	public final fun getProvider ()Lcontracts/runtime/LlmProviderKind;
+	public final fun getProviderUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/workstation/WorkstationFile {
+	public static final field Companion Leducation/cccp/academy/workstation/WorkstationFile$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;J)Leducation/cccp/academy/workstation/WorkstationFile;
+	public static synthetic fun copy$default (Leducation/cccp/academy/workstation/WorkstationFile;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Leducation/cccp/academy/workstation/WorkstationFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class education/cccp/academy/workstation/WorkstationFile$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leducation/cccp/academy/workstation/WorkstationFile$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leducation/cccp/academy/workstation/WorkstationFile;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leducation/cccp/academy/workstation/WorkstationFile;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class education/cccp/academy/workstation/WorkstationFile$Companion {
+	public final fun of (Ljava/lang/String;[B)Leducation/cccp/academy/workstation/WorkstationFile;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public final fun sha256 ([B)Ljava/lang/String;
+}
+
+public final class education/cccp/academy/workstation/WorkstationProfile : java/lang/Enum {
+	public static final field CLOUD_BYOK Leducation/cccp/academy/workstation/WorkstationProfile;
+	public static final field LOCAL_OLLAMA Leducation/cccp/academy/workstation/WorkstationProfile;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leducation/cccp/academy/workstation/WorkstationProfile;
+	public static fun values ()[Leducation/cccp/academy/workstation/WorkstationProfile;
+}
+
+public final class education/cccp/academy/workstation/WorkstationProfileResolver {
+	public static final field INSTANCE Leducation/cccp/academy/workstation/WorkstationProfileResolver;
+	public static final field LOCAL_OLLAMA_URL Ljava/lang/String;
+	public final fun resolve (Leducation/cccp/academy/workstation/WorkstationProfile;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/workstation/ResolvedWorkstationLlm;
+}
+
+public final class education/cccp/academy/workstation/WorkstationProjectFile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Leducation/cccp/academy/workstation/WorkstationProjectFile;
+	public static synthetic fun copy$default (Leducation/cccp/academy/workstation/WorkstationProjectFile;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Leducation/cccp/academy/workstation/WorkstationProjectFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getRelativePath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class education/cccp/academy/workstation/WorkstationProjectGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/workstation/WorkstationProjectGenerator;
+	public final fun render (Ljava/util/List;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun render$default (Leducation/cccp/academy/workstation/WorkstationProjectGenerator;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class education/cccp/academy/workstation/WorkstationReadmeGenerator {
+	public static final field INSTANCE Leducation/cccp/academy/workstation/WorkstationReadmeGenerator;
+	public final fun render (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leducation/cccp/academy/workstation/WorkstationProfile;Ljava/util/List;)Ljava/lang/String;
+}
+

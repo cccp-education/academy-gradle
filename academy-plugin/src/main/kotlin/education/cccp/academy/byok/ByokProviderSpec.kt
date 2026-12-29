@@ -23,7 +23,7 @@ package education.cccp.academy.byok
  * @property apiKeyEnvVar name of the environment variable holding the key
  *   (null means "no key: embedded local runtime")
  */
-data class ByokProviderSpec(
+public data class ByokProviderSpec(
     val id: String,
     val npm: String,
     val displayName: String,

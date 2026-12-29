@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit
  * Every command runs with a timeout and swallows failures into the fact `false`:
  * a missing tool is a fact, not a crash — the decider turns facts into a verdict.
  */
-class HostEnvironmentProbe(
+public class HostEnvironmentProbe(
     private val commandTimeoutSeconds: Long = 5,
 ) : EnvironmentProbe {
     override fun observe(): EnvironmentFacts {

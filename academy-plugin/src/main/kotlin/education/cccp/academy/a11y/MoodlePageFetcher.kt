@@ -8,6 +8,6 @@ package education.cccp.academy.a11y
  * only place where the audit touches the network, so the task is testable with
  * a fake.
  */
-fun interface MoodlePageFetcher {
-    fun fetch(url: String): String?
+public fun interface MoodlePageFetcher {
+    public fun fetch(url: String): String?
 }

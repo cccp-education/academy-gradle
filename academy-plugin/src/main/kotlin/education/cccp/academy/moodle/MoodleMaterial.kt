@@ -1,5 +1,6 @@
 package education.cccp.academy.moodle
 
+import education.cccp.academy.material.MaterialArtifactType
 import education.cccp.academy.material.MaterialManifest
 
 /**
@@ -15,7 +16,7 @@ import education.cccp.academy.material.MaterialManifest
  *   `/` separators (never blank)
  * @property manifest the parsed EPIC K pivot carrying the producer type
  */
-data class MoodleMaterial(
+public data class MoodleMaterial(
     val relativePath: String,
     val manifest: MaterialManifest,
 ) {
@@ -27,7 +28,7 @@ data class MoodleMaterial(
     val fileName: String get() = relativePath.substringAfterLast('/')
 
     /** The artifact type the producer declared, or `null` when unknown. */
-    val artifactType get() = manifest.type
+    val artifactType: MaterialArtifactType? get() = manifest.type
 
     /**
      * The directory segment naming the module, for `SPD` material laid out as

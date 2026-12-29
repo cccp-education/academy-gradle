@@ -9,9 +9,9 @@ package education.cccp.academy.material
  * successful report. A `Ready`/`Incomplete` split lets the task decide whether
  * to fail, without the domain knowing anything about Gradle.
  */
-sealed interface MaterialReadiness {
+public sealed interface MaterialReadiness {
     /** At least one manifest is present and every declared expectation is met. */
-    data class Ready(
+    public data class Ready(
         val presentTypes: List<MaterialArtifactType>,
     ) : MaterialReadiness
 
@@ -22,11 +22,11 @@ sealed interface MaterialReadiness {
      * @property outdated true when a present artifact carries a version
      *   diverging from the required one
      */
-    data class Incomplete(
+    public data class Incomplete(
         val missingTypes: List<MaterialArtifactType>,
         val outdated: Boolean,
     ) : MaterialReadiness
 
     /** No manifest at all — the material has not been pulled yet. */
-    data object Empty : MaterialReadiness
+    public data object Empty : MaterialReadiness
 }

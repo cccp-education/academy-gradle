@@ -12,9 +12,9 @@ package education.cccp.academy.a11y
  * report always carries the limits no machine audit can lift: the usage test
  * with a concerned person and the opencode terminal.
  */
-object AcademyA11yAcceptance {
+public object AcademyA11yAcceptance {
     /** Limits that no machine audit can lift, always present in the report. */
-    val LIMITS =
+    public val LIMITS: List<String> =
         listOf(
             "The acceptance is a machine audit; a usage test with a concerned person is required before " +
                 "claiming accessibility (GBL-011)",
@@ -22,7 +22,7 @@ object AcademyA11yAcceptance {
         )
 
     /** Aggregates the two layer reports into the box acceptance report. */
-    fun accept(
+    public fun accept(
         material: MaterialA11yReport?,
         moodle: MaterialA11yReport?,
     ): AcademyA11yReport {

@@ -15,8 +15,8 @@ import education.cccp.academy.opencode.OpenCodeToolGenerator
  * This is the v1 README (US-3 will enrich it); it is already enough for a
  * learner to start and for support to diagnose the common blockers.
  */
-object WorkstationReadmeGenerator {
-    fun render(
+public object WorkstationReadmeGenerator {
+    public fun render(
         applicationName: String,
         moduleId: String,
         moduleVersion: String,

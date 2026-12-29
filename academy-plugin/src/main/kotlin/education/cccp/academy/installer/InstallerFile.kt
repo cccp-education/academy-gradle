@@ -7,7 +7,7 @@ package education.cccp.academy.installer
  * @property relativePath script file name inside the platform directory
  * @property content rendered script text
  */
-data class InstallerFile(
+public data class InstallerFile(
     val relativePath: String,
     val content: String,
 )

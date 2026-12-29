@@ -8,7 +8,7 @@ package education.cccp.academy.opencode
  * @property host bind address shown to the learner
  * @property port bind port shown to the learner
  */
-data class BridgeGuide(
+public data class BridgeGuide(
     val host: String,
     val port: Int,
 ) {

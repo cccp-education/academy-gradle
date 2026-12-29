@@ -14,8 +14,8 @@ import education.cccp.academy.material.MaterialArtifactType
  *
  * @property moduleName the Moodle module directory / activity type name
  */
-enum class MoodleActivityType(
-    val moduleName: String,
+public enum class MoodleActivityType(
+    public val moduleName: String,
 ) {
     LABEL("label"),
     PAGE("page"),
@@ -24,9 +24,9 @@ enum class MoodleActivityType(
     URL("url"),
     ;
 
-    companion object {
+    public companion object {
         /** The activity matching [moduleName] exactly, or `null` when unknown. */
-        fun fromModuleName(raw: String): MoodleActivityType? = entries.firstOrNull { it.moduleName.equals(raw.trim(), ignoreCase = true) }
+        public fun fromModuleName(raw: String): MoodleActivityType? = entries.firstOrNull { it.moduleName.equals(raw.trim(), ignoreCase = true) }
     }
 }
 
@@ -46,9 +46,9 @@ enum class MoodleActivityType(
  *  - `DOCUMENT` — the learner document (PDF/EPUB) is a downloadable resource
  *  - `SLIDES` / `CAPSULE` — an external artifact the learner opens, so a link
  */
-object MoodleActivityMapping {
+public object MoodleActivityMapping {
     /** The Moodle activity that presents [type]. */
-    fun forMaterial(type: MaterialArtifactType): MoodleActivityType =
+    public fun forMaterial(type: MaterialArtifactType): MoodleActivityType =
         when (type) {
             MaterialArtifactType.SPG -> MoodleActivityType.LABEL
             MaterialArtifactType.SPD -> MoodleActivityType.PAGE

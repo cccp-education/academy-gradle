@@ -32,23 +32,23 @@ import org.gradle.work.DisableCachingByDefault
  * declared and the material does not satisfy it.
  */
 @DisableCachingByDefault(because = "Reads the learner material directory, which lives outside the build cache (ACADEMY-4-2)")
-abstract class InspectTrainingMaterialTask : DefaultTask() {
+public abstract class InspectTrainingMaterialTask : DefaultTask() {
     /** Declared remote of the versioned material — blank means "no requirement". */
     @get:Input
-    abstract val materialRemoteUrl: Property<String>
+    public abstract val materialRemoteUrl: Property<String>
 
     /** Expected material version, blank when the learner accepts any version. */
     @get:Optional
     @get:Input
-    abstract val materialCurrentVersion: Property<String>
+    public abstract val materialCurrentVersion: Property<String>
 
     /** Artifact types the requirement expects. */
     @get:Input
-    abstract val materialExpectedTypes: ListProperty<MaterialArtifactType>
+    public abstract val materialExpectedTypes: ListProperty<MaterialArtifactType>
 
     /** Directory holding the pulled material and its EPIC K pivots. */
     @get:Internal
-    abstract val materialDir: DirectoryProperty
+    public abstract val materialDir: DirectoryProperty
 
     init {
         group = "academy"
@@ -56,7 +56,7 @@ abstract class InspectTrainingMaterialTask : DefaultTask() {
     }
 
     @TaskAction
-    fun inspectMaterial() {
+    public fun inspectMaterial() {
         val requirement = requirement()
         val readiness = inspect()
         when (readiness) {
@@ -86,10 +86,10 @@ abstract class InspectTrainingMaterialTask : DefaultTask() {
      * names the artifacts it needs has declared a requirement even before it
      * pins the remote, so the verification must not silently ignore it.
      */
-    fun hasRequirement(): Boolean = materialRemoteUrl.get().isNotBlank() || materialExpectedTypes.get().isNotEmpty()
+    public fun hasRequirement(): Boolean = materialRemoteUrl.get().isNotBlank() || materialExpectedTypes.get().isNotEmpty()
 
     /** The resolved, pure requirement — testable without running the task. */
-    fun requirement(): MaterialRequirement =
+    public fun requirement(): MaterialRequirement =
         MaterialRequirement(
             remoteUrl = materialRemoteUrl.get().ifBlank { "unset" },
             currentVersion = materialCurrentVersion.get().ifBlank { null },
@@ -100,7 +100,7 @@ abstract class InspectTrainingMaterialTask : DefaultTask() {
      * Reads every `*.json` manifest under [materialDir] and computes the verdict.
      * Unreadable files are skipped — the parser never decides, the verdict does.
      */
-    fun inspect(): MaterialReadiness {
+    public fun inspect(): MaterialReadiness {
         val dir = materialDir.get().asFile
         val manifests: List<MaterialManifest> =
             if (dir.isDirectory) {

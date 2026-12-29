@@ -19,30 +19,30 @@ import org.gradle.work.DisableCachingByDefault
  * **local only** (`AGENT.adoc`: no VPS, single-user build artefact).
  */
 @DisableCachingByDefault(because = "Interactive daemon — binds a port and blocks, non-cacheable (ACADEMY-8-2)")
-abstract class ServeWebhookBridgeTask : DefaultTask() {
+public abstract class ServeWebhookBridgeTask : DefaultTask() {
     /** Opt-in switch — mirrors `academyInstaller.bridgeEnabled`. */
     @get:Input
-    abstract val bridgeEnabled: Property<Boolean>
+    public abstract val bridgeEnabled: Property<Boolean>
 
     /** Bind address, defaulting to loopback. */
     @get:Input
-    abstract val bridgeHost: Property<String>
+    public abstract val bridgeHost: Property<String>
 
     /** Bind port. */
     @get:Input
-    abstract val bridgePort: Property<Int>
+    public abstract val bridgePort: Property<Int>
 
     /** Resolved provider id reported by the health probe (descriptive only). */
     @get:Input
-    abstract val providerId: Property<String>
+    public abstract val providerId: Property<String>
 
     /** Resolved model reported by the health probe (descriptive only). */
     @get:Input
-    abstract val model: Property<String>
+    public abstract val model: Property<String>
 
     /** Test seam: overrides the blocking server launcher (mirror codex `storeOverride`). */
     @get:Internal
-    abstract val serverLauncher: Property<(BridgeServerConfig) -> Unit>
+    public abstract val serverLauncher: Property<(BridgeServerConfig) -> Unit>
 
     init {
         group = "academy"
@@ -52,7 +52,7 @@ abstract class ServeWebhookBridgeTask : DefaultTask() {
     }
 
     @TaskAction
-    fun serve() {
+    public fun serve() {
         val config = config()
         logger.lifecycle("[academy] bridge listening on http://${config.host}:${config.port}")
         logger.lifecycle("[academy] routes: ${ByokBridgeSupport.describeRoutes()}")
@@ -61,7 +61,7 @@ abstract class ServeWebhookBridgeTask : DefaultTask() {
     }
 
     /** The resolved, pure bridge configuration (testable without a server). */
-    fun config(): BridgeServerConfig =
+    public fun config(): BridgeServerConfig =
         BridgeServerConfig(
             host = bridgeHost.get(),
             port = bridgePort.get(),

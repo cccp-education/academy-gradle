@@ -1,7 +1,20 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
 :session: 045
 :date: 2026-12-29
-:etat: ✅ S-044 — CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue 0.0.268) ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+:etat: ✅ S-045 — CNV-21-4 : convention `quality` (explicit API, ABI, locking) ; gates locales VERTS ; aucune publication.
+
+== Session 045 — CNV-21-4 adoption convention `quality`
+
+* `id("education.cccp.build.quality")` (conventions `0.0.57`) dans
+  `academy-plugin/build.gradle.kts`.
+* API explicite stricte : 347 diagnostics traités sur 74 fichiers `main`
+  (329 `public`, 18 types explicites). 0 warning sous `allWarningsAsErrors`.
+* `api/academy-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile`
+  générés et versionnés.
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` /
+  `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS. Aucun test
+  local. Aucun bump/publication/tag. Surface consommateur **non**.
+  Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.
 
 == Session 044 — CNV-21-4 rollout settings plugin `build.workspace`
 

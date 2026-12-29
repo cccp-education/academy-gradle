@@ -9,6 +9,9 @@ plugins {
     id("education.cccp.build.functional-test")
     // CNV-19.2 — focused Cucumber runners registered by the convention.
     id("education.cccp.build.cucumber")
+    // CNV-21-4 — frozen quality convention: allWarningsAsErrors, explicit API
+    // strict, Kotlin ABI validation and dependency locking.
+    id("education.cccp.build.quality")
 }
 
 group = "education.cccp"

@@ -42,7 +42,7 @@ import education.cccp.academy.opencode.OpenCodeConfig
  *   `null` when no material was read — the installer then stages a degraded,
  *   empty plan that injects nothing (ACADEMY-11-4)
  */
-data class InstallerPlatform(
+public data class InstallerPlatform(
     val os: TargetOs,
     val applicationName: String,
     val applicationVersion: String,
@@ -96,13 +96,13 @@ data class InstallerPlatform(
      * tag spelling. Without a digest the reference is returned unchanged, which
      * keeps the generated scaffold byte-identical (backward compatibility).
      */
-    fun image(reference: String): String {
+    public fun image(reference: String): String {
         val digest = imageDigests[reference] ?: imageDigests["$reference:latest"]
         return if (digest.isNullOrBlank()) reference else "$reference@$digest"
     }
 
     /** Resolved opencode exposure configuration (ACADEMY-5, BYOK ACADEMY-7, bridge ACADEMY-8). */
-    fun openCodeConfig(): OpenCodeConfig =
+    public fun openCodeConfig(): OpenCodeConfig =
         OpenCodeConfig(
             providerUrl = openCodeProviderUrl,
             model = openCodeModel,

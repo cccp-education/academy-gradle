@@ -15,7 +15,7 @@ package education.cccp.academy.moodle
  * @property courseFormat the Moodle course format, `topics` by default
  * @property sections the ordered sections and their activities
  */
-data class MoodleImportPlan(
+public data class MoodleImportPlan(
     val courseShortName: String,
     val courseFullName: String,
     val courseFormat: String = "topics",

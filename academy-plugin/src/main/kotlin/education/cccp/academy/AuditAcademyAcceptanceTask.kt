@@ -30,30 +30,30 @@ import java.io.File
  * unless `acceptanceStrict`, which fails on any `ERROR` finding of any layer.
  */
 @DisableCachingByDefault(because = "Aggregates report files and carries a strict side effect (ACADEMY-15)")
-abstract class AuditAcademyAcceptanceTask : DefaultTask() {
+public abstract class AuditAcademyAcceptanceTask : DefaultTask() {
     /** Opt-in switch — mirrors `academyInstaller.acceptanceEnabled`. */
     @get:Input
-    abstract val acceptanceEnabled: Property<Boolean>
+    public abstract val acceptanceEnabled: Property<Boolean>
 
     /** When true, any `ERROR` finding of any layer fails the build (default: advisory). */
     @get:Input
-    abstract val acceptanceStrict: Property<Boolean>
+    public abstract val acceptanceStrict: Property<Boolean>
 
     /** Material audit report(s). Tolerant: absent means the material layer is unverified. */
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val materialReports: ConfigurableFileCollection
+    public abstract val materialReports: ConfigurableFileCollection
 
     /** Moodle audit report(s). Tolerant: absent means the Moodle layer is unverified. */
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val moodleReports: ConfigurableFileCollection
+    public abstract val moodleReports: ConfigurableFileCollection
 
     /** The acceptance report written next to the audits. */
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     init {
         group = "academy"
@@ -61,7 +61,7 @@ abstract class AuditAcademyAcceptanceTask : DefaultTask() {
     }
 
     @TaskAction
-    fun audit() {
+    public fun audit() {
         if (!acceptanceEnabled.get()) return
         val material = parseFirst(materialReports.files)
         val moodle = parseFirst(moodleReports.files)

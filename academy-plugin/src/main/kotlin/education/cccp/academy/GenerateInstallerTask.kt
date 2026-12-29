@@ -33,14 +33,14 @@ import java.io.File
  * here; the rendering logic stays in the domain, unit-testable without Gradle.
  */
 @DisableCachingByDefault(because = "Script scaffolds re-render each run; up-to-date checks are enough (ACADEMY-1-1)")
-abstract class GenerateInstallerTask : DefaultTask() {
+public abstract class GenerateInstallerTask : DefaultTask() {
     /** Target platform produced by this task instance (LINUX/WINDOWS/MACOS). */
     @get:Input
-    abstract val targetOs: Property<TargetOs>
+    public abstract val targetOs: Property<TargetOs>
 
     /** The `academyInstaller` extension — read through [Internal] to keep wiring lazy. */
     @get:Internal
-    abstract val installerExtension: Property<AcademyInstallerExtension>
+    public abstract val installerExtension: Property<AcademyInstallerExtension>
 
     /**
      * The pulled material tree staged into the installer when injection is on
@@ -51,7 +51,7 @@ abstract class GenerateInstallerTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val moodleMaterialFiles: ConfigurableFileCollection
+    public abstract val moodleMaterialFiles: ConfigurableFileCollection
 
     /**
      * ACADEMY-14 — optional offline bundle manifest. Tolerant input (pattern
@@ -62,14 +62,14 @@ abstract class GenerateInstallerTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val offlineManifestFiles: ConfigurableFileCollection
+    public abstract val offlineManifestFiles: ConfigurableFileCollection
 
     /** Base output directory; the platform subdirectory is `<dirName>` on top. */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val extension = installerExtension.get()
         val resolvedLlm =
             WorkstationProfileResolver.resolve(

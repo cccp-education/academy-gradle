@@ -29,9 +29,9 @@ import education.cccp.academy.workstation.WorkstationProjectGenerator
  *    [InstallerPlatform.composeEnabled]; the opencode workspace service and
  *    its `opencode.json` are deferred (TODO ACADEMY-5 — image not published)
  */
-object InstallerScriptGenerator {
+public object InstallerScriptGenerator {
     /** Renders the single installer script for the given platform. */
-    fun render(platform: InstallerPlatform): List<InstallerFile> {
+    public fun render(platform: InstallerPlatform): List<InstallerFile> {
         val content =
             when (platform.os) {
                 TargetOs.LINUX, TargetOs.MACOS -> unixScript(platform)

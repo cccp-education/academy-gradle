@@ -10,10 +10,10 @@ import education.cccp.academy.byok.ByokProviderCatalog
  *
  * No credential ever crosses here — only the provider **id** (never its key).
  */
-object ByokBridgeSupport {
+public object ByokBridgeSupport {
     /** The opencode provider id for [kind] (e.g. `ollama`, `google`). */
-    fun providerIdFor(kind: LlmProviderKind): String = ByokProviderCatalog.specFor(kind).id
+    public fun providerIdFor(kind: LlmProviderKind): String = ByokProviderCatalog.specFor(kind).id
 
     /** The route list as a single log line, read from [BridgeRoutes] (single source). */
-    fun describeRoutes(): String = BridgeRoutes.routes.joinToString(", ") { "${it.method} ${it.path}" }
+    public fun describeRoutes(): String = BridgeRoutes.routes.joinToString(", ") { "${it.method} ${it.path}" }
 }

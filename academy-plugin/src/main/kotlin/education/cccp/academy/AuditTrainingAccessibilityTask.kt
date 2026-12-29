@@ -29,24 +29,24 @@ import java.io.File
  * a crash (the resource is generated before the learner pulls).
  */
 @DisableCachingByDefault(because = "Reads the learner material directory, which lives outside the build cache (ACADEMY-15)")
-abstract class AuditTrainingAccessibilityTask : DefaultTask() {
+public abstract class AuditTrainingAccessibilityTask : DefaultTask() {
     /** Opt-in switch — mirrors `academyInstaller.a11yAuditEnabled`. */
     @get:Input
-    abstract val a11yAuditEnabled: Property<Boolean>
+    public abstract val a11yAuditEnabled: Property<Boolean>
 
     /** When true, an `ERROR` finding fails the build (default: advisory). */
     @get:Input
-    abstract val a11yStrict: Property<Boolean>
+    public abstract val a11yStrict: Property<Boolean>
 
     /** Directory holding the pulled material. Tolerant: absent means `MISSING`. */
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val materialFiles: ConfigurableFileCollection
+    public abstract val materialFiles: ConfigurableFileCollection
 
     /** The report written next to the audit. */
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     init {
         group = "academy"
@@ -54,7 +54,7 @@ abstract class AuditTrainingAccessibilityTask : DefaultTask() {
     }
 
     @TaskAction
-    fun audit() {
+    public fun audit() {
         if (!a11yAuditEnabled.get()) return
         val materialDir: File? = materialFiles.files.firstOrNull { it.isDirectory }
         val report = MaterialA11yAuditor.audit(materialDir)

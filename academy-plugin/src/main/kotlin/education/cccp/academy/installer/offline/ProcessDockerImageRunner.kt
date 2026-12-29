@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit
  * A missing Docker binary, a timeout and a non-zero exit are all reported as a
  * result (exit `-1` or the real code), never as a crash: the caller decides.
  */
-class ProcessDockerImageRunner(
+public class ProcessDockerImageRunner(
     private val timeoutSeconds: Long = 900,
 ) : DockerImageRunner {
     override fun run(command: List<String>): DockerRunResult =

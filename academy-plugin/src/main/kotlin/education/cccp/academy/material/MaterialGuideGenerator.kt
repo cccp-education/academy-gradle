@@ -15,9 +15,9 @@ package education.cccp.academy.material
  * citing a precedent") bug class. The guide documents the mechanism, never an
  * absent binary.
  */
-object MaterialGuideGenerator {
+public object MaterialGuideGenerator {
     /** Renders the material guide for [requirement]. */
-    fun render(requirement: MaterialRequirement): String =
+    public fun render(requirement: MaterialRequirement): String =
         buildString {
             appendLine("# Academy Training Material")
             appendLine()

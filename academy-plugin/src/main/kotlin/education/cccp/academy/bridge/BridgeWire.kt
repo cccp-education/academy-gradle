@@ -14,14 +14,14 @@ import kotlinx.serialization.Serializable
  * keeping the shared contract untouched for every other borough.
  */
 @Serializable
-data class SessionRequest(
+public data class SessionRequest(
     val prompt: String,
     val maxActions: Int = 10,
     val model: String? = null,
 )
 
 /** Inbound [SessionRequest] mapped to the N0 [SessionPrompt]. */
-fun SessionRequest.toSessionPrompt(): SessionPrompt =
+public fun SessionRequest.toSessionPrompt(): SessionPrompt =
     SessionPrompt(
         prompt = prompt,
         maxActions = maxActions,
@@ -30,7 +30,7 @@ fun SessionRequest.toSessionPrompt(): SessionPrompt =
 
 /** The bridge's acknowledgement of a routed prompt — never an LLM answer. */
 @Serializable
-data class BridgeAck(
+public data class BridgeAck(
     val sessionId: String,
     val output: String,
     val status: String,

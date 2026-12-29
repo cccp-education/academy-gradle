@@ -12,8 +12,8 @@ package education.cccp.academy.opencode
  * (`cccp_<borough>`) and the exact Gradle tasks, read from the catalog, so the
  * documentation can never invent a command (S-007 lesson).
  */
-object WorkflowGuideGenerator {
-    fun render(plugins: List<OpenCodePlugin> = OpenCodeCatalog.plugins): String {
+public object WorkflowGuideGenerator {
+    public fun render(plugins: List<OpenCodePlugin> = OpenCodeCatalog.plugins): String {
         val enabled = plugins.filter { it.version.isNotBlank() }
 
         fun tool(id: String): String = enabled.firstOrNull { it.id == id }?.let { "cccp_${OpenCodeToolGenerator.exportName(it.id)}" } ?: "(not enabled)"

@@ -13,7 +13,7 @@ import kotlinx.serialization.json.Json
  * acceptance instead of being silently absent.
  */
 @Serializable
-data class A11yLayerReport(
+public data class A11yLayerReport(
     val layer: String,
     val readiness: A11yReadiness,
     val findings: List<A11yFinding> = emptyList(),
@@ -29,22 +29,22 @@ data class A11yLayerReport(
  * without it (GBL-011 acceptance rule).
  */
 @Serializable
-data class AcademyA11yReport(
+public data class AcademyA11yReport(
     val version: Int = 1,
     val standard: A11yStandard = A11yStandard.WCAG_21_AA,
     val readiness: A11yReadiness,
     val layers: List<A11yLayerReport> = emptyList(),
     val limits: List<String> = emptyList(),
 ) {
-    companion object {
+    public companion object {
         private val json =
             Json {
                 prettyPrint = true
                 ignoreUnknownKeys = true
             }
 
-        fun toJson(report: AcademyA11yReport): String = json.encodeToString(report)
+        public fun toJson(report: AcademyA11yReport): String = json.encodeToString(report)
 
-        fun fromJson(text: String): AcademyA11yReport = json.decodeFromString(text)
+        public fun fromJson(text: String): AcademyA11yReport = json.decodeFromString(text)
     }
 }

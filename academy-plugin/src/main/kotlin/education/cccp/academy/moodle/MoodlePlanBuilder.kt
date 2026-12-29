@@ -20,9 +20,9 @@ import education.cccp.academy.material.MaterialArtifactType
  *
  * @see MoodleImportPlan
  */
-object MoodlePlanBuilder {
+public object MoodlePlanBuilder {
     /** Builds the plan for [shortName]/[fullName] from the [material] list. */
-    fun build(
+    public fun build(
         shortName: String,
         fullName: String,
         material: List<MoodleMaterial>,

@@ -21,7 +21,7 @@ import education.cccp.academy.byok.ByokProviderCatalog
  * @property apiKeyEnvVar the environment variable **name**, never a value
  * @property ollamaEnabled whether the compose scaffold embeds the local runtime
  */
-data class ResolvedWorkstationLlm(
+public data class ResolvedWorkstationLlm(
     val profile: WorkstationProfile,
     val provider: LlmProviderKind,
     val providerUrl: String,
@@ -45,11 +45,11 @@ data class ResolvedWorkstationLlm(
  * local runtime. The `url` is only meaningful for `OLLAMA_LOCAL`/`CUSTOM`;
  * official packages (Gemini, Hugging Face) carry their own endpoint.
  */
-object WorkstationProfileResolver {
+public object WorkstationProfileResolver {
     /** The embedded-runtime endpoint (ACADEMY-5 default). */
-    const val LOCAL_OLLAMA_URL: String = "http://ollama:11434/v1"
+    public const val LOCAL_OLLAMA_URL: String = "http://ollama:11434/v1"
 
-    fun resolve(
+    public fun resolve(
         profile: WorkstationProfile,
         configuredProvider: LlmProviderKind,
         configuredProviderUrl: String,

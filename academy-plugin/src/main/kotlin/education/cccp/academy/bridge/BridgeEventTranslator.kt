@@ -13,7 +13,7 @@ import java.util.UUID
  * from `randomUUID`, so replaying the same event always yields the same session
  * (idempotent, testable, safe for at-least-once delivery).
  */
-object BridgeEventTranslator {
+public object BridgeEventTranslator {
     /**
      * Translates [event] into the session prompt the formation runtime consumes.
      *
@@ -22,7 +22,7 @@ object BridgeEventTranslator {
      * has no free-form map, so the key/value detail rides the eager-rules slot
      * (never invented context when the payload is empty).
      */
-    fun toSessionPrompt(event: MoodleEvent): SessionPrompt =
+    public fun toSessionPrompt(event: MoodleEvent): SessionPrompt =
         SessionPrompt(
             sessionId = stableSessionId(event),
             prompt = buildPrompt(event),

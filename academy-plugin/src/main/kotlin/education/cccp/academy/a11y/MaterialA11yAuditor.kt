@@ -17,9 +17,9 @@ import java.io.File
  * Verdict: `MISSING` when there is no material, `DEGRADED` when a finding exists,
  * `VERIFIED` otherwise. The gate never invents a check it did not run.
  */
-object MaterialA11yAuditor {
+public object MaterialA11yAuditor {
     /** The limits every report carries, so a reader knows what was not measured. */
-    val LIMITS =
+    public val LIMITS: List<String> =
         listOf(
             "PDF is not PDF/UA; the accessible text deliverable is HTML/EPUB",
             "Interactive Moodle theme checks (JavaScript, focus order, contrast) and the opencode terminal are out of scope of this material audit",
@@ -27,7 +27,7 @@ object MaterialA11yAuditor {
         )
 
     /** Audits [materialDir], or reports `MISSING` when it is absent/empty. */
-    fun audit(materialDir: File?): MaterialA11yReport {
+    public fun audit(materialDir: File?): MaterialA11yReport {
         if (materialDir == null || !materialDir.isDirectory) {
             return MaterialA11yReport(readiness = A11yReadiness.MISSING, limits = LIMITS)
         }

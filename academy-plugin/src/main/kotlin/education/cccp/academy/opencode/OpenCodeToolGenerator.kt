@@ -12,7 +12,7 @@ package education.cccp.academy.opencode
  * @property relativePath path relative to the workspace root
  * @property content rendered TypeScript content
  */
-data class OpenCodeToolFile(
+public data class OpenCodeToolFile(
     val relativePath: String,
     val content: String,
 ) {
@@ -35,12 +35,12 @@ data class OpenCodeToolFile(
  * it only invokes the published Gradle task. The agent keeps the reasoning;
  * the borough keeps the business logic.
  */
-object OpenCodeToolGenerator {
+public object OpenCodeToolGenerator {
     /** Directory opencode scans for project-level custom tools. */
-    const val TOOLS_DIRECTORY: String = ".opencode/tools"
+    public const val TOOLS_DIRECTORY: String = ".opencode/tools"
 
     /** The single generated file (multiple exports = multiple tools). */
-    const val FILE_NAME: String = "cccp.ts"
+    public const val FILE_NAME: String = "cccp.ts"
 
     /**
      * Renders the tool file for every enabled plugin of [plugins].
@@ -48,7 +48,7 @@ object OpenCodeToolGenerator {
      * @throws IllegalArgumentException when no plugin is enabled (a tool file
      *   with no tool would silently expose nothing).
      */
-    fun renderAll(plugins: List<OpenCodePlugin>): OpenCodeToolFile {
+    public fun renderAll(plugins: List<OpenCodePlugin>): OpenCodeToolFile {
         val enabled = plugins.filter { it.version.isNotBlank() }
         require(enabled.isNotEmpty()) { "at least one public plugin must be enabled (non-blank version)" }
 
@@ -88,7 +88,7 @@ object OpenCodeToolGenerator {
      * The exported symbol for a plugin id — the last segment, normalized to a
      * safe TypeScript identifier (`education.cccp.slider` → `slider`).
      */
-    fun exportName(pluginId: String): String =
+    public fun exportName(pluginId: String): String =
         pluginId
             .substringAfterLast('.')
             .replace('-', '_')

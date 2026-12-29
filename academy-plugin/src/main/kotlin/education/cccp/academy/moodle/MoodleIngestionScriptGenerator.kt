@@ -22,7 +22,7 @@ package education.cccp.academy.moodle
  * material directory, so the AsciiDoc body stays opaque to academy
  * (D-ACADEMY-11-4).
  */
-object MoodleIngestionScriptGenerator {
+public object MoodleIngestionScriptGenerator {
     /**
      * Renders the **generic** one-shot entrypoint the compose service
      * `moodle-material` runs (ACADEMY-11-4, D-ACADEMY-11-5).
@@ -46,7 +46,7 @@ object MoodleIngestionScriptGenerator {
      * an explicit message and exits `0` — an installation without material stays
      * byte-identical, never a failure.
      */
-    fun renderEntrypoint(): String =
+    public fun renderEntrypoint(): String =
         buildString {
             appendLine("#!/bin/sh")
             appendLine("# Academy Moodle material injection - generic one-shot entrypoint (ACADEMY-11-4).")
@@ -84,7 +84,7 @@ object MoodleIngestionScriptGenerator {
         }
 
     /** Renders the plan as deterministic, balanced JSON. */
-    fun renderPlanJson(plan: MoodleImportPlan): String =
+    public fun renderPlanJson(plan: MoodleImportPlan): String =
         buildString {
             appendLine("{")
             appendLine("  \"courseShortName\": \"${escape(plan.courseShortName)}\",")
@@ -121,7 +121,7 @@ object MoodleIngestionScriptGenerator {
      * course (verified on the real image, audit S-013), and sections are
      * addressed by position so re-running never duplicates a course.
      */
-    fun renderApplicator(plan: MoodleImportPlan): String =
+    public fun renderApplicator(plan: MoodleImportPlan): String =
         buildString {
             appendLine("#!/bin/sh")
             appendLine("# Academy Moodle material injection - applicator (ACADEMY-11).")

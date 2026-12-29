@@ -10,7 +10,7 @@ package education.cccp.academy.bridge
  * @property path route path, absolute
  * @property description human-readable purpose (never blank)
  */
-data class BridgeRoute(
+public data class BridgeRoute(
     val method: String,
     val path: String,
     val description: String,
@@ -22,9 +22,9 @@ data class BridgeRoute(
     }
 }
 
-object BridgeRoutes {
+public object BridgeRoutes {
     /** The health probe — reports the resolved LLM provider and model. */
-    val HEALTH: BridgeRoute =
+    public val HEALTH: BridgeRoute =
         BridgeRoute(
             method = "GET",
             path = "/health",
@@ -32,7 +32,7 @@ object BridgeRoutes {
         )
 
     /** The inbound LMS event sink — translates an event into a session prompt. */
-    val MOODLE_EVENT: BridgeRoute =
+    public val MOODLE_EVENT: BridgeRoute =
         BridgeRoute(
             method = "POST",
             path = "/events/moodle",
@@ -40,7 +40,7 @@ object BridgeRoutes {
         )
 
     /** The inbound session sink — accepts an N0 session prompt directly. */
-    val SESSION: BridgeRoute =
+    public val SESSION: BridgeRoute =
         BridgeRoute(
             method = "POST",
             path = "/session",
@@ -48,8 +48,8 @@ object BridgeRoutes {
         )
 
     /** Every route, in declaration order (deterministic). */
-    val routes: List<BridgeRoute> = listOf(HEALTH, MOODLE_EVENT, SESSION)
+    public val routes: List<BridgeRoute> = listOf(HEALTH, MOODLE_EVENT, SESSION)
 
     /** The method of [path], or `null` when the route is unknown. */
-    fun methodFor(path: String): String? = routes.firstOrNull { it.path == path }?.method
+    public fun methodFor(path: String): String? = routes.firstOrNull { it.path == path }?.method
 }

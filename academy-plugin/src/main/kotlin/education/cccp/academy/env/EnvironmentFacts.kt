@@ -14,7 +14,7 @@ package education.cccp.academy.env
  * @param wsl2Present true when WSL2 is available (Windows only, ignored elsewhere)
  * @param admin true when the installer runs with administrator rights
  */
-data class EnvironmentFacts(
+public data class EnvironmentFacts(
     val os: HostOs,
     val dockerEngineReady: Boolean,
     val wsl2Present: Boolean,

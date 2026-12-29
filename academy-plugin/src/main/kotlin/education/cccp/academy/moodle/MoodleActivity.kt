@@ -13,7 +13,7 @@ package education.cccp.academy.moodle
  *   name (never invented from content)
  * @property sourcePath artifact path relative to the material root
  */
-data class MoodleActivity(
+public data class MoodleActivity(
     val type: MoodleActivityType,
     val title: String,
     val sourcePath: String,
@@ -35,7 +35,7 @@ data class MoodleActivity(
  * @property module training module name, or `null` for a course-level section
  * @property activities activities to create in this section, in order
  */
-data class MoodleSection(
+public data class MoodleSection(
     val module: String?,
     val activities: List<MoodleActivity>,
 ) {

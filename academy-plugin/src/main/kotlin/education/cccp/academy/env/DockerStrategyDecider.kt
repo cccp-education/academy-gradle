@@ -13,9 +13,9 @@ package education.cccp.academy.env
  *  - Windows, no WSL2, admin -> [DockerStrategy.BootstrapWsl2First]
  *  - otherwise             -> [DockerStrategy.Unsupported] (never a throw)
  */
-object DockerStrategyDecider {
+public object DockerStrategyDecider {
     /** Computes the provisioning strategy for [facts]. */
-    fun decide(facts: EnvironmentFacts): DockerStrategy =
+    public fun decide(facts: EnvironmentFacts): DockerStrategy =
         when {
             facts.dockerEngineReady -> DockerStrategy.AlreadyReady(facts.os)
 

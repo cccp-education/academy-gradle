@@ -8,7 +8,7 @@ package education.cccp.academy.a11y
  * measure focus order, contrast, ARIA live regions or JavaScript behaviour —
  * those need a browser and are declared as limits by [MoodleA11yAuditor].
  */
-object MoodleAccessibilityInspector {
+public object MoodleAccessibilityInspector {
     private val HTML_TAG = Regex("<html\\b[^>]*>", RegexOption.IGNORE_CASE)
     private val LANG = Regex("\\blang\\s*=", RegexOption.IGNORE_CASE)
     private val IMG = Regex("<img\\b[^>]*>", RegexOption.IGNORE_CASE)
@@ -24,7 +24,7 @@ object MoodleAccessibilityInspector {
     private val NON_LABELLED_INPUT_TYPES = setOf("hidden", "submit", "button", "reset", "image")
 
     /** Findings for the page [html] served at [location] (absolute URL). */
-    fun inspect(
+    public fun inspect(
         html: String,
         location: String,
     ): List<A11yFinding> {

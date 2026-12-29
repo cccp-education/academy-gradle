@@ -28,30 +28,30 @@ import org.gradle.work.DisableCachingByDefault
  * running yields unreachable-page warnings, never a crash.
  */
 @DisableCachingByDefault(because = "Fetches the running Moodle box over HTTP (ACADEMY-15)")
-abstract class AuditMoodleAccessibilityTask : DefaultTask() {
+public abstract class AuditMoodleAccessibilityTask : DefaultTask() {
     /** Opt-in switch — mirrors `academyInstaller.moodleA11yEnabled`. */
     @get:Input
-    abstract val moodleA11yEnabled: Property<Boolean>
+    public abstract val moodleA11yEnabled: Property<Boolean>
 
     /** When true, an `ERROR` finding fails the build (default: advisory). */
     @get:Input
-    abstract val moodleA11yStrict: Property<Boolean>
+    public abstract val moodleA11yStrict: Property<Boolean>
 
     /** Base URL of the running Moodle (no trailing slash required). */
     @get:Input
-    abstract val moodleA11yBaseUrl: Property<String>
+    public abstract val moodleA11yBaseUrl: Property<String>
 
     /** Page paths to audit, relative to the base URL. */
     @get:Input
-    abstract val moodleA11yPaths: ListProperty<String>
+    public abstract val moodleA11yPaths: ListProperty<String>
 
     /** The report written next to the audit. */
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     /** The HTTP port — the only network access of the audit (injectable). */
     @get:Internal
-    abstract val fetcher: Property<MoodlePageFetcher>
+    public abstract val fetcher: Property<MoodlePageFetcher>
 
     init {
         group = "academy"
@@ -60,7 +60,7 @@ abstract class AuditMoodleAccessibilityTask : DefaultTask() {
     }
 
     @TaskAction
-    fun audit() {
+    public fun audit() {
         if (!moodleA11yEnabled.get()) return
         val baseUrl = moodleA11yBaseUrl.get().trimEnd('/')
         val pages =

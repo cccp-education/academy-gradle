@@ -15,7 +15,7 @@ package education.cccp.academy.bridge
  * @property providerId resolved opencode provider id (never blank)
  * @property model resolved model id (never blank)
  */
-data class BridgeServerConfig(
+public data class BridgeServerConfig(
     val host: String,
     val port: Int,
     val providerId: String,

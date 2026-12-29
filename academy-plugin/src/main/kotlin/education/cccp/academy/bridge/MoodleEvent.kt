@@ -22,7 +22,7 @@ import kotlinx.serialization.Serializable
  * @property payload free-form key/value detail, carried verbatim (may be empty)
  */
 @Serializable
-data class MoodleEvent(
+public data class MoodleEvent(
     val eventName: String,
     val courseId: String,
     val userId: String,

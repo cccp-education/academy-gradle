@@ -9,7 +9,7 @@ package education.cccp.academy.env
  * depends on this interface so its decision can be unit-tested with a fake probe,
  * without a machine and without executing a single command.
  */
-fun interface EnvironmentProbe {
+public fun interface EnvironmentProbe {
     /** Reads the observed facts of the host running the build. */
-    fun observe(): EnvironmentFacts
+    public fun observe(): EnvironmentFacts
 }

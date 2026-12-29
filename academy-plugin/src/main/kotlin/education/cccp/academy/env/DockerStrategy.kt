@@ -12,22 +12,22 @@ package education.cccp.academy.env
  * An unprovisionable host is a legitimate verdict, never an error: [Unsupported]
  * carries the reason so the installer can explain it to the learner.
  */
-sealed interface DockerStrategy {
+public sealed interface DockerStrategy {
     /** The detected host OS, useful to log the decision. */
-    val os: HostOs
+    public val os: HostOs
 
     /** A Docker daemon is already reachable — nothing to provision. */
-    data class AlreadyReady(
+    public data class AlreadyReady(
         override val os: HostOs,
     ) : DockerStrategy
 
     /** Linux: install the native Docker Engine from the distribution repository. */
-    data class InstallDockerEngine(
+    public data class InstallDockerEngine(
         override val os: HostOs,
     ) : DockerStrategy
 
     /** macOS: install Colima (MIT), the VM-backed Docker runtime. */
-    data class InstallColima(
+    public data class InstallColima(
         override val os: HostOs,
     ) : DockerStrategy
 
@@ -35,7 +35,7 @@ sealed interface DockerStrategy {
      * Windows with WSL2 already present: install Docker Desktop.
      * WSL2 is never installed by us here — Desktop owns its own distro.
      */
-    data class InstallDockerDesktop(
+    public data class InstallDockerDesktop(
         override val os: HostOs,
     ) : DockerStrategy
 
@@ -43,7 +43,7 @@ sealed interface DockerStrategy {
      * Windows without WSL2, running with administrator rights: enable WSL2
      * first (a reboot may be required — the installer is resumable).
      */
-    data class BootstrapWsl2First(
+    public data class BootstrapWsl2First(
         override val os: HostOs,
     ) : DockerStrategy
 
@@ -52,7 +52,7 @@ sealed interface DockerStrategy {
      *
      * @property reason human-readable explanation, never blank
      */
-    data class Unsupported(
+    public data class Unsupported(
         override val os: HostOs,
         val reason: String,
     ) : DockerStrategy {

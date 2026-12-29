@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
  *   compose file pins on [pinnedReference] once digest pinning is wired.
  */
 @Serializable
-data class OfflineImage(
+public data class OfflineImage(
     val reference: String,
     val digest: String? = null,
 ) {

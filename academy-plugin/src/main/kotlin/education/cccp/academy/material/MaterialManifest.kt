@@ -23,7 +23,7 @@ import kotlinx.serialization.json.Json
  * @property model LLM model that generated the artifact (empty when not applicable)
  * @property dependencies upstream boroughs
  */
-data class MaterialManifest(
+public data class MaterialManifest(
     val source: String,
     val type: MaterialArtifactType?,
     val rawType: String,
@@ -31,7 +31,7 @@ data class MaterialManifest(
     val model: String,
     val dependencies: List<String>,
 ) {
-    companion object {
+    public companion object {
         /**
          * Tolerant by design (D-ACADEMY-4-4): unknown fields are ignored so a
          * producer can add one without breaking the consumer, and a malformed
@@ -41,7 +41,7 @@ data class MaterialManifest(
         private val reader = Json { ignoreUnknownKeys = true }
 
         /** Parses the pivot JSON, or returns `null` when it is not readable. */
-        fun fromJson(json: String): MaterialManifest? =
+        public fun fromJson(json: String): MaterialManifest? =
             try {
                 val pivot = reader.decodeFromString(Pivot.serializer(), json)
                 MaterialManifest(

@@ -18,7 +18,7 @@ package education.cccp.academy.material
  * @property expectedTypes the artifact types that must be present; empty means
  *   "material presence only, no type expectation"
  */
-data class MaterialRequirement(
+public data class MaterialRequirement(
     val remoteUrl: String,
     val currentVersion: String? = null,
     val expectedTypes: List<MaterialArtifactType> = emptyList(),

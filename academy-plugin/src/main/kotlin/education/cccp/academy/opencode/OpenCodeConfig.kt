@@ -30,7 +30,7 @@ import contracts.runtime.LlmProviderKind
  *   Ollama runtime (ACADEMY-16 US-4) — the guide describes the stack truthfully
  *   and the cloud BYOK profile sets it to `false`
  */
-data class OpenCodeConfig(
+public data class OpenCodeConfig(
     val providerUrl: String,
     val model: String,
     val provider: LlmProviderKind = LlmProviderKind.OLLAMA_LOCAL,

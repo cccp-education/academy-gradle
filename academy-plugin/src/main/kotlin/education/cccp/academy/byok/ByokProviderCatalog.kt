@@ -12,9 +12,9 @@ import contracts.runtime.LlmProviderKind
  * `CUSTOM` carry no endpoint here: it comes from the extension at render time
  * (`ByokProviderSpec.copy`), and `CUSTOM` requires it (D-ACADEMY-7-7).
  */
-object ByokProviderCatalog {
+public object ByokProviderCatalog {
     /** The embedded local runtime — the ACADEMY-5 default, no key. */
-    val OLLAMA_LOCAL: ByokProviderSpec =
+    public val OLLAMA_LOCAL: ByokProviderSpec =
         ByokProviderSpec(
             id = "ollama",
             npm = "@ai-sdk/openai-compatible",
@@ -22,7 +22,7 @@ object ByokProviderCatalog {
         )
 
     /** The mapping keyed by the N0 provider kind. */
-    val specs: Map<LlmProviderKind, ByokProviderSpec> =
+    public val specs: Map<LlmProviderKind, ByokProviderSpec> =
         mapOf(
             LlmProviderKind.OLLAMA_LOCAL to OLLAMA_LOCAL,
             LlmProviderKind.OLLAMA_CLOUD to
@@ -57,5 +57,5 @@ object ByokProviderCatalog {
         )
 
     /** The provider description for [kind] (total: every kind is mapped). */
-    fun specFor(kind: LlmProviderKind): ByokProviderSpec = requireNotNull(specs[kind]) { "no opencode provider mapped for $kind" }
+    public fun specFor(kind: LlmProviderKind): ByokProviderSpec = requireNotNull(specs[kind]) { "no opencode provider mapped for $kind" }
 }

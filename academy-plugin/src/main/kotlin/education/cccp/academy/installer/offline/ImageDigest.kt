@@ -8,9 +8,9 @@ package education.cccp.academy.installer.offline
  * by splitting the whole line: a malformed line yields `null` and the bundle
  * keeps the tag instead of recording garbage.
  */
-object ImageDigest {
+public object ImageDigest {
     private val PATTERN = Regex("sha256:[0-9a-f]{64}")
 
     /** The first well-formed digest of [output], or `null`. */
-    fun parse(output: String): String? = PATTERN.find(output)?.value
+    public fun parse(output: String): String? = PATTERN.find(output)?.value
 }

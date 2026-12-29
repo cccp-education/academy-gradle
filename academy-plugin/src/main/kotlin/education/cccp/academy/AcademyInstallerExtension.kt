@@ -34,34 +34,34 @@ import org.gradle.api.provider.Property
  * environment variables only ([credentialsEnvPrefix] documents the naming
  * convention the generated scripts read, never a value).
  */
-abstract class AcademyInstallerExtension {
+public abstract class AcademyInstallerExtension {
     /** Resource name — defaults to `academy`. */
-    abstract val applicationName: Property<String>
+    public abstract val applicationName: Property<String>
 
     /** Version of the distributed resource — defaults to the project version. */
-    abstract val applicationVersion: Property<String>
+    public abstract val applicationVersion: Property<String>
 
     /** Java Temurin major version provisioned on the host (default 25). */
-    abstract val javaVersion: Property<String>
+    public abstract val javaVersion: Property<String>
 
     /** Gradle version provisioned on the host (default 9.7.1). */
-    abstract val gradleVersion: Property<String>
+    public abstract val gradleVersion: Property<String>
 
     /** Target platforms — defaults to all three (LINUX, WINDOWS, MACOS). */
-    abstract val targets: ListProperty<TargetOs>
+    public abstract val targets: ListProperty<TargetOs>
 
     /** Output directory for the generated installers (default `build/academy/installers`). */
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     /**
      * Whether the generated script embeds the `docker-compose.yml` scaffold
      * (Moodle + PostgreSQL + Ollama + Portainer + opencode workspace) written
      * at install time.
      */
-    abstract val composeEnabled: Property<Boolean>
+    public abstract val composeEnabled: Property<Boolean>
 
     /** Environment variable prefix the generated scripts read credentials from. */
-    abstract val credentialsEnvPrefix: Property<String>
+    public abstract val credentialsEnvPrefix: Property<String>
 
     /**
      * Whether the scaffold provisions the learner workspace service — the
@@ -69,39 +69,39 @@ abstract class AcademyInstallerExtension {
      * `opencode.json` configuration and the `AGENTS.md` learner guide
      * (ACADEMY-5). Defaults to `true`.
      */
-    abstract val openCodeEnabled: Property<Boolean>
+    public abstract val openCodeEnabled: Property<Boolean>
 
     /** Model the learner agent uses by default (ACADEMY-5). */
-    abstract val openCodeModel: Property<String>
+    public abstract val openCodeModel: Property<String>
 
     /** OpenAI-compatible provider base URL the agent points to (ACADEMY-5). */
-    abstract val openCodeProviderUrl: Property<String>
+    public abstract val openCodeProviderUrl: Property<String>
 
     /**
      * LLM provider the agent uses (ACADEMY-7) — the N0 contract kind, default
      * `OLLAMA_LOCAL` (the embedded runtime, identical to ACADEMY-5).
      */
-    abstract val openCodeProvider: Property<LlmProviderKind>
+    public abstract val openCodeProvider: Property<LlmProviderKind>
 
     /**
      * Name of the environment variable holding the provider key (ACADEMY-7) —
      * **never the value** (Secrets rule). Empty means "use the documented
      * per-provider default" from `ByokProviderCatalog`.
      */
-    abstract val openCodeApiKeyEnvVar: Property<String>
+    public abstract val openCodeApiKeyEnvVar: Property<String>
 
     /**
      * Whether the local webhook bridge (ACADEMY-8) is started by the
      * `serveWebhookBridge` task. Defaults to `false`: a build plugin never opens
      * a port without an explicit opt-in (D-ACADEMY-8-7).
      */
-    abstract val bridgeEnabled: Property<Boolean>
+    public abstract val bridgeEnabled: Property<Boolean>
 
     /** Bind address of the local bridge — defaults to loopback. */
-    abstract val bridgeHost: Property<String>
+    public abstract val bridgeHost: Property<String>
 
     /** Bind port of the local bridge (default 8765). */
-    abstract val bridgePort: Property<Int>
+    public abstract val bridgePort: Property<Int>
 
     /**
      * Remote of the versioned training material the learner consumes
@@ -110,25 +110,25 @@ abstract class AcademyInstallerExtension {
      * generated before the learner pulls, so a build never fails on absent
      * material (D-ACADEMY-4-9).
      */
-    abstract val materialRemoteUrl: Property<String>
+    public abstract val materialRemoteUrl: Property<String>
 
     /**
      * Expected material version/tag (ACADEMY-4) — empty means the learner
      * accepts any version. Never a credential: the transport stays git-side.
      */
-    abstract val materialCurrentVersion: Property<String>
+    public abstract val materialCurrentVersion: Property<String>
 
     /**
      * Directory holding the pulled material and its EPIC K `metadata.json`
      * pivots (ACADEMY-4) — defaults to `material` in the consuming project.
      */
-    abstract val materialDir: DirectoryProperty
+    public abstract val materialDir: DirectoryProperty
 
     /**
      * Artifact types the requirement expects (ACADEMY-4) — the activated
      * deliverable vocabulary (SPG, SPD, SLIDES, DOCUMENT, CAPSULE, QUIZ).
      */
-    abstract val materialExpectedTypes: ListProperty<MaterialArtifactType>
+    public abstract val materialExpectedTypes: ListProperty<MaterialArtifactType>
 
     /**
      * Whether the material present in [moodleMaterialDir] is injected into the
@@ -136,23 +136,23 @@ abstract class AcademyInstallerExtension {
      * installation is byte-identical unless the learner opts in, and an empty
      * material directory produces nothing (D-ACADEMY-11-6).
      */
-    abstract val moodleImportEnabled: Property<Boolean>
+    public abstract val moodleImportEnabled: Property<Boolean>
 
     /**
      * Directory holding the pulled material to inject (ACADEMY-11) — defaults
      * to the same `material` directory the inspection reads (ACADEMY-4).
      */
-    abstract val moodleMaterialDir: DirectoryProperty
+    public abstract val moodleMaterialDir: DirectoryProperty
 
     /**
      * Shortname of the Moodle course the material is injected into (ACADEMY-11).
      * It is the idempotency key: re-running resolves the existing course instead
      * of creating a duplicate. Defaults to the seeded course `academy-seed`.
      */
-    abstract val moodleCourseShortName: Property<String>
+    public abstract val moodleCourseShortName: Property<String>
 
     /** Human-readable full name of the target course (ACADEMY-11). */
-    abstract val moodleCourseFullName: Property<String>
+    public abstract val moodleCourseFullName: Property<String>
 
     /**
      * Whether the generated installer loads an offline image archive before the
@@ -160,65 +160,65 @@ abstract class AcademyInstallerExtension {
      * installer is byte-identical to the networked path unless the learner opts
      * in.
      */
-    abstract val offlineBundleEnabled: Property<Boolean>
+    public abstract val offlineBundleEnabled: Property<Boolean>
 
     /**
      * Image references the offline bundle archives (ACADEMY-14). An empty list
      * means "the deterministic default catalog" (`OfflineImageCatalog`).
      */
-    abstract val offlineImages: ListProperty<String>
+    public abstract val offlineImages: ListProperty<String>
 
     /** Archive written by `buildOfflineBundle` (ACADEMY-14). */
-    abstract val offlineBundleFile: RegularFileProperty
+    public abstract val offlineBundleFile: RegularFileProperty
 
     /** Manifest written next to the archive (ACADEMY-14). */
-    abstract val offlineManifestFile: RegularFileProperty
+    public abstract val offlineManifestFile: RegularFileProperty
 
     /** ACADEMY-15 — opt-in material accessibility audit (default `false`). */
-    abstract val a11yAuditEnabled: Property<Boolean>
+    public abstract val a11yAuditEnabled: Property<Boolean>
 
     /** ACADEMY-15 — fail on `ERROR` findings (default `false`: advisory). */
-    abstract val a11yStrict: Property<Boolean>
+    public abstract val a11yStrict: Property<Boolean>
 
     /** ACADEMY-15 — the accessibility report written by `auditTrainingAccessibility`. */
-    abstract val a11yReportFile: RegularFileProperty
+    public abstract val a11yReportFile: RegularFileProperty
 
     /** ACADEMY-15 — opt-in Moodle accessibility audit of the running box (default `false`). */
-    abstract val moodleA11yEnabled: Property<Boolean>
+    public abstract val moodleA11yEnabled: Property<Boolean>
 
     /** ACADEMY-15 — fail the Moodle audit on `ERROR` findings (default `false`: advisory). */
-    abstract val moodleA11yStrict: Property<Boolean>
+    public abstract val moodleA11yStrict: Property<Boolean>
 
     /** ACADEMY-15 — base URL of the running Moodle (`http://localhost:8080`). */
-    abstract val moodleA11yBaseUrl: Property<String>
+    public abstract val moodleA11yBaseUrl: Property<String>
 
     /** ACADEMY-15 — Moodle page paths audited (`/login/index.php`). */
-    abstract val moodleA11yPaths: ListProperty<String>
+    public abstract val moodleA11yPaths: ListProperty<String>
 
     /** ACADEMY-15 — the Moodle report written by `auditMoodleAccessibility`. */
-    abstract val moodleA11yReportFile: RegularFileProperty
+    public abstract val moodleA11yReportFile: RegularFileProperty
 
     /** ACADEMY-15 — opt-in box acceptance gate aggregating both audits (default `false`). */
-    abstract val acceptanceEnabled: Property<Boolean>
+    public abstract val acceptanceEnabled: Property<Boolean>
 
     /** ACADEMY-15 — fail the acceptance on any `ERROR` finding (default `false`: advisory). */
-    abstract val acceptanceStrict: Property<Boolean>
+    public abstract val acceptanceStrict: Property<Boolean>
 
     /** ACADEMY-15 — the acceptance report written by `auditAcademyAcceptance`. */
-    abstract val acceptanceReportFile: RegularFileProperty
+    public abstract val acceptanceReportFile: RegularFileProperty
 
     /**
      * ACADEMY-16 — LLM profile of the learner workstation (D-LWA-5): `CLOUD_BYOK`
      * (default, no local runtime) or `LOCAL_OLLAMA` (opt-in embedded runtime).
      */
-    abstract val workstationProfile: Property<WorkstationProfile>
+    public abstract val workstationProfile: Property<WorkstationProfile>
 
     /** ACADEMY-16 — training module identity embedded in the learner workstation. */
-    abstract val workstationModuleId: Property<String>
+    public abstract val workstationModuleId: Property<String>
 
     /** ACADEMY-16 — version of the embedded training module. */
-    abstract val workstationModuleVersion: Property<String>
+    public abstract val workstationModuleVersion: Property<String>
 
     /** ACADEMY-16 — destination directory of the distributable workstation zip. */
-    abstract val workstationOutputDir: DirectoryProperty
+    public abstract val workstationOutputDir: DirectoryProperty
 }

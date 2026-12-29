@@ -30,3 +30,14 @@
 == Session 044 — CNV-21-4 rollout settings plugin build.workspace
 
 * Settings plugin 0.0.57 + catalogue 0.268.
+
+== Session 045 — 2026-12-29 — CNV-21-4 adoption convention `quality`
+
+=== Fait
+* `education.cccp.build.quality` (0.0.57) appliquée dans `academy-plugin`.
+* API explicite : 347 diagnostics traités sur 74 fichiers main (329 `public`, 18 types explicites) ; 0 warning avec `allWarningsAsErrors`.
+* `api/academy-plugin.api` (1437 l.), `gradle.lockfile` (324 l.), `settings-gradle.lockfile` (5 l.) générés.
+* `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
+
+=== Prochaine session
+* Poursuivre la maintenance/rollout ; ACADEMY-18 et ACADEMY-16 restent ouverts.

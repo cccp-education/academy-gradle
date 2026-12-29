@@ -17,9 +17,9 @@ package education.cccp.academy.material
  * (D-ACADEMY-4-6). An artifact without a version never counts as outdated — the
  * requirement only constrains versions that exist.
  */
-object MaterialInspector {
+public object MaterialInspector {
     /** Computes the verdict for [requirement] against [manifests]. */
-    fun inspect(
+    public fun inspect(
         requirement: MaterialRequirement,
         manifests: List<MaterialManifest>,
     ): MaterialReadiness {

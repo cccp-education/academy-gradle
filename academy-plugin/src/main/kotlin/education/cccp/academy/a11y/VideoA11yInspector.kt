@@ -14,16 +14,16 @@ import java.io.File
  * transcript or audio description is a `WARNING` (the former is a duplicate of
  * the subtitles for most uses, the latter is a known declared limitation).
  */
-object VideoA11yInspector {
+public object VideoA11yInspector {
     private val VIDEO_EXTENSIONS = setOf("mp4", "webm", "mov")
     private val SUBTITLE_EXTENSIONS = listOf("vtt", "srt", "ass")
     private val TRANSCRIPT_NAMES = listOf("txt", "md", "transcript.txt")
 
     /** True when [file] is a video the inspector understands. */
-    fun supports(file: File): Boolean = file.extension.lowercase() in VIDEO_EXTENSIONS
+    public fun supports(file: File): Boolean = file.extension.lowercase() in VIDEO_EXTENSIONS
 
     /** Findings for [video], based on its sibling companion files. */
-    fun inspect(video: File): List<A11yFinding> {
+    public fun inspect(video: File): List<A11yFinding> {
         val siblings =
             video.parentFile
                 ?.listFiles()

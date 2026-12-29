@@ -14,9 +14,9 @@ import education.cccp.academy.byok.ByokProviderCatalog
  * states the **concrete** LLM configuration: provider, model, and the exact
  * name of the environment variable to export — never a value (D-ACADEMY-7-10).
  */
-object LearnerGuideGenerator {
+public object LearnerGuideGenerator {
     /** Renders the learner `AGENTS.md`. */
-    fun render(config: OpenCodeConfig): String {
+    public fun render(config: OpenCodeConfig): String {
         val taskInventory =
             OpenCodeCatalog.plugins.joinToString("\n") { plugin ->
                 val tasks = plugin.tasks.joinToString(", ") { "`gradle $it`" }

@@ -22,13 +22,13 @@ import contracts.runtime.ToolExposure
  * Since ACADEMY-11 the guardrail is also a **contract**, not a comment: see
  * [exposure], which reads the N0 `ToolExposure` the runtime declares.
  */
-object OpenCodeCatalog {
+public object OpenCodeCatalog {
     /**
      * The physical boundary the guardrail rests on — the single literal from
      * which [exposure] is built. `foundry/private` is the complementary
      * signal: a private borough can never satisfy this root.
      */
-    const val PUBLIC_BOROUGHS_ROOT: String = "foundry/public"
+    public const val PUBLIC_BOROUGHS_ROOT: String = "foundry/public"
 
     /**
      * The guardrail as the N0 `contracts.runtime.ToolExposure` contract
@@ -40,10 +40,10 @@ object OpenCodeCatalog {
      * @param publicBoroughsRoot the public boundary, overridable for a caller
      *   that relocates the workspace (defaults to [PUBLIC_BOROUGHS_ROOT]).
      */
-    fun exposure(publicBoroughsRoot: String = PUBLIC_BOROUGHS_ROOT): ToolExposure = ToolExposure(publicBoroughsRoot = publicBoroughsRoot)
+    public fun exposure(publicBoroughsRoot: String = PUBLIC_BOROUGHS_ROOT): ToolExposure = ToolExposure(publicBoroughsRoot = publicBoroughsRoot)
 
     /** Public ecosystem plugins with their formation entry points, in chain order. */
-    val plugins: List<OpenCodePlugin> =
+    public val plugins: List<OpenCodePlugin> =
         listOf(
             OpenCodePlugin(
                 id = "education.cccp.planner",
@@ -114,11 +114,11 @@ object OpenCodeCatalog {
         )
 
     /** Only the plugins enabled for the learner workstation (non-blank version). */
-    val enabledPlugins: List<OpenCodePlugin> get() = plugins.filter { it.version.isNotBlank() }
+    public val enabledPlugins: List<OpenCodePlugin> get() = plugins.filter { it.version.isNotBlank() }
 
     /** Entry points of one plugin id, or `null` when the plugin is not exposed. */
-    fun tasksFor(pluginId: String): List<String>? = plugins.firstOrNull { it.id == pluginId }?.tasks
+    public fun tasksFor(pluginId: String): List<String>? = plugins.firstOrNull { it.id == pluginId }?.tasks
 
     /** Every exposed task, flattened in catalog order (deterministic). */
-    val allTasks: List<String> get() = plugins.flatMap { it.tasks }
+    public val allTasks: List<String> get() = plugins.flatMap { it.tasks }
 }

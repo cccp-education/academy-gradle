@@ -18,7 +18,7 @@ import kotlinx.serialization.json.Json
 
 /** Health payload served by [BridgeRoutes.HEALTH] (ACADEMY-8-1). */
 @Serializable
-data class BridgeHealth(
+public data class BridgeHealth(
     val status: String,
     val provider: String,
     val model: String,
@@ -39,7 +39,7 @@ data class BridgeHealth(
  * tests through `testApplication` (D-ACADEMY-8-10) — one code path, no
  * test-only duplicate.
  */
-fun Application.installBridge(config: BridgeServerConfig) {
+public fun Application.installBridge(config: BridgeServerConfig) {
     install(ContentNegotiation) {
         json(
             Json {
@@ -91,7 +91,7 @@ fun Application.installBridge(config: BridgeServerConfig) {
  * Starts the bridge on the configured host/port and blocks until the process is
  * interrupted (daemon mode, pattern codebase `SessionProtocolDaemonTask`).
  */
-fun startBridge(config: BridgeServerConfig) {
+public fun startBridge(config: BridgeServerConfig) {
     embeddedServer(Netty, host = config.host, port = config.port) {
         installBridge(config)
     }.start(wait = true)

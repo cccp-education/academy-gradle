@@ -17,7 +17,7 @@ package education.cccp.academy.opencode
  *   nor exposed as an opencode tool (ACADEMY-16, D-LWA-4). Versions are verified
  *   against the workspace catalog (2026-11-05), never invented.
  */
-data class OpenCodePlugin(
+public data class OpenCodePlugin(
     val id: String,
     val role: String,
     val tasks: List<String>,

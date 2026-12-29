@@ -24,9 +24,9 @@ import education.cccp.academy.byok.ByokProviderSpec
  *    (`"apiKey": "{env:NAME}"`, the official opencode interpolation) — the
  *    value never appears here (Secrets rule, BYOK ACADEMY-7)
  */
-object OpenCodeConfigGenerator {
+public object OpenCodeConfigGenerator {
     /** Renders the learner `opencode.json`. */
-    fun render(config: OpenCodeConfig): String {
+    public fun render(config: OpenCodeConfig): String {
         val spec = resolveSpec(config)
 
         val options = mutableListOf<String>()

@@ -46,11 +46,11 @@ import java.util.zip.ZipOutputStream
  * the project build scripts are never duplicated here.
  */
 @DisableCachingByDefault(because = "Distribution artefact built on demand; its content is versioned by the manifest")
-abstract class BuildLearnerWorkstationTask : DefaultTask() {
+public abstract class BuildLearnerWorkstationTask : DefaultTask() {
     /** The installers produced by `buildAllInstallers` (`linux/`, `windows/`, `macos/`). */
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputDirectory
-    abstract val installersDir: DirectoryProperty
+    public abstract val installersDir: DirectoryProperty
 
     /**
      * The module material to embed (EPIC K `metadata.json` + AsciiDoc). Tolerant
@@ -60,50 +60,50 @@ abstract class BuildLearnerWorkstationTask : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val materialFiles: ConfigurableFileCollection
+    public abstract val materialFiles: ConfigurableFileCollection
 
     /** Optional offline image archive + manifest (ACADEMY-14). */
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val offlineFiles: ConfigurableFileCollection
+    public abstract val offlineFiles: ConfigurableFileCollection
 
     @get:Input
-    abstract val applicationName: Property<String>
+    public abstract val applicationName: Property<String>
 
     @get:Input
-    abstract val applicationVersion: Property<String>
+    public abstract val applicationVersion: Property<String>
 
     @get:Input
-    abstract val academyVersion: Property<String>
+    public abstract val academyVersion: Property<String>
 
     @get:Input
-    abstract val moduleId: Property<String>
+    public abstract val moduleId: Property<String>
 
     @get:Input
-    abstract val moduleVersion: Property<String>
+    public abstract val moduleVersion: Property<String>
 
     @get:Input
-    abstract val profile: Property<WorkstationProfile>
+    public abstract val profile: Property<WorkstationProfile>
 
     @get:Input
-    abstract val openCodeModel: Property<String>
+    public abstract val openCodeModel: Property<String>
 
     @get:Input
-    abstract val openCodeProvider: Property<LlmProviderKind>
+    public abstract val openCodeProvider: Property<LlmProviderKind>
 
     @get:Input
-    abstract val openCodeProviderUrl: Property<String>
+    public abstract val openCodeProviderUrl: Property<String>
 
     @get:Input
-    abstract val openCodeApiKeyEnvVar: Property<String>
+    public abstract val openCodeApiKeyEnvVar: Property<String>
 
     /** Destination directory; the zip is named `academy-workstation-<version>.zip`. */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @TaskAction
-    fun build() {
+    public fun build() {
         val output = outputDir.get().asFile
         val staging = File(output, "staging")
         output.mkdirs()

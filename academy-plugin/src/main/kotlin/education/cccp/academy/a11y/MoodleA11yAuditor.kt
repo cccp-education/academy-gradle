@@ -7,7 +7,7 @@ package education.cccp.academy.a11y
  * `reachable = false` and an empty body, so the audit can declare the gap
  * instead of inventing a result.
  */
-data class MoodlePage(
+public data class MoodlePage(
     val location: String,
     val html: String = "",
     val reachable: Boolean = true,
@@ -22,9 +22,9 @@ data class MoodlePage(
  * reuses [MaterialA11yReport] (versioned JSON) so every accessibility report of
  * the box shares one contract.
  */
-object MoodleA11yAuditor {
+public object MoodleA11yAuditor {
     /** What this audit does not measure, always declared in the report. */
-    val LIMITS =
+    public val LIMITS: List<String> =
         listOf(
             "Static HTML only: no browser, no JavaScript, no focus order and no contrast measurement",
             "Only the configured Moodle paths are audited, not every course page",
@@ -32,7 +32,7 @@ object MoodleA11yAuditor {
         )
 
     /** Audits the observed [pages], or reports `MISSING` when none was observed. */
-    fun audit(pages: List<MoodlePage>): MaterialA11yReport {
+    public fun audit(pages: List<MoodlePage>): MaterialA11yReport {
         if (pages.isEmpty()) {
             return MaterialA11yReport(readiness = A11yReadiness.MISSING, limits = LIMITS)
         }

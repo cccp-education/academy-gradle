@@ -7,9 +7,9 @@ package education.cccp.academy.installer.offline
  * through this fun interface, so the orchestration is exercised with a fake
  * runner (no Docker, no machine) and the real adapter is the only I/O.
  */
-fun interface DockerImageRunner {
+public fun interface DockerImageRunner {
     /** Runs one command and returns its exit code and captured output. */
-    fun run(command: List<String>): DockerRunResult
+    public fun run(command: List<String>): DockerRunResult
 }
 
 /**
@@ -17,7 +17,7 @@ fun interface DockerImageRunner {
  *   timed out
  * @property output stdout and stderr (merged), empty when not captured
  */
-data class DockerRunResult(
+public data class DockerRunResult(
     val exitCode: Int,
     val output: String = "",
 )

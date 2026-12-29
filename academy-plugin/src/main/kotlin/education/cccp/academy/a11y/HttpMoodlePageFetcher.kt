@@ -13,7 +13,7 @@ import java.time.Duration
  * the audit then declares the page unreachable. The adapter never throws into
  * the Gradle task — a box that is not running must not break the build.
  */
-class HttpMoodlePageFetcher(
+public class HttpMoodlePageFetcher(
     private val timeoutSeconds: Long = 10,
 ) : MoodlePageFetcher {
     private val timeout: Duration = Duration.ofSeconds(timeoutSeconds)

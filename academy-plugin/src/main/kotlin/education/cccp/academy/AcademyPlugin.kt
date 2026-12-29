@@ -19,7 +19,7 @@ import org.gradle.api.Project
  * `generateLinuxInstaller`, `generateWindowsInstaller`,
  * `generateMacInstaller` and the `buildAllInstallers` aggregate.
  */
-class AcademyPlugin : Plugin<Project> {
+public class AcademyPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val extension =
             project.extensions.create(

@@ -12,7 +12,7 @@ import java.security.MessageDigest
  * compose scaffold does not embed the heavy Ollama runtime. `LOCAL_OLLAMA`
  * keeps the fully local runtime (opt-in).
  */
-enum class WorkstationProfile {
+public enum class WorkstationProfile {
     CLOUD_BYOK,
     LOCAL_OLLAMA,
 }
@@ -31,7 +31,7 @@ enum class WorkstationProfile {
  * @property size content length in bytes
  */
 @Serializable
-data class WorkstationFile(
+public data class WorkstationFile(
     val path: String,
     val sha256: String,
     val size: Long,
@@ -45,9 +45,9 @@ data class WorkstationFile(
         require(size >= 0) { "size must be >= 0, got: $size" }
     }
 
-    companion object {
+    public companion object {
         /** Hashes [content] into a manifest file entry for [path]. */
-        fun of(
+        public fun of(
             path: String,
             content: ByteArray,
         ): WorkstationFile =
@@ -58,7 +58,7 @@ data class WorkstationFile(
             )
 
         /** Lower-case hex SHA-256 of [content] (pure, no I/O). */
-        fun sha256(content: ByteArray): String =
+        public fun sha256(content: ByteArray): String =
             MessageDigest
                 .getInstance("SHA-256")
                 .digest(content)
@@ -84,7 +84,7 @@ data class WorkstationFile(
  * @property files every packaged file, sorted by path (deterministic)
  */
 @Serializable
-data class LearnerWorkstationManifest(
+public data class LearnerWorkstationManifest(
     val workstationVersion: String,
     val academyVersion: String,
     val moduleId: String,
@@ -103,9 +103,9 @@ data class LearnerWorkstationManifest(
     }
 
     /** Deterministic pretty-printed JSON. */
-    fun toJson(): String = json.encodeToString(this)
+    public fun toJson(): String = json.encodeToString(this)
 
-    companion object {
+    public companion object {
         private val json =
             Json {
                 prettyPrint = true
@@ -113,7 +113,7 @@ data class LearnerWorkstationManifest(
             }
 
         /** Builds a manifest, sorting [files] by path so the rendering is deterministic. */
-        fun of(
+        public fun of(
             workstationVersion: String,
             academyVersion: String,
             moduleId: String,

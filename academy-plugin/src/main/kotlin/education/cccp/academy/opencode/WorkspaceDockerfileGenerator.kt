@@ -15,7 +15,7 @@ package education.cccp.academy.opencode
  * The image ships `zsh` (the session shell, D-ACADEMY-1) and runs as the
  * non-root `learner` user with the project mounted at `/workspace`.
  */
-object WorkspaceDockerfileGenerator {
+public object WorkspaceDockerfileGenerator {
     /**
      * Renders the `Dockerfile` of the learner workspace image.
      *
@@ -23,7 +23,7 @@ object WorkspaceDockerfileGenerator {
      * not in the image; the Dockerfile is therefore independent of the provider
      * and can be rendered by the offline bundle builder too (ACADEMY-14).
      */
-    fun render(): String =
+    public fun render(): String =
         listOf(
             "# Academy workspace image (ACADEMY-5) - generated, built locally by docker compose",
             "# Base carries the pinned toolchain (Java 25 + Gradle 9.7.1) per D-ACADEMY-6-10:",
@@ -56,5 +56,5 @@ object WorkspaceDockerfileGenerator {
      * configuration is not part of the image, so the argument is unused.
      */
     @Suppress("UNUSED_PARAMETER")
-    fun render(config: OpenCodeConfig): String = render()
+    public fun render(config: OpenCodeConfig): String = render()
 }

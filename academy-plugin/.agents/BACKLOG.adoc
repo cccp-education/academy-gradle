@@ -985,3 +985,13 @@ dÃ©faut `jitpack`) sur les 3 builds (racine, `academy-plugin`, `dogfood`) +
 
 * [x] Adoption convention CNV-19 (pins `0.0.25`) — S-034.
 * [x] Adoption convention CNV-21 (pins `0.0.56`) — S-043.
+
+== CNV-21-4 — Convention `quality` (cadre S-045)
+
+|===
+| US | Description | Pts | Statut
+| CNV-21-4 | Adopter `education.cccp.build.quality` (conventions 0.0.57) : explicit API strict, `allWarningsAsErrors`, ABI Kotlin (`api/academy-plugin.api`), dependency locking (`gradle.lockfile` + `settings-gradle.lockfile`). | 3 | ✅ TERMINÉ (S-045)
+|===
+
+_Cadrage_ : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+

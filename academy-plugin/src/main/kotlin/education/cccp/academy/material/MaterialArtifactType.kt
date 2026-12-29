@@ -14,8 +14,8 @@ package education.cccp.academy.material
  *
  * @property pivotType the normalized label written by producers
  */
-enum class MaterialArtifactType(
-    val pivotType: String,
+public enum class MaterialArtifactType(
+    public val pivotType: String,
 ) {
     SPG("SPG"),
     SPD("SPD"),
@@ -25,8 +25,8 @@ enum class MaterialArtifactType(
     QUIZ("QUIZ"),
     ;
 
-    companion object {
+    public companion object {
         /** The type matching [raw] case-insensitively, or `null` when unknown. */
-        fun fromPivotType(raw: String): MaterialArtifactType? = entries.firstOrNull { it.pivotType.equals(raw.trim(), ignoreCase = true) }
+        public fun fromPivotType(raw: String): MaterialArtifactType? = entries.firstOrNull { it.pivotType.equals(raw.trim(), ignoreCase = true) }
     }
 }
