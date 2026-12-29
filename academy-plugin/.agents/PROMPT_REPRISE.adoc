@@ -14,6 +14,8 @@
 * `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` /
   `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS. Aucun test
   local. Aucun bump/publication/tag. Surface consommateur **non**.
+  CI run `52472321526` : `Build & Test` **VERT** ; `Publish (plugin-portal)`
+  échec **préexistant** (`group ID education.cccp is not owned by your user`).
   Rapport `.agents/sessions/045-cnv-21-4-quality-adoption.adoc`.
 
 == Session 044 — CNV-21-4 rollout settings plugin `build.workspace`

@@ -47,7 +47,19 @@ Adopter la convention gelée `education.cccp.build.quality` (conventions
 == Preuve CI
 
 * `gh workflow run test.yml --repo cccp-education/academy-gradle -f target=plugin-portal`
-  → résultat consigné après exécution.
+  → run **`52471681575`** (commit `059e049`) : `Build & Test` **rouge** sur
+  `:cucumberTestA11y` — scénario BDD « a video without companions degrades the
+  report » (`expected: DEGRADED but was: VERIFIED`). Cause : le répertoire
+  `build/cucumber-a11y-material` était partagé entre `:test` et
+  `:cucumberTestA11y` exécutés en parallèle (course sur `clip.vtt`).
+* Correctif de test (commit `ec07a7a`) : répertoire isolé par instance de
+  runner (`build/cucumber-a11y-material/<UUID>`). Gates locales re-vertes
+  (`compile×3`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`).
+* Run **`52472321526`** (commit `ec07a7a`) : job `Build & Test` **VERT**
+  (tests unitaires + functional + Cucumber + ABI + ktlint + validatePlugins) ;
+  job `Publish (plugin-portal)` en échec **préexistant** (`The group ID
+  education.cccp is not owned by your user.` — credentials du compte Portal,
+  hors périmètre de la session, aucune publication effectuée).
 
 == Prochaine session
 

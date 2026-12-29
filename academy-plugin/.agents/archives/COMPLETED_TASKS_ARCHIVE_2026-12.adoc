@@ -38,6 +38,7 @@
 * API explicite : 347 diagnostics traités sur 74 fichiers main (329 `public`, 18 types explicites) ; 0 warning avec `allWarningsAsErrors`.
 * `api/academy-plugin.api` (1437 l.), `gradle.lockfile` (324 l.), `settings-gradle.lockfile` (5 l.) générés.
 * `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* CI `52472321526` : `Build & Test` VERT ; `Publish (plugin-portal)` échec préexistant (groupe non possédé). Correctif flake a11y BDD `ec07a7a`.
 
 === Prochaine session
 * Poursuivre la maintenance/rollout ; ACADEMY-18 et ACADEMY-16 restent ouverts.
