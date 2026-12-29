@@ -17,3 +17,10 @@
 * `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
   VERTS. Aucun test local, zéro secret.
 * Aucun bump/publication/tag. Surface consommateur : **non**.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/academy-gradle` → run `52453627789` :
+  job `Build & Test` **vert** ; job `Publish (plugin-portal)` en échec
+  **préexistant** (`group ID education.cccp is not owned by your user`, credential
+  Portal, hors périmètre de la session).
