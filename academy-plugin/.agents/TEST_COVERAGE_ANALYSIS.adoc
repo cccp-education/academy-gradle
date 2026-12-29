@@ -124,3 +124,7 @@ Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`
 Aucun test modifié ; changement build-only (5 pins `education.cccp.build.*`
 0.0.32 → 0.0.56). `cucumberTest` manuel conservé. Preuve : `compileKotlin` +
 `validatePlugins` VERTS.
+
+== Session 044 — CNV-21-4 rollout settings plugin build.workspace
+
+* Aucun test modifié.

@@ -1,7 +1,18 @@
 = PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
-:session: 044
+:session: 045
 :date: 2026-12-29
-:etat: ✅ S-043 — CNV-21-2 rollout conventions 0.0.56 (5 pins 0.0.32 → 0.0.56) ; compile + validatePlugins VERTS ; commit `1f2463e` ; aucune publication.
+:etat: ✅ S-044 — CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue 0.0.268) ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+
+== Session 044 — CNV-21-4 rollout settings plugin `build.workspace`
+
+* `settings.gradle.kts` factorisé via `workspaceConventions` ; catalogue `ws`
+  `0.0.251 → 0.0.268` ; bloc `nmcpSettings` conditionnel conservé.
+* Plugins `education.cccp.build.*` sans version.
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
+  VERTS. Aucun bump/publication/tag ; surface consommateur **non**.
+  Rapport `.agents/sessions/044-cnv-21-4-settings-plugin-rollout.adoc`.
+
+== Session 043 — CNV-21-2 rollout conventions 0.0.56 (5 pins 0.0.32 → 0.0.56) ; compile + validatePlugins VERTS ; commit `1f2463e` ; aucune publication.
 
 == Session 038 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).

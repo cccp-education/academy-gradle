@@ -1,5 +1,6 @@
 = INDEX — Academy Gradle
-_Derniere mise a jour_ : 2026-12-29 — Session 043 — CNV-21-2 rollout conventions 0.0.56 (5 pins 0.0.32 → 0.0.56, `cucumberTest` manuel conservé) ; compile + validatePlugins VERTS ; commit `1f2463e`. Rapport `.agents/sessions/043-cnv-21-2-rollout-conventions-0.0.56.adoc`._
+_Derniere mise a jour_ : 2026-12-29 — Session 044 — **CNV-21-4 : settings plugin `build.workspace`** : conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions` (canal/repos/catalogue/shim), plugins conventions sans version ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins` VERTS ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/044-cnv-21-4-settings-plugin-rollout.adoc`._
+_Derniere mise a jour (anterieure)_ : 2026-12-29 — Session 043 — CNV-21-2 rollout conventions 0.0.56 (5 pins 0.0.32 → 0.0.56, `cucumberTest` manuel conservé) ; compile + validatePlugins VERTS ; commit `1f2463e`. Rapport `.agents/sessions/043-cnv-21-2-rollout-conventions-0.0.56.adoc`._
 _Derniere mise a jour_ : 2026-12-19 — Session 042 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/042-catalog-0.0.251.adoc`._
 
 :toc:

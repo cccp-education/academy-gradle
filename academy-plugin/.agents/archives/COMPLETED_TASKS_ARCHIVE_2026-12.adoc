@@ -26,3 +26,7 @@
 * EPIC **ACADEMY-18** CADRÉ : `openCodeVersion` (**V2 par défaut**, V1 opt-in), config V1/V2, outils V1/plugin V2, Dockerfile `/install` vs `/v2/install`, manifeste/installeur/README versionnés.
 * 10 décisions `D-ACADEMY-18-1..10`, 7 US ~20 pts ; aucun code modifié ; AsciiDoc validé.
 * Rapport `academy-gradle/academy-plugin/.agents/sessions/035-academy-18-cadrage-double-runtime-opencode.adoc`.
+
+== Session 044 — CNV-21-4 rollout settings plugin build.workspace
+
+* Settings plugin 0.0.57 + catalogue 0.268.
