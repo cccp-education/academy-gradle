@@ -7,6 +7,7 @@ import education.cccp.academy.a11y.MaterialA11yReport
 import io.cucumber.java8.En
 import org.assertj.core.api.Assertions.assertThat
 import java.io.File
+import java.util.UUID
 
 /**
  * Steps for `academy_a11y.feature` (ACADEMY-15) — pattern S-088 (feature-scoped
@@ -19,7 +20,7 @@ import java.io.File
  * deterministic directory so a scenario starts from a known state.
  */
 class AcademyA11ySteps : En {
-    private val material = File("build/cucumber-a11y-material")
+    private val material = File("build/cucumber-a11y-material", UUID.randomUUID().toString())
     private var report: MaterialA11yReport? = null
 
     init {
