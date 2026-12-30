@@ -995,3 +995,12 @@ dÃ©faut `jitpack`) sur les 3 builds (racine, `academy-plugin`, `dogfood`) +
 
 _Cadrage_ : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
 
+== ✅ CNV-25 — Central Portal / nmcp centralisé (TERMINÉ, session 046)
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  bloc conditionnel `nmcpSettings` ; `education.cccp.build.workspace` `0.0.57 → 0.0.61`.
+* `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278` sur `functionalTest*`/`test*`).
+* Gates statiques + `verifyCentralPortalCentralized` VERTS ; CI `52799464593`
+  `Build & Test` **success** (`Publish` échec préexistant) ; surface consommateur **non**.
+  Rapport `.agents/sessions/046-nmcp-centralized-rollout.adoc`.
+

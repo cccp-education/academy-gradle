@@ -40,5 +40,13 @@
 * `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/`ktlintCheck`/`validatePlugins`/`checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
 * CI `52472321526` : `Build & Test` VERT ; `Publish (plugin-portal)` échec préexistant (groupe non possédé). Correctif flake a11y BDD `ec07a7a`.
 
+== Session 046 — 2026-12-30 — CNV-25 Central Portal / nmcp centralisé (conventions 0.0.61)
+
+=== Fait
+* `settings.gradle.kts` : retrait plugin nmcp, `globalProps`, `nmcpSettings` conditionnel ; `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé.
+* `gradle.lockfile` : `workspace-bom 0.0.127 → 0.0.278` sur `functionalTest*`/`test*`.
+* Gates locales VERTS (compiles ×3, ktlintCheck, validatePlugins, checkKotlinAbi, `verifyCentralPortalCentralized`) ; CI `52799464593` : `Build & Test` **success**, `Publish (plugin-portal)` échec préexistant.
+* Aucun bump/publication/tag ; surface consommateur non modifiée. Rapport `.agents/sessions/046-nmcp-centralized-rollout.adoc`.
+
 === Prochaine session
 * Poursuivre la maintenance/rollout ; ACADEMY-18 et ACADEMY-16 restent ouverts.

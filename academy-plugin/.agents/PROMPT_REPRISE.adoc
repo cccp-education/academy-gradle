@@ -1,7 +1,22 @@
-= PROMPT_REPRISE — academy-gradle (Session 035 terminée — ACADEMY-18 cadré)
-:session: 045
-:date: 2026-12-29
-:etat: ✅ S-045 — CNV-21-4 : convention `quality` (explicit API, ABI, locking) ; gates locales VERTS ; aucune publication.
+= PROMPT_REPRISE — academy-gradle (Session 046 terminée — CNV-25 nmcp)
+:session: 046
+:date: 2026-12-30
+:etat: ✅ S-046 — CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61) ; gates locales VERTS ; CI `Build & Test` VERT ; aucune publication.
+
+== Session 046 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, bloc
+  `globalProps`, bloc conditionnel `nmcpSettings` ; bump
+  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
+  conservé (catalogue `0.0.268`, JitPack inchangé).
+* `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278` sur
+  `functionalTest*`/`test*`).
+* Gates : compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
+  VERTS ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* CI `52799464593` : `Build & Test` **success** ; `Publish (plugin-portal)` échec
+  préexistant (groupe non possédé).
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+* Rapport : `.agents/sessions/046-nmcp-centralized-rollout.adoc`.
 
 == Session 045 — CNV-21-4 adoption convention `quality`
 
