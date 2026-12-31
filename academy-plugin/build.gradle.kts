@@ -1,4 +1,5 @@
 import build.CucumberTaskSpec
+import build.workspace.WorkspaceCatalogCoordinates
 
 plugins {
     alias(libs.plugins.kotlin.serialization)
@@ -39,7 +40,17 @@ tasks.jar {
     }
 }
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     implementation(libs.kotlin.gradle.plugin)
 
     // ACADEMY-7-1 — N0 formation runtime contracts (ByokLlmConfig, LlmProviderKind).
