@@ -1,0 +1,49 @@
+= Session 048 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (academy-gradle)
+:date: 2026-12-31
+:session: 048
+:borough: Bagdad — academy-gradle (N2)
+
+== Mission
+
+Rollout du catalogue workspace `0.0.281` et du settings plugin
+`education.cccp.build.workspace` `0.0.62`, rafraîchissement des locks
+(`workspace-bom` `0.279 → 0.281`) et validation des gardes statiques, sans bump
+(`academy-plugin` reste `0.0.3`), sans publication, tag ni train.
+
+== Livré
+
+* `academy-plugin/settings.gradle.kts` : catalogue `0.0.281` + settings plugin
+  `0.0.62`.
+* Locks rafraîchis (`gradle.lockfile`) — `workspace-bom` `0.279 → 0.281`.
+* `CHANGELOG.md` mis à jour.
+* Gardes statiques vertes : `verifyWorkspaceBomPin`
+  (`WORKSPACE BOM PIN OK: expected '0.281'`), `verifyCentralPortalCentralized`,
+  `verifyNoGuardDuplication`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew compileKotlin compileTestKotlin` | ✅ VERT
+| `verifyWorkspaceBomPin` / `verifyCentralPortalCentralized` / `verifyNoGuardDuplication` | ✅ VERT
+|===
+
+== Gouvernance
+
+* `.agents/PROMPT_REPRISE.adoc` (S-049), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Ce rapport : `.agents/sessions/048-rollout-bom-0.0.281.adoc`.
+
+== CI
+
+`Build & Test` **verte** (commit `279d35b`) ; `Publish (plugin-portal)` échec
+**préexistant** (groupe `education.cccp` non possédé par le compte, inchangé —
+aucune publication).
+
+== Bilan
+
+* Aucun bump de version plugin, aucune publication, aucun tag, aucun train.
+* Aucun test local, zéro secret, zéro Python.
+* Surface consommateur modifiée ? **non**.

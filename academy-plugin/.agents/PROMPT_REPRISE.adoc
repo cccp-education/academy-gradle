@@ -1,7 +1,14 @@
-= PROMPT_REPRISE — academy-gradle (Session 047 terminée — CNV-HYG-3 rollout)
-:session: 047
+= PROMPT_REPRISE — academy-gradle (Session 048 terminée — Rollout BOM 0.0.281)
+:session: 048
 :date: 2026-12-31
-:etat: ✅ S-047 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (`includeBuild` conditionnel, `hygieneConventions`, `CHANGELOG.md` racine, action `checkout-conventions-source`, workflows SHA-pinned) ; gates locales VERTES ; aucun bump/publication/tag/train ; CI manuelle à déclencher.
+:etat: ✅ S-048 — Rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` (locks `workspace-bom` `0.279 → 0.281`, gardes statiques vertes, `compileKotlin compileTestKotlin` VERTS) ; CI `Build & Test` verte (`Publish (plugin-portal)` échec préexistant) ; aucun bump/publication/tag/train ; surface consommateur **non**.
+
+== Session 048 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `academy-plugin/settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; lock `workspace-bom` `0.279 → 0.281` ; `CHANGELOG.md` mis à jour.
+* Gardes statiques vertes : `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS. Aucun test local.
+* CI `Build & Test` **verte** (commit `279d35b`) ; `Publish (plugin-portal)` échec **préexistant** (groupe non possédé). Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/048-rollout-bom-0.0.281.adoc`.
 
 == Session 047 — CNV-HYG-3 rollout (2026-12-31)
 
