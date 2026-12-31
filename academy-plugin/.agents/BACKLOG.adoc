@@ -1004,3 +1004,8 @@ _Cadrage_ : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
   `Build & Test` **success** (`Publish` échec préexistant) ; surface consommateur **non**.
   Rapport `.agents/sessions/046-nmcp-centralized-rollout.adoc`.
 
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 047 — 2026-12-31)
+
+* `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; workflows `test`/`offline-dogfood` SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales VERTES (`ACTIONS PIN OK: 3 file(s), 17 uses, 0 warning`) ; **CI `52878850540` `Build & Test` success** (`Publish (plugin-portal)` échec préexistant) ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/047-cnv-hyg-3-source-rollout.adoc`.
+
