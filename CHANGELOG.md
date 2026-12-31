@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-pinned workspace catalogue to 0.0.281 and conventions workspace plugin to 0.0.62; locks refreshed.
 - Durable activation of `verifyNoGuardDuplication` guard.
 - Workspace catalogue pin aligned to `0.279`, workspace BOM platform resolved
   through `WorkspaceCatalogCoordinates.workspaceBomNotation`, and
