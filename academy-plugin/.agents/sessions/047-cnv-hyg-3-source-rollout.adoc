@@ -39,4 +39,7 @@ reste `0.0.3`), sans publication, sans tag ni train.
 == Bilan
 
 * Aucun bump/publication/tag/train, zéro secret, zéro Python ; surface
-  consommateur **non** ; CI `test.yml` manuel à déclencher après push.
+  consommateur **non** ; CI `test.yml` manuel run **`52878850540`** :
+  `Build & Test` **success** (commit `967a57a`) ; `Publish (plugin-portal)`
+  **échec préexistant** (groupe `education.cccp` non possédé par le compte,
+  inchangé — aucune publication).

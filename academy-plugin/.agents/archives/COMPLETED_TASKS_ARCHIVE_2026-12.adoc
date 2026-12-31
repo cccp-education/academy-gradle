@@ -50,3 +50,8 @@
 
 === Prochaine session
 * Poursuivre la maintenance/rollout ; ACADEMY-18 et ACADEMY-16 restent ouverts.
+
+== Session 047 (2026-12-31) — CNV-HYG-3 rollout (hygiène par substitution source)
+
+* `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; workflows `test`/`offline-dogfood` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales VERTES (`ACTIONS PIN OK: 3 file(s), 17 uses scanned, 0 warning(s)`) ; CI `52878850540` `Build & Test` success (`Publish (plugin-portal)` échec préexistant) ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/047-cnv-hyg-3-source-rollout.adoc`.
