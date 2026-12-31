@@ -1,7 +1,14 @@
-= PROMPT_REPRISE — academy-gradle (Session 046 terminée — CNV-25 nmcp)
-:session: 046
-:date: 2026-12-30
-:etat: ✅ S-046 — CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61) ; gates locales VERTS ; CI `Build & Test` VERT ; aucune publication.
+= PROMPT_REPRISE — academy-gradle (Session 047 terminée — CNV-HYG-3 rollout)
+:session: 047
+:date: 2026-12-31
+:etat: ✅ S-047 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (`includeBuild` conditionnel, `hygieneConventions`, `CHANGELOG.md` racine, action `checkout-conventions-source`, workflows SHA-pinned) ; gates locales VERTES ; aucun bump/publication/tag/train ; CI manuelle à déclencher.
+
+== Session 047 — CNV-HYG-3 rollout (2026-12-31)
+
+* `academy-plugin/settings.gradle.kts` : `includeBuild` conditionnel ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`).
+* `CHANGELOG.md` racine ; action `.github/actions/checkout-conventions-source/action.yml` ; workflows `test`/`offline-dogfood` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` (3 files, 17 uses, 0 warning), `verifyChangelogEntry`, `verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/047-cnv-hyg-3-source-rollout.adoc`.
 
 == Session 046 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
 
