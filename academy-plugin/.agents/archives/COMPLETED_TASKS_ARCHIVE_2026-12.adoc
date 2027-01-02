@@ -61,3 +61,7 @@
 * `settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; lock `workspace-bom` `0.279 → 0.281` ; `CHANGELOG.md` mis à jour.
 * Gardes `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `Build & Test` **verte** (`279d35b`, `Publish (plugin-portal)` échec préexistant) ; aucun bump/publication/tag/train ; surface consommateur **non**.
 * Rapport `.agents/sessions/048-rollout-bom-0.0.281.adoc`.
+
+== Session 049 — Renommage façade conventions components (2027-01-02)
+
+Plugin id `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; rapport `.agents/sessions/049-components-facade-rename.adoc`.
